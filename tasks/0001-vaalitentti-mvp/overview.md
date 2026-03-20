@@ -8,7 +8,7 @@ The system has two faces: a fully static public site (vaalitentti.fi) displaying
 
 | Step | Title | Done | Description |
 |------|-------|------|-------------|
-| [001](001.md) | Monorepo scaffolding and toolchain | [ ] | Turborepo setup with all five packages (frontend, portal, backend, shared, content), TypeScript configs, ESLint, Prettier, gitignore, and Tailwind CSS configuration. Pure infrastructure — no feature code. |
+| [001](001.md) | Monorepo scaffolding and toolchain | [x] | Turborepo setup with all five packages (frontend, portal, backend, shared, content), TypeScript configs, ESLint, Prettier, gitignore, and Tailwind CSS configuration. Pure infrastructure — no feature code. |
 | [002](002.md) | Shared package — domain types and constants | [ ] | All domain type definitions (candidate, party, constituency, roast, tentti session, chat message, auth context) and constants (session states, supported languages). The type foundation every other package depends on. |
 | [003](003.md) | Shared package — YAML content loaders and validation | [ ] | Utilities to read and parse YAML content files into typed objects with validation. Clear error messages for malformed or incomplete files. Used by both frontend build and backend seeding. |
 | [004](004.md) | Shared package — AI personality config and i18n | [ ] | Pluggable AI personality configuration system (load system prompt templates, tone parameters, grilling rules from config files) and i18n infrastructure (translation key lookup, locale resolution, English strings). |
