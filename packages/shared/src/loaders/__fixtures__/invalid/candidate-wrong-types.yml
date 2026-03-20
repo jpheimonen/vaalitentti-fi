@@ -1,0 +1,9 @@
+firstName: Test
+lastName: Candidate
+slug: test-candidate
+partySlug: sdp
+constituencySlug: pirkanmaa
+incumbent: "yes"
+vaalikoneAnswers:
+  - questionText: A question?
+    answer: 3

@@ -1,0 +1,25 @@
+firstName: Sanna
+lastName: Marin
+slug: sanna-marin
+photoUrl: https://example.com/photos/sanna-marin.jpg
+partySlug: sdp
+constituencySlug: pirkanmaa
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/MarinSanna
+  instagram: https://instagram.com/sannamarin
+campaignWebsite: https://sannamarin.fi
+politicalHistory: Prime Minister of Finland 2019-2023. Youngest PM in Finnish history.
+committeeMemberships:
+  - Foreign Affairs Committee
+  - Finance Committee
+votingRecord: Voted in favor of EU recovery fund, NATO membership application.
+vaalikoneAnswers:
+  - questionText: Should Finland increase defense spending?
+    answer: 4
+    justification: Finland's security environment has changed fundamentally.
+  - questionText: Should income tax be raised for high earners?
+    answer: Täysin samaa mieltä
+  - questionText: Should nuclear power be expanded?
+    answer: 3
+    justification: We need all carbon-free energy sources.
