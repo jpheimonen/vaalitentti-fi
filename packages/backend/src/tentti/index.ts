@@ -37,3 +37,21 @@ export {
   getFinalizationReason,
   InvalidStateTransitionError,
 } from './state-machine.js';
+
+// Timeout enforcement
+export { type TimeoutConfig, getTimeoutConfig } from './timeout-config.js';
+export {
+  detectTimedOutSessions,
+  enforceTimeout,
+  runTimeoutCheck,
+  defaultPostFinalizationHook,
+  type TimedOutSession,
+  type TimeoutReason,
+  type FinalizationResult,
+  type PostFinalizationHook,
+} from './timeout-service.js';
+export {
+  createTimeoutWorker,
+  type TimeoutWorker,
+  type TimeoutWorkerOptions,
+} from './timeout-worker.js';

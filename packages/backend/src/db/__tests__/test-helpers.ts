@@ -115,6 +115,7 @@ export async function insertTestSession(
     finalizedAt?: Date | null;
     finalizationReason?: string | null;
     lastActivityAt?: Date;
+    createdAt?: Date;
   } = {},
 ): Promise<typeof tenttiSessions.$inferSelect> {
   const [row] = await db
@@ -126,6 +127,7 @@ export async function insertTestSession(
       finalizedAt: overrides.finalizedAt ?? null,
       finalizationReason: overrides.finalizationReason ?? null,
       ...(overrides.lastActivityAt && { lastActivityAt: overrides.lastActivityAt }),
+      ...(overrides.createdAt && { createdAt: overrides.createdAt }),
     })
     .returning();
   return row;

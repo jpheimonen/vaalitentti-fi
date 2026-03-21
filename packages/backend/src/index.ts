@@ -14,6 +14,7 @@ import {
 } from './ai/index.js';
 import { resolvePersonalityConfig } from '@vaalitentti/shared';
 import type { TenttiRoutesOptions } from './tentti/routes.js';
+import { getTimeoutConfig, createTimeoutWorker } from './tentti/index.js';
 
 const port = parseInt(process.env.PORT || '3001', 10);
 
@@ -51,9 +52,22 @@ async function initializeAndStart(): Promise<void> {
   const authProvider = getConfiguredAuthProvider();
   mountPortalRoutes(authProvider, db, tenttiOptions);
 
-  serve({ fetch: app.fetch, port }, (info) => {
+  // Start the timeout enforcement worker
+  const timeoutConfig = getTimeoutConfig();
+  const timeoutWorker = createTimeoutWorker({ db, config: timeoutConfig });
+  timeoutWorker.start();
+
+  const server = serve({ fetch: app.fetch, port }, (info) => {
     console.log(`Backend server running on http://localhost:${info.port}`);
   });
+
+  // Graceful shutdown: stop the timeout worker when the server shuts down
+  const shutdown = () => {
+    timeoutWorker.stop();
+    server.close();
+  };
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
 }
 
 initializeAndStart().catch((error) => {
