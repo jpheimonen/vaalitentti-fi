@@ -23,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
  */
 export function Navigation() {
   return (
-    <nav className="border-t-[3px] border-brutal-gray">
+    <nav className="border-t-[3px] border-brutal-gray" data-testid="main-navigation">
       <ul className="flex gap-0">
         {NAV_ITEMS.map((item) => (
           <li key={item.href}>

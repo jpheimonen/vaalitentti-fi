@@ -42,7 +42,8 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
 
   const parties = searchIndex.parties;
   const constituencies = searchIndex.constituencies;
-  const hasActiveFilters = query.length > 0 || partyFilter.length > 0 || constituencyFilter.length > 0;
+  const hasActiveFilters =
+    query.length > 0 || partyFilter.length > 0 || constituencyFilter.length > 0;
 
   // Before the store is initialized (first render), show all entries from props
   // to avoid a flash of "no results" while the useEffect is pending.
@@ -53,10 +54,7 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
   return (
     <div className="brutal-container py-8 md:py-12">
       {/* Page Title */}
-      <h1
-        className="mb-8 text-3xl md:text-5xl"
-        style={{ fontFamily: 'var(--font-heading)' }}
-      >
+      <h1 className="mb-8 text-3xl md:text-5xl" style={{ fontFamily: 'var(--font-heading)' }}>
         {t('search.title')}
       </h1>
 
@@ -70,6 +68,7 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
           className="w-full border-[3px] border-brutal-gray bg-brutal-dark px-4 py-3 text-lg text-brutal-pure-white placeholder-brutal-muted focus:border-accent-yellow focus:outline-none"
           style={{ fontFamily: 'var(--font-body)' }}
           autoFocus
+          data-testid="search-input"
         />
       </div>
 
@@ -95,6 +94,7 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
             }}
             className="w-full border-[3px] border-brutal-gray bg-brutal-dark px-4 py-3 text-sm text-brutal-light focus:border-accent-yellow focus:outline-none"
             style={{ fontFamily: 'var(--font-body)' }}
+            data-testid="party-filter"
           >
             <option value="">{t('search.filters.allParties')}</option>
             {parties.map((party) => (
@@ -118,6 +118,7 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
             onChange={(e) => setConstituencyFilter(e.target.value)}
             className="w-full border-[3px] border-brutal-gray bg-brutal-dark px-4 py-3 text-sm text-brutal-light focus:border-accent-yellow focus:outline-none"
             style={{ fontFamily: 'var(--font-body)' }}
+            data-testid="constituency-filter"
           >
             <option value="">{t('search.filters.allConstituencies')}</option>
             {constituencies.map((c) => (
@@ -157,7 +158,7 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
 
       {/* Results */}
       {displayResults.length > 0 ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2" data-testid="search-results">
           {displayResults.map((entry) => (
             <CandidateCard
               key={entry.slug}
@@ -186,10 +187,7 @@ export function SearchPageClient({ searchIndex }: SearchPageClientProps) {
           >
             {t('search.results.noResults')}
           </p>
-          <p
-            className="text-sm text-brutal-muted"
-            style={{ fontFamily: 'var(--font-body)' }}
-          >
+          <p className="text-sm text-brutal-muted" style={{ fontFamily: 'var(--font-body)' }}>
             {t('search.results.tryDifferent')}
           </p>
         </div>

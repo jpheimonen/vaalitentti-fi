@@ -45,13 +45,13 @@ export function CandidateCard({
       href={`/candidates/${candidate.slug}`}
       className="group block border-b-0 hover:border-b-0"
     >
-      <article className="brutal-card flex gap-4 transition-none group-hover:border-accent-yellow md:gap-6">
+      <article
+        className="brutal-card flex gap-4 transition-none group-hover:border-accent-yellow md:gap-6"
+        data-testid={`candidate-card-${candidate.slug}`}
+      >
         {/* Photo */}
         <div className="w-20 flex-shrink-0 md:w-28">
-          <CandidatePhoto
-            photoUrl={candidate.photoUrl}
-            name={fullName}
-          />
+          <CandidatePhoto photoUrl={candidate.photoUrl} name={fullName} />
         </div>
 
         {/* Content */}
@@ -93,9 +93,7 @@ export function CandidateCard({
               </span>
             )}
             {candidate.incumbent && (
-              <span className="brutal-badge brutal-badge-yellow">
-                {t('common.meta.incumbent')}
-              </span>
+              <span className="brutal-badge brutal-badge-yellow">{t('common.meta.incumbent')}</span>
             )}
           </div>
         </div>

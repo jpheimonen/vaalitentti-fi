@@ -38,7 +38,7 @@ export default async function HomePage() {
   const data = await getFrontPageData();
 
   return (
-    <div className="brutal-container py-12 md:py-20">
+    <div className="brutal-container py-12 md:py-20" data-testid="front-page">
       {/* Hero section */}
       <HeroSection />
 
@@ -75,16 +75,14 @@ export default async function HomePage() {
 /** Hero section — bold, confrontational introduction. */
 function HeroSection() {
   return (
-    <section className="mb-12 md:mb-20">
+    <section className="mb-12 md:mb-20" data-testid="hero-section">
       <h1
         className="mb-6 text-4xl leading-none text-brutal-pure-white md:text-6xl"
         style={{ fontFamily: 'var(--font-heading)' }}
       >
         {t('frontPage.hero.titleLine1').toUpperCase()}
         <br />
-        <span className="text-accent-red">
-          {t('frontPage.hero.titleLine2').toUpperCase()}
-        </span>
+        <span className="text-accent-red">{t('frontPage.hero.titleLine2').toUpperCase()}</span>
       </h1>
       <p
         className="mb-8 max-w-2xl text-base text-brutal-light md:text-lg"
@@ -174,7 +172,7 @@ function FeaturedRoastsSection({
           {t('frontPage.featured.noContent')}
         </p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2" data-testid="featured-candidates">
           {candidates.map((item) => (
             <CandidateCard
               key={item.candidate.slug}
@@ -192,11 +190,7 @@ function FeaturedRoastsSection({
 }
 
 /** Featured parties section — parties with party roasts. */
-function FeaturedPartiesSection({
-  parties,
-}: {
-  parties: FrontPageData['featuredParties'];
-}) {
+function FeaturedPartiesSection({ parties }: { parties: FrontPageData['featuredParties'] }) {
   if (parties.length === 0) {
     return null;
   }
@@ -243,11 +237,7 @@ function NavigationShortcuts() {
     <section className="py-6 md:py-8">
       <div className="grid gap-4 md:grid-cols-2">
         {shortcuts.map(({ href, label, icon }) => (
-          <Link
-            key={href}
-            href={href}
-            className="group block border-b-0 hover:border-b-0"
-          >
+          <Link key={href} href={href} className="group block border-b-0 hover:border-b-0">
             <div className="flex items-center gap-4 border-[3px] border-brutal-gray bg-brutal-darker p-6 transition-none group-hover:border-accent-yellow">
               <span className="text-3xl">{icon}</span>
               <span

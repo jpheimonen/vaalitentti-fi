@@ -3,12 +3,13 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * Playwright E2E test configuration.
  *
- * Two projects target the two faces of the application:
- *   - "frontend" — the public static site served on port 3000
- *   - "portal"   — the candidate portal SPA served by the backend on port 3001
+ * Three projects target different aspects of the application:
+ *   - "frontend"     — the public static site served on port 3000
+ *   - "portal"       — the candidate portal SPA served by the backend on port 3001
+ *   - "cross-system" — integration tests spanning portal → backend → frontend rebuild
  *
  * The E2E environment is started by scripts/e2e-env.sh (both locally and in CI).
- * Test files are added in step 019.
+ * The cross-system project can be run separately: npx playwright test --project cross-system
  */
 export default defineConfig({
   fullyParallel: true,
@@ -35,6 +36,15 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:3001',
       },
+    },
+    {
+      name: 'cross-system',
+      testDir: './e2e',
+      use: {
+        ...devices['Desktop Chrome'],
+      },
+      // Cross-system tests are slower and should run after the others
+      dependencies: ['frontend', 'portal'],
     },
   ],
 });

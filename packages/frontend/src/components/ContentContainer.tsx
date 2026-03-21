@@ -28,17 +28,13 @@ const VARIANT_STYLES = {
   },
 } as const;
 
-export function ContentContainer({
-  variant,
-  title,
-  subtitle,
-  children,
-}: ContentContainerProps) {
+export function ContentContainer({ variant, title, subtitle, children }: ContentContainerProps) {
   const styles = VARIANT_STYLES[variant];
 
   return (
     <section
       className={`border-l-[6px] ${styles.border} ${styles.bg} p-6 md:p-8`}
+      data-testid={`content-container-${variant}`}
     >
       {/* Section title */}
       <h2

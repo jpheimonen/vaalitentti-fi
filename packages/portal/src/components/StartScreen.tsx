@@ -10,7 +10,11 @@
 
 import { useState } from 'react';
 import { t, initI18n } from '@vaalitentti/shared/i18n';
-import { SUPPORTED_LANGUAGES, type SupportedLanguage, DEFAULT_LANGUAGE } from '@vaalitentti/shared/constants';
+import {
+  SUPPORTED_LANGUAGES,
+  type SupportedLanguage,
+  DEFAULT_LANGUAGE,
+} from '@vaalitentti/shared/constants';
 import { useSessionStore } from '@/store/session-store';
 import { LoadingBlock } from './LoadingBlock';
 
@@ -31,7 +35,7 @@ export function StartScreen() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-3xl px-4 py-12" data-testid="start-screen">
       {/* Title — entering the arena */}
       <h1 className="mb-4 text-4xl md:text-5xl">{t('portal.tentti.startTitle')}</h1>
 
@@ -78,6 +82,7 @@ export function StartScreen() {
                   ? 'border-accent-blue bg-accent-blue text-brutal-black'
                   : 'border-brutal-gray bg-brutal-dark text-brutal-light hover:border-accent-blue hover:text-accent-blue'
               }`}
+              data-testid={`language-${code}`}
             >
               {lang.nativeName}
             </button>
@@ -98,6 +103,7 @@ export function StartScreen() {
         disabled={loading}
         className="w-full border-[4px] border-accent-red bg-accent-red px-8 py-5 text-xl font-black uppercase tracking-wider text-brutal-black transition-colors hover:bg-accent-red-dark disabled:cursor-not-allowed disabled:opacity-50"
         style={{ fontFamily: 'var(--font-heading)' }}
+        data-testid="start-tentti-button"
       >
         {t('portal.tentti.startButton')}
       </button>

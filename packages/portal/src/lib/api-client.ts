@@ -240,12 +240,17 @@ export async function startTenttiStreaming(
     return;
   }
 
-  // JSON fallback — deliver via callbacks
+  // JSON fallback — deliver via callbacks.
+  // Non-streaming backend returns { session, initialMessage } instead of
+  // { session, messages }, so we handle both shapes.
   try {
-    const data = (await response.json()) as StartResponse;
-    callbacks.onSession(data.session);
-    if (data.messages.length > 0) {
-      callbacks.onFinish(data.messages[0]!);
+    const raw = await response.json();
+    const session = raw.session as TenttiSession;
+    callbacks.onSession(session);
+    const finishMessage = (raw.messages as ChatMessage[] | undefined)?.[0] ??
+      (raw.initialMessage as ChatMessage | undefined);
+    if (finishMessage) {
+      callbacks.onFinish(finishMessage);
     }
   } catch {
     throw new ApiError('Failed to parse response', 'unknown');
@@ -361,9 +366,13 @@ export async function startTentti(language: SupportedLanguage): Promise<StartRes
     return consumeStartSSE(response);
   }
 
-  // JSON fallback
+  // JSON fallback — normalize { session, initialMessage } to { session, messages }
   try {
-    return (await response.json()) as StartResponse;
+    const raw = await response.json();
+    const session = raw.session as TenttiSession;
+    const messages = (raw.messages as ChatMessage[] | undefined) ??
+      (raw.initialMessage ? [raw.initialMessage as ChatMessage] : []);
+    return { session, messages };
   } catch {
     throw new ApiError('Failed to parse response', 'unknown');
   }

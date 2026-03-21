@@ -46,7 +46,7 @@ export function CompletedScreen() {
   const candidateSlug = session?.candidateSlug ?? '';
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl px-4 py-8" data-testid="completed-screen">
       {/* Title */}
       <h1 className="mb-4 text-4xl">{t('portal.completed.title')}</h1>
 
@@ -124,9 +124,7 @@ export function CompletedScreen() {
 function SummaryItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-[2px] border-brutal-gray bg-brutal-darker p-4">
-      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brutal-muted">
-        {label}
-      </p>
+      <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brutal-muted">{label}</p>
       <p className="text-base font-bold text-brutal-light">{value}</p>
     </div>
   );

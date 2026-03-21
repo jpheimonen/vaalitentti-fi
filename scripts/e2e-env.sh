@@ -81,6 +81,9 @@ export VAALITENTTI_TEST_DB_PASSWORD="${VAALITENTTI_TEST_DB_PASSWORD:-postgres}"
 export PORT="${PORT:-3001}"
 export SKIP_TRANSCRIPT_FETCH="${SKIP_TRANSCRIPT_FETCH:-true}"
 
+# Build secret for transcript export endpoint (used by cross-system E2E test)
+export BUILD_SECRET="${BUILD_SECRET:-e2e-test-secret}"
+
 # ─── Local PostgreSQL (only in --local mode) ─────────────────────────────────
 if [[ "$LOCAL_MODE" == "true" ]]; then
   echo "▸ Starting local PostgreSQL container for E2E tests..."

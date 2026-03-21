@@ -34,6 +34,7 @@ export function TranslateButton() {
         className="border-[3px] border-brutal-gray bg-brutal-dark px-3 py-1 text-xs font-bold uppercase tracking-wider text-brutal-light hover:border-accent-yellow hover:text-accent-yellow md:px-4 md:py-2 md:text-sm"
         style={{ fontFamily: 'var(--font-body)' }}
         aria-label={t('translateButton.label')}
+        data-testid="translate-button"
       >
         {t('translateButton.label')}
       </button>
@@ -46,6 +47,7 @@ export function TranslateButton() {
           role="dialog"
           aria-modal="true"
           aria-label="Translation"
+          data-testid="translate-joke-overlay"
         >
           <div
             className="max-w-lg border-[6px] border-accent-red bg-brutal-black p-6 md:p-10"
@@ -66,6 +68,7 @@ export function TranslateButton() {
             <p
               className="mb-8 text-lg leading-relaxed text-accent-yellow md:text-xl"
               style={{ fontFamily: 'var(--font-body)' }}
+              data-testid="translate-joke-message"
             >
               {t('translateButton.joke')}
             </p>
@@ -76,6 +79,7 @@ export function TranslateButton() {
               onClick={handleDismiss}
               className="w-full border-[3px] border-accent-red bg-brutal-dark px-6 py-3 text-sm font-bold uppercase tracking-wider text-accent-red hover:bg-accent-red hover:text-brutal-black"
               style={{ fontFamily: 'var(--font-body)' }}
+              data-testid="translate-dismiss-button"
             >
               {t('translateButton.dismiss')}
             </button>
