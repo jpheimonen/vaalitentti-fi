@@ -221,6 +221,7 @@ export const en: TranslationStrings = {
   },
 
   search: {
+    title: 'Search Candidates',
     placeholder: 'Search candidates by name...',
     filters: {
       party: 'Party',
@@ -231,15 +232,17 @@ export const en: TranslationStrings = {
       hasTentti: 'Has tentti',
     },
     results: {
-      showing: 'Showing {{count}} results',
-      noResults: 'No candidates found matching your search.',
-      tryDifferent: 'Try a different name or adjust your filters.',
+      showing: '{{count}} candidates found',
+      showingAll: 'All {{count}} candidates',
+      noResults: 'Nobody here. Either they fled the country or your search is garbage.',
+      tryDifferent: 'Try a different name or loosen your filters.',
     },
   },
 
   translateButton: {
-    label: 'Translate',
-    joke: 'Vittu etko sa oikeesti osaa englantia? Taa on jo englanniksi, jumalauta. Paina nappii uudestaa nii saat viel isomman pettymyksen.',
+    label: '🌐 Translate',
+    joke: 'vittu etko sa oikeesti osaa englantia :D taa on jo englanniksi jumalauta. mita jos vaikka heittäisit kielimallille käännettäväks? vaikka ihan chat gippitylle tai jotain, ei maksa ees rahaa ja cmoon nyt on 2027, oikeesti',
+    dismiss: 'OK FINE',
   },
 
   portal: {

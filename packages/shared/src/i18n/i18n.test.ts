@@ -33,7 +33,7 @@ describe('i18n system', () => {
 
     it('returns the joke translate button message', () => {
       const joke = t('translateButton.joke');
-      expect(joke).toContain('Vittu');
+      expect(joke).toContain('vittu');
       expect(joke).toContain('englanti');
     });
   });

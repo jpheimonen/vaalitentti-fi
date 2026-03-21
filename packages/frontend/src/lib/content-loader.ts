@@ -19,6 +19,8 @@ import {
 } from '@vaalitentti/shared';
 import type { Candidate, Roast, Party, Constituency, PartyRoast } from '@vaalitentti/shared/types';
 import { rankCandidatesForFrontPage } from './ranking';
+import { buildSearchIndex } from './search-index';
+import type { SearchIndex } from './search-index';
 
 // ─── Transcript Types ────────────────────────────────────────────────────────
 
@@ -624,4 +626,25 @@ export async function getFrontPageData(): Promise<FrontPageData> {
   };
 
   return { featuredCandidates, featuredParties, stats };
+}
+
+// ─── Search Index Data ──────────────────────────────────────────────────────
+
+/**
+ * Build the search index from all loaded content.
+ * Called at build time by the search page server component.
+ */
+export async function getSearchIndexData(): Promise<SearchIndex> {
+  const content = await getAllContent();
+
+  const roastSlugs = new Set(content.roastMap.keys());
+  const transcriptSlugs = new Set(content.transcriptMap.keys());
+
+  return buildSearchIndex(
+    content.candidates,
+    content.partyMap,
+    content.constituencyMap,
+    roastSlugs,
+    transcriptSlugs,
+  );
 }
