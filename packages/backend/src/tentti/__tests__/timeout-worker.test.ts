@@ -75,7 +75,7 @@ describe('createTimeoutWorker', () => {
     await new Promise((r) => setTimeout(r, 200));
 
     // Should have been called multiple times (immediate + interval)
-    expect((runTimeoutCheck as any).mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(vi.mocked(runTimeoutCheck).mock.calls.length).toBeGreaterThanOrEqual(2);
     worker.stop();
   });
 
@@ -90,16 +90,16 @@ describe('createTimeoutWorker', () => {
     await new Promise((r) => setTimeout(r, 100));
     worker.stop();
 
-    const callCountAfterStop = (runTimeoutCheck as any).mock.calls.length;
+    const callCountAfterStop = vi.mocked(runTimeoutCheck).mock.calls.length;
     await new Promise((r) => setTimeout(r, 100));
 
     // No new calls after stop
-    expect((runTimeoutCheck as any).mock.calls.length).toBe(callCountAfterStop);
+    expect(vi.mocked(runTimeoutCheck).mock.calls.length).toBe(callCountAfterStop);
   });
 
   it('logs error but does not crash when timeout check fails', async () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    (runTimeoutCheck as any).mockRejectedValueOnce(new Error('DB connection lost'));
+    vi.mocked(runTimeoutCheck).mockRejectedValueOnce(new Error('DB connection lost'));
 
     const config = makeConfig({ checkIntervalMs: 10000 });
     worker = createTimeoutWorker({
@@ -119,7 +119,7 @@ describe('createTimeoutWorker', () => {
 
   it('continues running after a failed check', async () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    (runTimeoutCheck as any)
+    vi.mocked(runTimeoutCheck)
       .mockRejectedValueOnce(new Error('Temporary failure'))
       .mockResolvedValue([]); // Subsequent calls succeed
 
@@ -134,7 +134,7 @@ describe('createTimeoutWorker', () => {
     worker.stop();
 
     // Multiple calls made despite the first one failing
-    expect((runTimeoutCheck as any).mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(vi.mocked(runTimeoutCheck).mock.calls.length).toBeGreaterThanOrEqual(2);
     errorSpy.mockRestore();
   });
 
