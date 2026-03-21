@@ -25,8 +25,10 @@ vi.mock('@/lib/api-client', () => ({
   getStatus: vi.fn(),
   resumeSession: vi.fn().mockResolvedValue({ session: null, messages: [] }),
   startTentti: vi.fn(),
+  startTenttiStreaming: vi.fn(),
   endSession: vi.fn(),
   sendMessage: vi.fn(),
+  sendMessageStreaming: vi.fn(),
   ApiError: class ApiError extends Error {
     type: string;
     status?: number;
@@ -43,6 +45,7 @@ import { getStatus, resumeSession } from '@/lib/api-client';
 import { App } from '@/App';
 import { useAuthStore } from '@/store/auth-store';
 import { useSessionStore, screenForStatus } from '@/store/session-store';
+import { useChatStore } from '@/store/chat-store';
 
 const mockGetStatus = vi.mocked(getStatus);
 const mockResumeSession = vi.mocked(resumeSession);
@@ -103,6 +106,9 @@ describe('App Routing', () => {
       error: null,
     });
 
+    // Reset chat store
+    useChatStore.getState().reset();
+
     // Default: resumeSession returns empty
     mockResumeSession.mockResolvedValue({ session: null, messages: [] });
   });
@@ -134,7 +140,7 @@ describe('App Routing', () => {
   it('shows chat screen for active session', async () => {
     mockLocalStorage['vaalitentti-candidate-slug'] = 'test-candidate';
     useAuthStore.setState({ candidateSlug: 'test-candidate' });
-    mockGetStatus.mockResolvedValueOnce({
+    mockGetStatus.mockResolvedValue({
       state: 'active',
       language: 'fi',
       createdAt: '2027-01-01T00:00:00Z',
@@ -142,6 +148,28 @@ describe('App Routing', () => {
       finalizedAt: null,
       finalizationReason: null,
       messageCount: 3,
+    });
+    // ChatScreen calls resumeSession on mount — provide a valid active session
+    mockResumeSession.mockResolvedValue({
+      session: {
+        id: 'sess-1',
+        candidateSlug: 'test-candidate',
+        state: 'active',
+        createdAt: '2027-01-01T00:00:00Z',
+        lastActivityAt: '2027-01-01T01:00:00Z',
+        finalizedAt: null,
+        finalizationReason: null,
+        language: 'fi',
+      },
+      messages: [
+        {
+          id: 'msg-1',
+          sessionId: 'sess-1',
+          role: 'ai',
+          content: 'Hello!',
+          timestamp: '2027-01-01T00:00:00Z',
+        },
+      ],
     });
 
     const { container } = render(<App />);

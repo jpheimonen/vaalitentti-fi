@@ -13,12 +13,13 @@ import type { SupportedLanguage } from '@vaalitentti/shared/constants';
 import { SESSION_STATES } from '@vaalitentti/shared/constants';
 import {
   getStatus,
-  startTentti,
+  startTenttiStreaming,
   resumeSession as apiResume,
   endSession as apiEnd,
   ApiError,
   type SessionStatusResult,
 } from '@/lib/api-client';
+import { useChatStore } from '@/store/chat-store';
 
 /** The screen the portal should display. */
 export type PortalScreen = 'loading' | 'start' | 'chat' | 'completed';
@@ -104,21 +105,44 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
 
   startSession: async (language: SupportedLanguage) => {
     set({ loading: true, error: null });
+
+    const chatStore = useChatStore.getState();
+
     try {
-      const result = await startTentti(language);
-      set({
-        session: result.session,
-        messages: result.messages,
-        screen: 'chat',
-        loading: false,
-        status: {
-          state: result.session.state,
-          language: result.session.language,
-          createdAt: result.session.createdAt,
-          lastActivityAt: result.session.lastActivityAt,
-          finalizedAt: result.session.finalizedAt,
-          finalizationReason: result.session.finalizationReason,
-          messageCount: result.messages.length,
+      await startTenttiStreaming(language, {
+        onSession: (session) => {
+          const status: SessionStatusResult = {
+            state: session.state,
+            language: session.language,
+            createdAt: session.createdAt,
+            lastActivityAt: session.lastActivityAt,
+            finalizedAt: session.finalizedAt,
+            finalizationReason: session.finalizationReason,
+            messageCount: 0,
+          };
+          set({
+            session,
+            messages: [],
+            screen: 'chat',
+            loading: false,
+            status,
+          });
+          // Initialize chat store and start streaming indicator
+          chatStore.initialize([], status);
+          chatStore.startStreaming();
+        },
+        onTextDelta: (chunk) => {
+          chatStore.appendStreamChunk(chunk);
+        },
+        onFinish: (message) => {
+          chatStore.finishStreaming(message);
+          // Update session store messages too
+          set((state) => ({
+            messages: [...state.messages, message],
+          }));
+        },
+        onError: (errorMsg) => {
+          chatStore.setStreamError(errorMsg);
         },
       });
     } catch (error) {
