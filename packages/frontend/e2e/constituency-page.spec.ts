@@ -11,8 +11,8 @@ test.describe('Constituency page', () => {
   test('displays constituency name and candidate listing', async ({ page }) => {
     await page.goto('/constituencies/helsinki');
 
-    // Constituency name is visible
-    await expect(page.locator('h1').first()).toContainText('Helsinki');
+    // Constituency name is visible (Finnish name: "Helsingin vaalipiiri")
+    await expect(page.locator('main h1').first()).toContainText('Helsingin vaalipiiri');
 
     // At least one candidate card is visible
     const candidateCards = page.locator('[data-testid^="candidate-card-"]');
@@ -28,22 +28,22 @@ test.describe('Constituency page', () => {
     await page.goto('/constituencies');
 
     // The page title is visible
-    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(page.locator('main h1').first()).toBeVisible();
 
     // At least Helsinki should be listed as a link
-    const helsinkiLink = page.getByRole('link', { name: /Helsinki/i });
-    await expect(helsinkiLink.first()).toBeVisible();
+    const helsinkiLink = page.locator('a[href="/constituencies/helsinki"]');
+    await expect(helsinkiLink).toBeVisible();
   });
 
   test('navigating from constituency listing to constituency page', async ({ page }) => {
     await page.goto('/constituencies');
 
     // Click on Helsinki
-    const helsinkiLink = page.getByRole('link', { name: /Helsinki/i });
-    await helsinkiLink.first().click();
+    const helsinkiLink = page.locator('a[href="/constituencies/helsinki"]');
+    await helsinkiLink.click();
 
     // Should be on the Helsinki constituency page
     await expect(page).toHaveURL(/\/constituencies\/helsinki/);
-    await expect(page.locator('h1').first()).toContainText('Helsinki');
+    await expect(page.locator('main h1').first()).toContainText('Helsingin vaalipiiri');
   });
 });

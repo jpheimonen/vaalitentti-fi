@@ -15,7 +15,7 @@ test.describe('Front page', () => {
   test('loads with hero section, navigation, and site title', async ({ page }) => {
     // Site title is visible in header
     await expect(page.locator('header').first()).toBeVisible();
-    await expect(page.getByText('VAALITENTTI.FI')).toBeVisible();
+    await expect(page.locator('header h1')).toContainText('VAALITENTTI.FI');
 
     // Hero section is present
     const hero = page.getByTestId('hero-section');

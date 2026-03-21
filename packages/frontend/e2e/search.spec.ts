@@ -38,7 +38,7 @@ test.describe('Search', () => {
     await expect(partyFilter).toBeVisible();
 
     // Select KOK party
-    await partyFilter.selectOption({ label: /Kokoomus/i });
+    await partyFilter.selectOption({ value: 'kok' });
 
     // Results should only show KOK candidates
     const resultsArea = page.getByTestId('search-results');
@@ -59,7 +59,7 @@ test.describe('Search', () => {
     await expect(constituencyFilter).toBeVisible();
 
     // Select Helsinki constituency
-    await constituencyFilter.selectOption({ label: /Helsinki/i });
+    await constituencyFilter.selectOption({ value: 'helsinki' });
 
     // Results should only show Helsinki candidates
     const resultsArea = page.getByTestId('search-results');
@@ -82,7 +82,7 @@ test.describe('Search', () => {
 
     // Also filter by party
     const partyFilter = page.getByTestId('party-filter');
-    await partyFilter.selectOption({ label: /Sosialidemokraattinen/i });
+    await partyFilter.selectOption({ value: 'sdp' });
 
     // Anna Korhonen (SDP) should be visible
     await expect(page.getByText('Anna Korhonen')).toBeVisible();

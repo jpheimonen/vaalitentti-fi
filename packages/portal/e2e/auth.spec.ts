@@ -35,7 +35,7 @@ test.describe('Portal authentication', () => {
     });
 
     // The candidate slug should appear in the header
-    await expect(page.getByText('matti-virtanen')).toBeVisible();
+    await expect(page.getByText('matti-virtanen').first()).toBeVisible();
   });
 
   test('portal loads with pre-set auth from localStorage', async ({ page }) => {
@@ -46,7 +46,7 @@ test.describe('Portal authentication', () => {
     await page.reload();
 
     // Portal should skip DevAuthSelector and load directly
-    await expect(page.getByText('anna-korhonen')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('anna-korhonen').first()).toBeVisible({ timeout: 10000 });
 
     // DevAuthSelector should NOT be visible
     await expect(page.getByText('Development Mode')).not.toBeVisible();
@@ -57,6 +57,6 @@ test.describe('Portal authentication', () => {
     await page.goto('/?candidate=matti-virtanen');
 
     // Portal should load with that candidate
-    await expect(page.getByText('matti-virtanen')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('matti-virtanen').first()).toBeVisible({ timeout: 10000 });
   });
 });

@@ -57,14 +57,13 @@ test.describe('Tentti start', () => {
     // Title should be visible
     await expect(startScreen.locator('h1')).toContainText('Start Your Vaalitentti');
 
-    // Language buttons should be visible
+    // Language buttons should be visible (FI and EN are supported)
     await expect(page.getByTestId('language-fi')).toBeVisible();
     await expect(page.getByTestId('language-en')).toBeVisible();
-    await expect(page.getByTestId('language-sv')).toBeVisible();
 
-    // Finnish should be selected by default (has the active styling)
-    const fiBtnClass = await page.getByTestId('language-fi').getAttribute('class');
-    expect(fiBtnClass).toContain('bg-accent-blue');
+    // English should be selected by default (has the active styling)
+    const enBtnClass = await page.getByTestId('language-en').getAttribute('class');
+    expect(enBtnClass).toContain('bg-accent-blue');
 
     // Start button should be visible
     await expect(page.getByTestId('start-tentti-button')).toBeVisible();
@@ -298,19 +297,19 @@ test.describe('Language selection', () => {
 
     await expect(page.getByTestId('start-screen')).toBeVisible();
 
-    // Select Swedish
-    const svButton = page.getByTestId('language-sv');
-    await svButton.click();
+    // Select Finnish (switching from default English)
+    const fiButton = page.getByTestId('language-fi');
+    await fiButton.click();
 
-    // Verify Swedish is selected
-    const svClass = await svButton.getAttribute('class');
-    expect(svClass).toContain('bg-accent-blue');
+    // Verify Finnish is selected
+    const fiClass = await fiButton.getAttribute('class');
+    expect(fiClass).toContain('bg-accent-blue');
 
-    // Finnish should NOT be selected
-    const fiClass = await page.getByTestId('language-fi').getAttribute('class');
-    expect(fiClass).not.toContain('bg-accent-blue');
+    // English should NOT be selected
+    const enClass = await page.getByTestId('language-en').getAttribute('class');
+    expect(enClass).not.toContain('bg-accent-blue');
 
-    // Start the session with Swedish
+    // Start the session with Finnish
     await page.getByTestId('start-tentti-button').click();
 
     // Chat should start

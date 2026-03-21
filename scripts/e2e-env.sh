@@ -154,7 +154,7 @@ done
 # ─── Serve frontend static site ─────────────────────────────────────────────
 echo ""
 echo "▸ Serving frontend static site on port 3000..."
-npx serve packages/frontend/out -l 3000 -s --no-clipboard &
+npx serve packages/frontend/out -l 3000 --no-clipboard &
 FRONTEND_SERVER_PID=$!
 
 # Wait for the frontend to be ready

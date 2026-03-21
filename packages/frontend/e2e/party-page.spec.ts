@@ -14,8 +14,8 @@ test.describe('Party page', () => {
     });
 
     test('displays party name and abbreviation', async ({ page }) => {
-      await expect(page.locator('h1').first()).toContainText('Kansallinen Kokoomus');
-      await expect(page.getByText('KOK')).toBeVisible();
+      await expect(page.locator('main h1').first()).toContainText('Kansallinen Kokoomus');
+      await expect(page.getByText('KOK', { exact: true })).toBeVisible();
     });
 
     test('displays party roast content', async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('Party page', () => {
     test('shows empty state for party roast', async ({ page }) => {
       await page.goto('/parties/kesk');
 
-      await expect(page.locator('h1').first()).toContainText('Suomen Keskusta');
+      await expect(page.locator('main h1').first()).toContainText('Suomen Keskusta');
 
       // No roast content container
       await expect(page.getByTestId('content-container-roast')).not.toBeVisible();
