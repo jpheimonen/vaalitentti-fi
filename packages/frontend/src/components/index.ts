@@ -22,6 +22,10 @@ export type { ChatTranscriptProps } from './ChatTranscript';
 export { CandidatePhoto } from './CandidatePhoto';
 export type { CandidatePhotoProps } from './CandidatePhoto';
 
+// Candidate page sections
+export { VaalikoneAnswers } from './VaalikoneAnswers';
+export type { VaalikoneAnswersProps } from './VaalikoneAnswers';
+
 // Empty states
 export { EmptyStateNoRoast } from './EmptyStateNoRoast';
 export { EmptyStateNoTentti } from './EmptyStateNoTentti';

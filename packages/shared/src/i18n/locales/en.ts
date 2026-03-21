@@ -109,6 +109,13 @@ export const en: TranslationStrings = {
       completedOn: 'Completed on {{date}}',
       duration: 'Duration: {{duration}}',
       messageCount: '{{count}} messages exchanged',
+      startedAt: 'Started {{date}}',
+      finalizedAt: 'Ended {{date}}',
+      language: 'Language',
+      sessionInfo: 'Session Info',
+      endedByCandidate: 'Ended by candidate',
+      endedByTimeout: 'Ended due to inactivity',
+      endedByHardLimit: 'Time limit reached',
     },
     metadata: {
       title: 'Candidate Info',
@@ -125,6 +132,19 @@ export const en: TranslationStrings = {
       title: 'Vaalikone Answers',
       showAll: 'Show all {{count}} answers',
       hideAnswers: 'Hide answers',
+      answer: 'Answer',
+      justification: 'Justification',
+    },
+    navigation: {
+      backToConstituency: '← {{name}}',
+      partyPage: '{{name}}',
+      previousCandidate: '← Previous',
+      nextCandidate: 'Next →',
+    },
+    meta: {
+      description:
+        'AI-generated roast and vaalitentti for {{name}} ({{party}}, {{constituency}}). Read the brutal analysis at Vaalitentti.fi.',
+      titleSuffix: '— Vaalitentti.fi',
     },
   },
 

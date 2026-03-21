@@ -3,7 +3,13 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "out/**", ".next/**"]
+      "outputs": ["dist/**", "out/**", ".next/**"],
+      "passThroughEnv": [
+        "SKIP_TRANSCRIPT_FETCH",
+        "TRANSCRIPT_EXPORT_URL",
+        "BUILD_SECRET",
+        "BACKEND_URL"
+      ]
     },
     "dev": {
       "cache": false,
