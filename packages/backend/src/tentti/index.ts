@@ -5,21 +5,27 @@
  */
 
 // Route factory
-export { createTenttiRoutes } from './routes.js';
+export { createTenttiRoutes, type TenttiRoutesOptions } from './routes.js';
 
 // Service functions
 export {
   startTentti,
+  startTenttiWithStreaming,
   resumeTentti,
   sendMessage,
+  sendMessageWithStreaming,
+  persistAIResponse,
   endTentti,
   getSessionStatus,
   SessionAlreadyExistsError,
   NoSessionError,
   SessionFinalizedError,
+  CandidateNotFoundError,
   type StartTenttiResult,
+  type StartTenttiStreamResult,
   type ResumeTenttiResult,
   type SendMessageResult,
+  type SendMessageStreamResult,
   type SessionStatusResult,
 } from './service.js';
 

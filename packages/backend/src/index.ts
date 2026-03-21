@@ -6,6 +6,14 @@ import {
   getConfiguredAuthProvider,
   createStubAuthProvider,
 } from './auth/index.js';
+import {
+  getAIProviderConfig,
+  createLanguageModel,
+  createAIService,
+  AIProviderConfigError,
+} from './ai/index.js';
+import { resolvePersonalityConfig } from '@vaalitentti/shared';
+import type { TenttiRoutesOptions } from './tentti/routes.js';
 
 const port = parseInt(process.env.PORT || '3001', 10);
 
@@ -15,10 +23,40 @@ const { db } = createDbConnection();
 // Register auth providers (stub is the default for development)
 registerAuthProvider(createStubAuthProvider({ db }));
 
-// Get the configured provider and mount portal routes
-const authProvider = getConfiguredAuthProvider();
-mountPortalRoutes(authProvider, db);
+// Initialize AI service (optional — falls back to placeholders if not configured)
+async function initializeAndStart(): Promise<void> {
+  let tenttiOptions: TenttiRoutesOptions = {};
 
-serve({ fetch: app.fetch, port }, (info) => {
-  console.log(`Backend server running on http://localhost:${info.port}`);
+  try {
+    const aiConfig = getAIProviderConfig();
+    const model = createLanguageModel(aiConfig);
+    const aiService = createAIService(model);
+    const personality = await resolvePersonalityConfig();
+
+    tenttiOptions = { aiService, personality };
+    console.log(`AI service initialized: ${aiConfig.provider}/${aiConfig.model}`);
+  } catch (error) {
+    if (error instanceof AIProviderConfigError) {
+      console.warn(
+        `AI service not configured: ${error.message}. Using placeholder responses.`,
+      );
+    } else {
+      console.warn(
+        `Failed to initialize AI service: ${error instanceof Error ? error.message : String(error)}. Using placeholder responses.`,
+      );
+    }
+  }
+
+  // Get the configured provider and mount portal routes
+  const authProvider = getConfiguredAuthProvider();
+  mountPortalRoutes(authProvider, db, tenttiOptions);
+
+  serve({ fetch: app.fetch, port }, (info) => {
+    console.log(`Backend server running on http://localhost:${info.port}`);
+  });
+}
+
+initializeAndStart().catch((error) => {
+  console.error('Failed to start server:', error);
+  process.exit(1);
 });
