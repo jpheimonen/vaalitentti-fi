@@ -1,5 +1,5 @@
 import { serve } from '@hono/node-server';
-import { app, mountPortalRoutes } from './app.js';
+import { app, mountPortalRoutes, mountExportRoutes } from './app.js';
 import { createDbConnection } from './db/connection.js';
 import {
   registerAuthProvider,
@@ -15,6 +15,7 @@ import {
 import { resolvePersonalityConfig } from '@vaalitentti/shared';
 import type { TenttiRoutesOptions } from './tentti/routes.js';
 import { getTimeoutConfig, createTimeoutWorker } from './tentti/index.js';
+import { getRebuildConfig, getBuildSecretConfig, createPostFinalizationHook } from './rebuild/index.js';
 
 const port = parseInt(process.env.PORT || '3001', 10);
 
@@ -48,13 +49,35 @@ async function initializeAndStart(): Promise<void> {
     }
   }
 
+  // Initialize rebuild configuration and post-finalization hook
+  const rebuildConfig = getRebuildConfig();
+  const postFinalizationHook = createPostFinalizationHook(rebuildConfig);
+  tenttiOptions.postFinalizationHook = postFinalizationHook;
+
+  if (rebuildConfig.enabled) {
+    console.log(
+      `Rebuild trigger enabled: ${rebuildConfig.repoOwner}/${rebuildConfig.repoName} ` +
+        `(event: ${rebuildConfig.eventType}).`,
+    );
+  } else {
+    console.log('Rebuild trigger disabled. Set REBUILD_ENABLED=true to enable.');
+  }
+
+  // Initialize build secret and mount export routes
+  const buildSecretConfig = getBuildSecretConfig();
+  mountExportRoutes(db, buildSecretConfig.buildSecret);
+
   // Get the configured provider and mount portal routes
   const authProvider = getConfiguredAuthProvider();
   mountPortalRoutes(authProvider, db, tenttiOptions);
 
-  // Start the timeout enforcement worker
+  // Start the timeout enforcement worker (with post-finalization hook)
   const timeoutConfig = getTimeoutConfig();
-  const timeoutWorker = createTimeoutWorker({ db, config: timeoutConfig });
+  const timeoutWorker = createTimeoutWorker({
+    db,
+    config: timeoutConfig,
+    postFinalizationHook,
+  });
   timeoutWorker.start();
 
   const server = serve({ fetch: app.fetch, port }, (info) => {

@@ -4,6 +4,7 @@ import { createAuthMiddleware } from './auth/middleware.js';
 import type { AuthVariables } from './auth/middleware.js';
 import type { AuthProvider } from './auth/types.js';
 import { createTenttiRoutes, type TenttiRoutesOptions } from './tentti/routes.js';
+import { createExportRoutes } from './rebuild/export-routes.js';
 
 export const app = new Hono();
 
@@ -36,4 +37,21 @@ export function mountPortalRoutes(
   portalApp.route('/tentti', tenttiRoutes);
 
   app.route('/portal', portalApp);
+}
+
+/**
+ * Mount the build-time export routes.
+ *
+ * These routes are protected by a shared build secret (not auth middleware).
+ * Used by the frontend build process to fetch finalized transcripts.
+ *
+ * @param db - The database instance for DAL operations.
+ * @param buildSecret - The shared secret for endpoint protection.
+ */
+export function mountExportRoutes(
+  db: NodePgDatabase,
+  buildSecret: string,
+): void {
+  const exportRoutes = createExportRoutes(db, buildSecret);
+  app.route('/build', exportRoutes);
 }

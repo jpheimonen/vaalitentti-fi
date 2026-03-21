@@ -34,6 +34,7 @@ import {
   CandidateNotFoundError,
 } from './service.js';
 import { InvalidStateTransitionError } from './state-machine.js';
+import type { PostFinalizationHook } from './timeout-service.js';
 import type { AIService } from '../ai/ai-service.js';
 import {
   AIError,
@@ -50,6 +51,8 @@ export interface TenttiRoutesOptions {
   aiService?: AIService;
   /** The AI personality config. Required when aiService is provided. */
   personality?: AIPersonalityConfig;
+  /** Post-finalization hook called after candidate-initiated session end. */
+  postFinalizationHook?: PostFinalizationHook;
 }
 
 /**
@@ -64,7 +67,7 @@ export function createTenttiRoutes(
   options: TenttiRoutesOptions = {},
 ): Hono<{ Variables: AuthVariables }> {
   const tentti = new Hono<{ Variables: AuthVariables }>();
-  const { aiService, personality } = options;
+  const { aiService, personality, postFinalizationHook } = options;
 
   /**
    * POST /start — Create a new tentti session.
@@ -357,7 +360,7 @@ export function createTenttiRoutes(
     const auth = getAuthContext(c);
 
     try {
-      const session = await endTentti(db, auth.candidateSlug);
+      const session = await endTentti(db, auth.candidateSlug, postFinalizationHook);
       return c.json({ session });
     } catch (error) {
       if (error instanceof NoSessionError) {

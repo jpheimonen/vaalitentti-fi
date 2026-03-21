@@ -30,6 +30,7 @@ import {
 } from '../db/dal/messages.js';
 import { getCandidateBySlug } from '../db/dal/candidates.js';
 import { validateTransition, isFinalized, getFinalizationReason } from './state-machine.js';
+import type { PostFinalizationHook } from './timeout-service.js';
 import type { AIService, AIStreamResult } from '../ai/ai-service.js';
 import {
   chatMessagesToModelMessages,
@@ -337,6 +338,10 @@ export async function persistAIResponse(
 /**
  * End a tentti session (candidate-initiated finalization).
  *
+ * After finalization, calls the post-finalization hook (if provided) for
+ * transcript publication and rebuild triggering. Hook errors are logged
+ * but do not affect the finalization result.
+ *
  * @throws {NoSessionError} If no session exists.
  * @throws {SessionFinalizedError} If the session is already finalized.
  * @throws {InvalidStateTransitionError} If the state transition is invalid.
@@ -344,6 +349,7 @@ export async function persistAIResponse(
 export async function endTentti(
   db: NodePgDatabase,
   candidateSlug: string,
+  postFinalizationHook?: PostFinalizationHook,
 ): Promise<TenttiSession> {
   const session = await getSessionByCandidateSlug(db, candidateSlug);
   if (!session) {
@@ -363,6 +369,19 @@ export async function endTentti(
 
   if (!updated) {
     throw new Error(`Failed to update session state for candidate "${candidateSlug}".`);
+  }
+
+  // Call the post-finalization hook if provided
+  if (postFinalizationHook) {
+    try {
+      await postFinalizationHook(updated);
+    } catch (hookError) {
+      // Log hook errors but don't fail the finalization
+      console.error(
+        `[endTentti] Post-finalization hook failed for session ${updated.id}: ` +
+          `${hookError instanceof Error ? hookError.message : String(hookError)}`,
+      );
+    }
   }
 
   return updated;
