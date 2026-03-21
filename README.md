@@ -46,11 +46,11 @@ npm run dev
 
 Services:
 
-| Service       | URL                    | Description                  |
-| ------------- | ---------------------- | ---------------------------- |
-| Public site   | http://localhost:3000   | Next.js static site          |
-| Backend API   | http://localhost:3001   | Hono server + health: `/health` |
-| Portal        | http://localhost:5173   | Vite React SPA               |
+| Service     | URL                   | Description                     |
+| ----------- | --------------------- | ------------------------------- |
+| Public site | http://localhost:3000 | Next.js static site             |
+| Backend API | http://localhost:3001 | Hono server + health: `/health` |
+| Portal      | http://localhost:5173 | Vite React SPA                  |
 
 ## Scripts
 
@@ -68,21 +68,21 @@ npm run test:e2e:local # Full E2E with auto-provisioned PostgreSQL (Docker)
 
 ## Environment Variables
 
-| Variable                      | Required | Description                                         |
-| ----------------------------- | -------- | --------------------------------------------------- |
-| `ANTHROPIC_API_KEY`           | No*      | Anthropic API key for AI chat                       |
-| `OPENAI_API_KEY`              | No*      | OpenAI API key (alternative provider)               |
-| `GOOGLE_GENERATIVE_AI_API_KEY`| No*      | Google AI key (alternative provider)                |
-| `AUTH_PROVIDER`               | No       | Auth provider (`stub` in dev, default)              |
-| `BUILD_SECRET`                | No       | Protects the transcript export endpoint             |
-| `SKIP_TRANSCRIPT_FETCH`       | No       | Set `true` to build frontend without backend        |
-| `VAALITENTTI_DB_HOST`         | No       | PostgreSQL host (default: `localhost`)               |
-| `VAALITENTTI_DB_PORT`         | No       | PostgreSQL port (default: `5432`)                    |
-| `VAALITENTTI_DB_NAME`         | No       | Database name (default: `vaalitentti`)               |
-| `VAALITENTTI_DB_USER`         | No       | Database user (default: `postgres`)                  |
-| `VAALITENTTI_DB_PASSWORD`     | No       | Database password (default: `postgres`)              |
+| Variable                       | Required | Description                                  |
+| ------------------------------ | -------- | -------------------------------------------- |
+| `ANTHROPIC_API_KEY`            | No\*     | Anthropic API key for AI chat                |
+| `OPENAI_API_KEY`               | No\*     | OpenAI API key (alternative provider)        |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | No\*     | Google AI key (alternative provider)         |
+| `AUTH_PROVIDER`                | No       | Auth provider (`stub` in dev, default)       |
+| `BUILD_SECRET`                 | No       | Protects the transcript export endpoint      |
+| `SKIP_TRANSCRIPT_FETCH`        | No       | Set `true` to build frontend without backend |
+| `VAALITENTTI_DB_HOST`          | No       | PostgreSQL host (default: `localhost`)       |
+| `VAALITENTTI_DB_PORT`          | No       | PostgreSQL port (default: `5432`)            |
+| `VAALITENTTI_DB_NAME`          | No       | Database name (default: `vaalitentti`)       |
+| `VAALITENTTI_DB_USER`          | No       | Database user (default: `postgres`)          |
+| `VAALITENTTI_DB_PASSWORD`      | No       | Database password (default: `postgres`)      |
 
-*At least one AI provider API key is needed for full portal functionality. Without one, AI responses use placeholder text.
+\*At least one AI provider API key is needed for full portal functionality. Without one, AI responses use placeholder text.
 
 ## Authentication
 
