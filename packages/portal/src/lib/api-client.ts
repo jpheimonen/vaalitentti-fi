@@ -113,15 +113,15 @@ function classifyStatus(status: number): ApiErrorType {
 }
 
 /**
- * Execute a fetch request with error handling.
- * Returns the parsed JSON response or throws ApiError.
+ * Execute a fetch and throw ApiError on network or HTTP errors.
+ *
+ * Returns the raw Response on success. Used by both apiFetch (JSON)
+ * and the SSE streaming functions to avoid duplicating fetch + error handling.
  */
-async function apiFetch<T>(
-  path: string,
+async function fetchWithErrorHandling(
+  url: string,
   options: RequestInit = {},
-): Promise<T> {
-  const url = `${getBaseUrl()}${path}`;
-
+): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(url, {
@@ -149,10 +149,73 @@ async function apiFetch<T>(
     throw new ApiError(errorMessage, classifyStatus(response.status), response.status);
   }
 
+  return response;
+}
+
+/**
+ * Execute a fetch request with error handling and JSON parsing.
+ * Returns the parsed JSON response or throws ApiError.
+ */
+async function apiFetch<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const url = `${getBaseUrl()}${path}`;
+  const response = await fetchWithErrorHandling(url, options);
+
   try {
     return (await response.json()) as T;
   } catch {
     throw new ApiError('Failed to parse response', 'unknown');
+  }
+}
+
+/**
+ * Parse an SSE stream and dispatch events to a callback.
+ *
+ * Handles the common SSE protocol parsing (buffering, line splitting,
+ * event/data extraction) that all three SSE consumers need.
+ * The caller provides an onEvent handler for event-specific logic.
+ *
+ * @throws {ApiError} If the response body is empty.
+ */
+async function parseSSEStream(
+  response: Response,
+  onEvent: (eventName: string, data: string) => void,
+): Promise<void> {
+  const body = response.body;
+  if (!body) {
+    throw new ApiError('Empty response body from SSE stream', 'server');
+  }
+
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let currentEvent = '';
+
+  try {
+    let streamDone = false;
+    while (!streamDone) {
+      const { done, value } = await reader.read();
+      if (done) {
+        streamDone = true;
+        continue;
+      }
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+
+      for (const line of lines) {
+        if (line.startsWith('event: ')) {
+          currentEvent = line.slice(7).trim();
+        } else if (line.startsWith('data: ')) {
+          onEvent(currentEvent, line.slice(6));
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
   }
 }
 
@@ -206,37 +269,16 @@ export async function startTenttiStreaming(
   callbacks: StreamStartCallbacks,
 ): Promise<void> {
   const url = `${getBaseUrl()}/start`;
-
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: buildHeaders(),
-      body: JSON.stringify({ language }),
-    });
-  } catch (error) {
-    throw new ApiError(
-      error instanceof Error ? error.message : 'Network request failed',
-      'network',
-    );
-  }
-
-  if (!response.ok) {
-    let errorMessage = `Request failed with status ${response.status}`;
-    try {
-      const body = await response.json();
-      if (body?.error) {
-        errorMessage = body.error;
-      }
-    } catch {
-      // Could not parse error body
-    }
-    throw new ApiError(errorMessage, classifyStatus(response.status), response.status);
-  }
+  const response = await fetchWithErrorHandling(url, {
+    method: 'POST',
+    body: JSON.stringify({ language }),
+  });
 
   const contentType = response.headers.get('content-type') || '';
   if (contentType.includes('text/event-stream')) {
-    await consumeStartSSEStreaming(response, callbacks);
+    await parseSSEStream(response, (eventName, data) => {
+      dispatchStartSSEEvent(eventName, data, callbacks);
+    });
     return;
   }
 
@@ -258,66 +300,29 @@ export async function startTenttiStreaming(
 }
 
 /**
- * Consume SSE stream from /start endpoint with streaming callbacks.
+ * Dispatch a single SSE event from the /start stream to the appropriate callback.
  */
-async function consumeStartSSEStreaming(
-  response: Response,
+function dispatchStartSSEEvent(
+  eventName: string,
+  data: string,
   callbacks: StreamStartCallbacks,
-): Promise<void> {
-  const body = response.body;
-  if (!body) {
-    throw new ApiError('Empty response body from SSE stream', 'server');
-  }
-
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let currentEvent = '';
-
-  try {
-    let streamDone = false;
-    while (!streamDone) {
-      const { done, value } = await reader.read();
-      if (done) {
-        streamDone = true;
-        continue;
-      }
-
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop() || '';
-
-      for (const line of lines) {
-        if (line.startsWith('event: ')) {
-          currentEvent = line.slice(7).trim();
-        } else if (line.startsWith('data: ')) {
-          const data = line.slice(6);
-
-          if (currentEvent === 'session') {
-            try {
-              const session = JSON.parse(data) as TenttiSession;
-              callbacks.onSession(session);
-            } catch { /* skip unparseable */ }
-          } else if (currentEvent === 'text-delta') {
-            callbacks.onTextDelta(data);
-          } else if (currentEvent === 'finish') {
-            try {
-              const msg = JSON.parse(data) as ChatMessage;
-              callbacks.onFinish(msg);
-            } catch { /* skip unparseable */ }
-          } else if (currentEvent === 'error') {
-            try {
-              const err = JSON.parse(data);
-              callbacks.onError(err.error || 'AI error during start');
-            } catch {
-              callbacks.onError('AI error during start');
-            }
-          }
-        }
-      }
-    }
-  } finally {
-    reader.releaseLock();
+): void {
+  switch (eventName) {
+    case 'session':
+      try { callbacks.onSession(JSON.parse(data) as TenttiSession); } catch { /* skip */ }
+      break;
+    case 'text-delta':
+      callbacks.onTextDelta(data);
+      break;
+    case 'finish':
+      try { callbacks.onFinish(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+      break;
+    case 'error':
+      try {
+        const err = JSON.parse(data);
+        callbacks.onError(err.error || 'AI error during start');
+      } catch { callbacks.onError('AI error during start'); }
+      break;
   }
 }
 
@@ -332,38 +337,15 @@ async function consumeStartSSEStreaming(
  */
 export async function startTentti(language: SupportedLanguage): Promise<StartResponse> {
   const url = `${getBaseUrl()}/start`;
-
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: buildHeaders(),
-      body: JSON.stringify({ language }),
-    });
-  } catch (error) {
-    throw new ApiError(
-      error instanceof Error ? error.message : 'Network request failed',
-      'network',
-    );
-  }
-
-  if (!response.ok) {
-    let errorMessage = `Request failed with status ${response.status}`;
-    try {
-      const body = await response.json();
-      if (body?.error) {
-        errorMessage = body.error;
-      }
-    } catch {
-      // Could not parse error body
-    }
-    throw new ApiError(errorMessage, classifyStatus(response.status), response.status);
-  }
+  const response = await fetchWithErrorHandling(url, {
+    method: 'POST',
+    body: JSON.stringify({ language }),
+  });
 
   // Check if response is SSE
   const contentType = response.headers.get('content-type') || '';
   if (contentType.includes('text/event-stream')) {
-    return consumeStartSSE(response);
+    return collectStartSSEAsResponse(response);
   }
 
   // JSON fallback — normalize { session, initialMessage } to { session, messages }
@@ -379,65 +361,35 @@ export async function startTentti(language: SupportedLanguage): Promise<StartRes
 }
 
 /**
- * Consume the SSE stream from /start and extract session + messages.
- * This bridges the SSE response into the same StartResponse shape.
+ * Consume the SSE stream from /start and collect into a StartResponse.
+ *
+ * Unlike the streaming variant, this ignores text-delta events and
+ * captures the final message from the finish event.
  */
-async function consumeStartSSE(response: Response): Promise<StartResponse> {
-  const body = response.body;
-  if (!body) {
-    throw new ApiError('Empty response body from SSE stream', 'server');
-  }
-
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
+async function collectStartSSEAsResponse(response: Response): Promise<StartResponse> {
   let session: TenttiSession | null = null;
-  let currentEvent = '';
   const messages: ChatMessage[] = [];
 
-  try {
-    let streamDone = false;
-    while (!streamDone) {
-      const { done, value } = await reader.read();
-      if (done) {
-        streamDone = true;
-        continue;
-      }
-
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop() || '';
-
-      for (const line of lines) {
-        if (line.startsWith('event: ')) {
-          currentEvent = line.slice(7).trim();
-        } else if (line.startsWith('data: ')) {
-          const data = line.slice(6);
-          if (currentEvent === 'session') {
-            try {
-              session = JSON.parse(data) as TenttiSession;
-            } catch { /* skip unparseable */ }
-          } else if (currentEvent === 'finish') {
-            try {
-              const msg = JSON.parse(data) as ChatMessage;
-              messages.push(msg);
-            } catch { /* skip unparseable */ }
-          } else if (currentEvent === 'error') {
-            try {
-              const err = JSON.parse(data);
-              throw new ApiError(err.error || 'AI error during start', 'server');
-            } catch (e) {
-              if (e instanceof ApiError) throw e;
-            }
-          }
-          // text-delta events are ignored here — the full text
-          // is captured in the finish event's message
+  await parseSSEStream(response, (eventName, data) => {
+    switch (eventName) {
+      case 'session':
+        try { session = JSON.parse(data) as TenttiSession; } catch { /* skip */ }
+        break;
+      case 'finish':
+        try { messages.push(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+        break;
+      case 'error':
+        try {
+          const err = JSON.parse(data);
+          throw new ApiError(err.error || 'AI error during start', 'server');
+        } catch (e) {
+          if (e instanceof ApiError) throw e;
         }
-      }
+        break;
+      // text-delta events are ignored — the full text
+      // is captured in the finish event's message
     }
-  } finally {
-    reader.releaseLock();
-  }
+  });
 
   if (!session) {
     throw new ApiError('No session received from SSE stream', 'server');
@@ -488,38 +440,17 @@ export async function sendMessageStreaming(
   callbacks: StreamMessageCallbacks,
 ): Promise<void> {
   const url = `${getBaseUrl()}/message`;
-
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: buildHeaders(),
-      body: JSON.stringify({ content }),
-    });
-  } catch (error) {
-    throw new ApiError(
-      error instanceof Error ? error.message : 'Network request failed',
-      'network',
-    );
-  }
-
-  if (!response.ok) {
-    let errorMessage = `Request failed with status ${response.status}`;
-    try {
-      const body = await response.json();
-      if (body?.error) {
-        errorMessage = body.error;
-      }
-    } catch {
-      // Could not parse error body
-    }
-    throw new ApiError(errorMessage, classifyStatus(response.status), response.status);
-  }
+  const response = await fetchWithErrorHandling(url, {
+    method: 'POST',
+    body: JSON.stringify({ content }),
+  });
 
   // Check if response is SSE
   const contentType = response.headers.get('content-type') || '';
   if (contentType.includes('text/event-stream')) {
-    await consumeMessageSSE(response, callbacks);
+    await parseSSEStream(response, (eventName, data) => {
+      dispatchMessageSSEEvent(eventName, data, callbacks);
+    });
     return;
   }
 
@@ -537,67 +468,29 @@ export async function sendMessageStreaming(
 }
 
 /**
- * Consume SSE stream from /message endpoint.
- * Dispatches events to callbacks as they arrive.
+ * Dispatch a single SSE event from the /message stream to the appropriate callback.
  */
-async function consumeMessageSSE(
-  response: Response,
+function dispatchMessageSSEEvent(
+  eventName: string,
+  data: string,
   callbacks: StreamMessageCallbacks,
-): Promise<void> {
-  const body = response.body;
-  if (!body) {
-    throw new ApiError('Empty response body from SSE stream', 'server');
-  }
-
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let currentEvent = '';
-
-  try {
-    let streamDone = false;
-    while (!streamDone) {
-      const { done, value } = await reader.read();
-      if (done) {
-        streamDone = true;
-        continue;
-      }
-
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop() || '';
-
-      for (const line of lines) {
-        if (line.startsWith('event: ')) {
-          currentEvent = line.slice(7).trim();
-        } else if (line.startsWith('data: ')) {
-          const data = line.slice(6);
-
-          if (currentEvent === 'candidate-message') {
-            try {
-              const msg = JSON.parse(data) as ChatMessage;
-              callbacks.onCandidateMessage(msg);
-            } catch { /* skip unparseable */ }
-          } else if (currentEvent === 'text-delta') {
-            callbacks.onTextDelta(data);
-          } else if (currentEvent === 'finish') {
-            try {
-              const msg = JSON.parse(data) as ChatMessage;
-              callbacks.onFinish(msg);
-            } catch { /* skip unparseable */ }
-          } else if (currentEvent === 'error') {
-            try {
-              const err = JSON.parse(data);
-              callbacks.onError(err.error || 'AI error during response');
-            } catch {
-              callbacks.onError('AI error during response');
-            }
-          }
-        }
-      }
-    }
-  } finally {
-    reader.releaseLock();
+): void {
+  switch (eventName) {
+    case 'candidate-message':
+      try { callbacks.onCandidateMessage(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+      break;
+    case 'text-delta':
+      callbacks.onTextDelta(data);
+      break;
+    case 'finish':
+      try { callbacks.onFinish(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+      break;
+    case 'error':
+      try {
+        const err = JSON.parse(data);
+        callbacks.onError(err.error || 'AI error during response');
+      } catch { callbacks.onError('AI error during response'); }
+      break;
   }
 }
 

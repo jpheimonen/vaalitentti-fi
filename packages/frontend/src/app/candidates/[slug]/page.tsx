@@ -462,44 +462,10 @@ function buildTranscriptMetadata(transcript: ExportedTranscript): string {
   }
 
   // Started date
-  if (transcript.metadata.createdAt) {
-    try {
-      const date = new Date(transcript.metadata.createdAt);
-      if (!isNaN(date.getTime())) {
-        parts.push(
-          t('candidatePage.transcript.startedAt', 'en', {
-            date: date.toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            }),
-          }),
-        );
-      }
-    } catch {
-      // Skip if date is unparseable
-    }
-  }
+  appendFormattedDate(parts, transcript.metadata.createdAt, 'candidatePage.transcript.startedAt');
 
   // Finalized date
-  if (transcript.metadata.finalizedAt) {
-    try {
-      const date = new Date(transcript.metadata.finalizedAt);
-      if (!isNaN(date.getTime())) {
-        parts.push(
-          t('candidatePage.transcript.finalizedAt', 'en', {
-            date: date.toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            }),
-          }),
-        );
-      }
-    } catch {
-      // Skip if date is unparseable
-    }
-  }
+  appendFormattedDate(parts, transcript.metadata.finalizedAt, 'candidatePage.transcript.finalizedAt');
 
   return parts.join(' · ');
 }
@@ -566,4 +532,33 @@ function PrevNextNavigation({
       )}
     </nav>
   );
+}
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+/**
+ * Format an ISO date string and append a translated label to the parts array.
+ * Silently skips null, empty, or unparseable dates.
+ */
+function appendFormattedDate(
+  parts: string[],
+  isoDate: string | null | undefined,
+  translationKey: string,
+): void {
+  if (!isoDate) return;
+  try {
+    const date = new Date(isoDate);
+    if (isNaN(date.getTime())) return;
+    parts.push(
+      t(translationKey, 'en', {
+        date: date.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        }),
+      }),
+    );
+  } catch {
+    // Skip unparseable dates
+  }
 }

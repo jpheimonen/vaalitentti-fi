@@ -119,6 +119,82 @@ function getContentDataDir(): string {
   return path.join(process.cwd(), '..', 'content', 'data');
 }
 
+// ─── Collection Helpers ──────────────────────────────────────────────────────
+
+/** Build a Map from an array, keyed by the result of `keyFn`. */
+function indexBy<T>(items: T[], keyFn: (item: T) => string): Map<string, T> {
+  const map = new Map<string, T>();
+  for (const item of items) {
+    map.set(keyFn(item), item);
+  }
+  return map;
+}
+
+/** Group an array into a Map of arrays, keyed by the result of `keyFn`. */
+function groupBy<T>(items: T[], keyFn: (item: T) => string): Map<string, T[]> {
+  const map = new Map<string, T[]>();
+  for (const item of items) {
+    const key = keyFn(item);
+    const list = map.get(key) || [];
+    list.push(item);
+    map.set(key, list);
+  }
+  return map;
+}
+
+/** Sort each group of candidates by last name, then first name (Finnish locale). */
+function sortGroupedCandidates(groups: Map<string, Candidate[]>): void {
+  for (const [, list] of groups) {
+    list.sort((a, b) => {
+      const lastCmp = a.lastName.localeCompare(b.lastName, 'fi');
+      return lastCmp !== 0 ? lastCmp : a.firstName.localeCompare(b.firstName, 'fi');
+    });
+  }
+}
+
+/**
+ * Extract a navigation link (slug + full name) from a candidate at the given
+ * index, or null if the index is out of bounds.
+ */
+function candidateNavLink(
+  candidates: Candidate[],
+  index: number,
+): { slug: string; name: string } | null {
+  const c = candidates[index];
+  if (!c) return null;
+  return { slug: c.slug, name: `${c.firstName} ${c.lastName}` };
+}
+
+/** Convert raw candidates to display-ready list items using content lookup maps. */
+function toCandidateListItems(
+  candidates: Candidate[],
+  content: AllContent,
+): CandidateListItem[] {
+  return candidates.map((candidate) => ({
+    candidate,
+    partyName:
+      content.partyMap.get(candidate.partySlug)?.name ?? candidate.partySlug,
+    constituencyName:
+      content.constituencyMap.get(candidate.constituencySlug)?.name ??
+      candidate.constituencySlug,
+    hasRoast: content.roastMap.has(candidate.slug),
+    hasTranscript: content.transcriptMap.has(candidate.slug),
+  }));
+}
+
+/** Compute roast/transcript stats from a list of candidate items. */
+function computeListStats(items: CandidateListItem[]): {
+  totalCandidates: number;
+  roastedCount: number;
+  tenttiCount: number;
+} {
+  return {
+    totalCandidates: items.length,
+    roastedCount: items.filter((c) => c.hasRoast).length,
+    tenttiCount: items.filter((c) => c.hasTranscript).length,
+  };
+}
+
 // ─── Transcript Fetching ─────────────────────────────────────────────────────
 
 /**
@@ -249,59 +325,18 @@ async function loadAllContentInternal(): Promise<AllContent> {
   );
 
   // Build lookup maps
-  const partyMap = new Map<string, Party>();
-  for (const party of parties) {
-    partyMap.set(party.slug, party);
-  }
+  const partyMap = indexBy(parties, (p) => p.slug);
+  const constituencyMap = indexBy(constituencies, (c) => c.slug);
+  const roastMap = indexBy(roasts, (r) => r.candidateSlug);
+  const partyRoastMap = indexBy(partyRoasts, (pr) => pr.partySlug);
+  const transcriptMap = indexBy(transcripts, (t) => t.candidateSlug);
 
-  const constituencyMap = new Map<string, Constituency>();
-  for (const constituency of constituencies) {
-    constituencyMap.set(constituency.slug, constituency);
-  }
+  // Group candidates by constituency and party, sorted by name
+  const candidatesByConstituency = groupBy(candidates, (c) => c.constituencySlug);
+  sortGroupedCandidates(candidatesByConstituency);
 
-  const roastMap = new Map<string, Roast>();
-  for (const roast of roasts) {
-    roastMap.set(roast.candidateSlug, roast);
-  }
-
-  const partyRoastMap = new Map<string, PartyRoast>();
-  for (const partyRoast of partyRoasts) {
-    partyRoastMap.set(partyRoast.partySlug, partyRoast);
-  }
-
-  const transcriptMap = new Map<string, ExportedTranscript>();
-  for (const transcript of transcripts) {
-    transcriptMap.set(transcript.candidateSlug, transcript);
-  }
-
-  // Sort function for candidates: by last name then first name
-  const sortCandidates = (list: Candidate[]) =>
-    list.sort((a, b) => {
-      const lastCmp = a.lastName.localeCompare(b.lastName, 'fi');
-      return lastCmp !== 0 ? lastCmp : a.firstName.localeCompare(b.firstName, 'fi');
-    });
-
-  // Group candidates by constituency, sorted by last name then first name
-  const candidatesByConstituency = new Map<string, Candidate[]>();
-  for (const candidate of candidates) {
-    const list = candidatesByConstituency.get(candidate.constituencySlug) || [];
-    list.push(candidate);
-    candidatesByConstituency.set(candidate.constituencySlug, list);
-  }
-  for (const [slug, list] of candidatesByConstituency) {
-    candidatesByConstituency.set(slug, sortCandidates(list));
-  }
-
-  // Group candidates by party, sorted by last name then first name
-  const candidatesByParty = new Map<string, Candidate[]>();
-  for (const candidate of candidates) {
-    const list = candidatesByParty.get(candidate.partySlug) || [];
-    list.push(candidate);
-    candidatesByParty.set(candidate.partySlug, list);
-  }
-  for (const [slug, list] of candidatesByParty) {
-    candidatesByParty.set(slug, sortCandidates(list));
-  }
+  const candidatesByParty = groupBy(candidates, (c) => c.partySlug);
+  sortGroupedCandidates(candidatesByParty);
 
   return {
     candidates,
@@ -367,21 +402,8 @@ export async function getCandidatePageData(
     content.candidatesByConstituency.get(candidate.constituencySlug) || [];
   const currentIndex = constituencyCandidates.findIndex((c) => c.slug === slug);
 
-  const prevCandidate =
-    currentIndex > 0
-      ? {
-          slug: constituencyCandidates[currentIndex - 1]!.slug,
-          name: `${constituencyCandidates[currentIndex - 1]!.firstName} ${constituencyCandidates[currentIndex - 1]!.lastName}`,
-        }
-      : null;
-
-  const nextCandidate =
-    currentIndex < constituencyCandidates.length - 1
-      ? {
-          slug: constituencyCandidates[currentIndex + 1]!.slug,
-          name: `${constituencyCandidates[currentIndex + 1]!.firstName} ${constituencyCandidates[currentIndex + 1]!.lastName}`,
-        }
-      : null;
+  const prevCandidate = candidateNavLink(constituencyCandidates, currentIndex - 1);
+  const nextCandidate = candidateNavLink(constituencyCandidates, currentIndex + 1);
 
   return {
     candidate,
@@ -441,21 +463,8 @@ export async function getPartyPageData(slug: string): Promise<PartyPageData | nu
   const partyRoast = content.partyRoastMap.get(slug) || null;
   const partyCandidates = content.candidatesByParty.get(slug) || [];
 
-  const candidates: CandidateListItem[] = partyCandidates.map((candidate) => ({
-    candidate,
-    partyName: party.name,
-    constituencyName:
-      content.constituencyMap.get(candidate.constituencySlug)?.name ??
-      candidate.constituencySlug,
-    hasRoast: content.roastMap.has(candidate.slug),
-    hasTranscript: content.transcriptMap.has(candidate.slug),
-  }));
-
-  const stats = {
-    totalCandidates: candidates.length,
-    roastedCount: candidates.filter((c) => c.hasRoast).length,
-    tenttiCount: candidates.filter((c) => c.hasTranscript).length,
-  };
+  const candidates = toCandidateListItems(partyCandidates, content);
+  const stats = computeListStats(candidates);
 
   return { party, partyRoast, candidates, stats };
 }
@@ -497,14 +506,7 @@ export async function getConstituencyPageData(
 
   const constituencyCandidates = content.candidatesByConstituency.get(slug) || [];
 
-  const candidates: CandidateListItem[] = constituencyCandidates.map((candidate) => ({
-    candidate,
-    partyName:
-      content.partyMap.get(candidate.partySlug)?.name ?? candidate.partySlug,
-    constituencyName: constituency.name,
-    hasRoast: content.roastMap.has(candidate.slug),
-    hasTranscript: content.transcriptMap.has(candidate.slug),
-  }));
+  const candidates = toCandidateListItems(constituencyCandidates, content);
 
   // Build party breakdown: count candidates per party
   const partyCountMap = new Map<string, number>();
@@ -525,11 +527,7 @@ export async function getConstituencyPageData(
     }))
     .sort((a, b) => b.count - a.count || a.party.name.localeCompare(b.party.name, 'fi'));
 
-  const stats = {
-    totalCandidates: candidates.length,
-    roastedCount: candidates.filter((c) => c.hasRoast).length,
-    tenttiCount: candidates.filter((c) => c.hasTranscript).length,
-  };
+  const stats = computeListStats(candidates);
 
   return { constituency, candidates, partyBreakdown, stats };
 }
@@ -592,19 +590,10 @@ export async function getFrontPageData(): Promise<FrontPageData> {
     content.transcriptMap,
   );
 
-  const featuredCandidates: CandidateListItem[] = ranked.map(({ slug }) => {
-    const candidate = content.candidates.find((c) => c.slug === slug)!;
-    return {
-      candidate,
-      partyName:
-        content.partyMap.get(candidate.partySlug)?.name ?? candidate.partySlug,
-      constituencyName:
-        content.constituencyMap.get(candidate.constituencySlug)?.name ??
-        candidate.constituencySlug,
-      hasRoast: content.roastMap.has(slug),
-      hasTranscript: content.transcriptMap.has(slug),
-    };
-  });
+  const rankedCandidates = ranked
+    .map(({ slug }) => content.candidates.find((c) => c.slug === slug)!)
+    .filter(Boolean);
+  const featuredCandidates = toCandidateListItems(rankedCandidates, content);
 
   // Featured parties: parties that have party roasts, sorted by candidate count
   const featuredParties = content.parties

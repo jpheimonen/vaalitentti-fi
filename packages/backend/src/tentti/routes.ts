@@ -35,7 +35,7 @@ import {
 } from './service.js';
 import { InvalidStateTransitionError } from './state-machine.js';
 import type { PostFinalizationHook } from './timeout-service.js';
-import type { AIService } from '../ai/ai-service.js';
+import type { AIService, AIStreamResult } from '../ai/ai-service.js';
 import {
   AIError,
   AIProviderUnavailableError,
@@ -117,70 +117,9 @@ export function createTenttiRoutes(
         );
 
         return streamSSE(c, async (stream) => {
-          // Track whether the client is still connected
-          let clientConnected = true;
-
-          const safeWriteSSE = async (event: string, data: string) => {
-            if (!clientConnected) return;
-            try {
-              await stream.writeSSE({ event, data });
-            } catch {
-              clientConnected = false;
-            }
-          };
-
-          // Send the session data first
+          const safeWriteSSE = createSafeSSEWriter(stream);
           await safeWriteSSE('session', JSON.stringify(result.session));
-
-          let fullText = '';
-          let streamingError: AIError | null = null;
-
-          try {
-            // Stream AI text chunks.
-            // Individual writeSSE calls are wrapped in safeWriteSSE so that
-            // a client disconnect does NOT break the for-await loop. This
-            // ensures the stream is fully consumed even when the client is
-            // gone, which is critical: the Vercel AI SDK uses backpressure,
-            // so generation only completes when the stream is consumed.
-            for await (const chunk of result.aiStream.textStream) {
-              fullText += chunk;
-              await safeWriteSSE('text-delta', chunk);
-            }
-          } catch (error) {
-            streamingError = error instanceof AIError ? error : null;
-            // Even on streaming error, persist what we have if any
-          }
-
-          // Persist the AI message regardless of client connection.
-          // Use locally accumulated fullText — it's always available and
-          // doesn't depend on the SDK's fullText promise resolving.
-          try {
-            if (streamingError && fullText.length === 0) {
-              // No text collected and AI errored — send error event
-              await safeWriteSSE(
-                'error',
-                JSON.stringify({
-                  error: streamingError.message,
-                  type: getErrorType(streamingError),
-                }),
-              );
-              return;
-            }
-
-            const textToSave = fullText;
-            const aiMessage = await persistAIResponse(db, result.session.id, textToSave);
-
-            await safeWriteSSE('finish', JSON.stringify(aiMessage));
-          } catch (error) {
-            const aiError = error instanceof AIError ? error : null;
-            await safeWriteSSE(
-              'error',
-              JSON.stringify({
-                error: aiError?.message || 'Failed to generate AI response.',
-                type: aiError ? getErrorType(aiError) : 'unknown',
-              }),
-            );
-          }
+          await streamAIResponseToSSE(safeWriteSSE, result.aiStream, db, result.session.id);
         });
       } catch (error) {
         if (error instanceof SessionAlreadyExistsError) {
@@ -265,61 +204,9 @@ export function createTenttiRoutes(
         );
 
         return streamSSE(c, async (stream) => {
-          let clientConnected = true;
-
-          const safeWriteSSE = async (event: string, data: string) => {
-            if (!clientConnected) return;
-            try {
-              await stream.writeSSE({ event, data });
-            } catch {
-              clientConnected = false;
-            }
-          };
-
-          // Send the candidate message first
+          const safeWriteSSE = createSafeSSEWriter(stream);
           await safeWriteSSE('candidate-message', JSON.stringify(result.candidateMessage));
-
-          let fullText = '';
-          let streamingError: AIError | null = null;
-
-          try {
-            // Stream AI text chunks (see /start handler for rationale
-            // on safeWriteSSE and backpressure resilience).
-            for await (const chunk of result.aiStream.textStream) {
-              fullText += chunk;
-              await safeWriteSSE('text-delta', chunk);
-            }
-          } catch (error) {
-            streamingError = error instanceof AIError ? error : null;
-          }
-
-          // Persist the AI message regardless of client connection
-          try {
-            if (streamingError && fullText.length === 0) {
-              await safeWriteSSE(
-                'error',
-                JSON.stringify({
-                  error: streamingError.message,
-                  type: getErrorType(streamingError),
-                }),
-              );
-              return;
-            }
-
-            const textToSave = fullText;
-            const aiMessage = await persistAIResponse(db, result.sessionId, textToSave);
-
-            await safeWriteSSE('finish', JSON.stringify(aiMessage));
-          } catch (error) {
-            const aiError = error instanceof AIError ? error : null;
-            await safeWriteSSE(
-              'error',
-              JSON.stringify({
-                error: aiError?.message || 'Failed to generate AI response.',
-                type: aiError ? getErrorType(aiError) : 'unknown',
-              }),
-            );
-          }
+          await streamAIResponseToSSE(safeWriteSSE, result.aiStream, db, result.sessionId);
         });
       } catch (error) {
         if (error instanceof NoSessionError) {
@@ -407,4 +294,86 @@ function getErrorType(error: AIError): string {
   if (error instanceof AIRateLimitError) return 'rate_limit';
   if (error instanceof AIContentFilterError) return 'content_filter';
   return 'ai_error';
+}
+
+// ─── SSE Streaming Helpers ──────────────────────────────────────────────────
+
+/**
+ * Function signature for writing an SSE event that silently handles
+ * client disconnection.
+ */
+type SafeSSEWriter = (event: string, data: string) => Promise<void>;
+
+/**
+ * Create a writer that wraps stream.writeSSE and silently absorbs errors
+ * once the client disconnects. This ensures the AI stream is fully consumed
+ * even after client disconnect — critical because the Vercel AI SDK uses
+ * backpressure and generation only completes when the stream is consumed.
+ */
+function createSafeSSEWriter(
+  stream: { writeSSE: (input: { event: string; data: string }) => Promise<void> },
+): SafeSSEWriter {
+  let clientConnected = true;
+
+  return async (event: string, data: string) => {
+    if (!clientConnected) return;
+    try {
+      await stream.writeSSE({ event, data });
+    } catch {
+      clientConnected = false;
+    }
+  };
+}
+
+/**
+ * Consume an AI text stream, send chunks via SSE, and persist the result.
+ *
+ * Shared by the /start and /message handlers. Handles:
+ * - Streaming text-delta events to the client
+ * - Accumulating the full text locally (backpressure-resilient)
+ * - Persisting the AI message to the database after the stream finishes
+ * - Sending finish or error events
+ */
+async function streamAIResponseToSSE(
+  safeWriteSSE: SafeSSEWriter,
+  aiStream: AIStreamResult,
+  db: NodePgDatabase,
+  sessionId: string,
+): Promise<void> {
+  let fullText = '';
+  let streamingError: AIError | null = null;
+
+  try {
+    for await (const chunk of aiStream.textStream) {
+      fullText += chunk;
+      await safeWriteSSE('text-delta', chunk);
+    }
+  } catch (error) {
+    streamingError = error instanceof AIError ? error : null;
+  }
+
+  try {
+    if (streamingError && fullText.length === 0) {
+      await safeWriteSSE(
+        'error',
+        JSON.stringify({
+          error: streamingError.message,
+          type: getErrorType(streamingError),
+        }),
+      );
+      return;
+    }
+
+    const aiMessage = await persistAIResponse(db, sessionId, fullText);
+    await safeWriteSSE('finish', JSON.stringify(aiMessage));
+  } catch (error) {
+    const aiError = error instanceof AIError ? error : null;
+    await safeWriteSSE(
+      'error',
+      JSON.stringify({
+        error: aiError?.message || 'Failed to generate AI response.',
+        type: aiError ? getErrorType(aiError) : 'unknown',
+      }),
+    );
+  }
 }
