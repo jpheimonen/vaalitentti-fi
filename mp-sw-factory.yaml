@@ -1,0 +1,73 @@
+# mp-sw-factory.yaml — Vaalitentti.fi (AI election grilling platform)
+#
+# Turborepo monorepo: shared, content, backend, frontend, portal
+# Stack: TypeScript, Next.js, Vite+React, Hono, Drizzle/PostgreSQL, Vitest, Playwright
+
+install: |
+  Run `npm ci` from the repo root — this installs all workspace dependencies.
+  Node.js v24, npm v11. No other package managers (no yarn/pnpm/bun).
+
+  Turborepo manages the build pipeline. Packages depend on each other:
+    shared, content → built first (no internal deps)
+    frontend → depends on shared, content
+    portal → depends on shared
+    backend → depends on shared, content
+
+  After install, you may need `npm run build` to compile shared/content
+  before packages that depend on them can lint/typecheck/test.
+
+testing: |
+  Unit/integration tests use **Vitest** across all packages.
+
+  Run all tests: `npm test` (delegates to `turbo run test`).
+  Run a specific package's tests: `npm test --workspace=@vaalitentti/backend`
+  All packages have `passWithNoTests: true` in their vitest config.
+
+  Backend tests require a PostgreSQL database. Set these env vars:
+    VAALITENTTI_TEST_DB_HOST, VAALITENTTI_TEST_DB_PORT,
+    VAALITENTTI_TEST_DB_NAME, VAALITENTTI_TEST_DB_USER, VAALITENTTI_TEST_DB_PASSWORD
+  Run migrations first: `npm run db:migrate --workspace=@vaalitentti/backend`
+
+  Frontend and portal tests use jsdom + @testing-library/react.
+
+  E2E tests use **Playwright** (chromium). Three projects:
+    - "frontend" — public static site on port 3000
+    - "portal" — candidate portal SPA on port 3001
+    - "cross-system" — integration tests spanning portal → backend → frontend
+  Run E2E locally: `bash scripts/e2e-env.sh --local` (starts PostgreSQL via Docker,
+  builds everything, starts backend + frontend servers, runs Playwright).
+  Install browsers first: `npx playwright install --with-deps chromium`
+
+linting: |
+  Lint: `npm run lint` (delegates to `turbo run lint`, runs ESLint in each package).
+  Each package runs `eslint src/`. Config at root `.eslintrc.json` (ESLint v8).
+
+  Format check: `npm run format` (runs `prettier --check .`).
+  Format fix: `npm run format:fix` (runs `prettier --write .`).
+  Prettier ignores `tasks/` directory (see `.prettierignore`).
+
+  Type-check: `npm run typecheck` (delegates to `turbo run typecheck`, runs `tsc --noEmit` in each package).
+  Root tsconfig is `tsconfig.base.json`, packages extend it.
+
+  ESLint rules to note:
+    - `@typescript-eslint/no-unused-vars` is an error (prefix unused vars with `_`)
+    - `@typescript-eslint/no-explicit-any` is a warning
+
+logs: |
+  Development logs go to stdout. Run `npm run dev` to start all packages in dev mode.
+  Backend dev: `npm run dev --workspace=@vaalitentti/backend` (uses tsx watch).
+  Frontend dev: `npm run dev --workspace=@vaalitentti/frontend` (Next.js dev server).
+  Portal dev: `npm run dev --workspace=@vaalitentti/portal` (Vite dev server).
+
+coderabbit: auto
+
+steps:
+  run_lint:
+    check: "npm run format:fix && npm run lint && npm run format && npm run typecheck"
+    context: "npm run lint 2>&1 | tail -60; echo '---TYPECHECK---'; npm run typecheck 2>&1 | tail -60; echo '---FORMAT---'; npm run format 2>&1 | tail -30"
+  run_tests:
+    check: "npm test"
+    context: "npm test 2>&1 | tail -80"
+  check_build:
+    check: "SKIP_TRANSCRIPT_FETCH=true npm run build"
+    context: "SKIP_TRANSCRIPT_FETCH=true npm run build 2>&1 | tail -60"
