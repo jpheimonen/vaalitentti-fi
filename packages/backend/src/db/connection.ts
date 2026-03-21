@@ -74,7 +74,7 @@ export function createDbConnection(configOrTest?: DbConfig | boolean): DbConnect
     password: config.password,
   });
 
-  const db = drizzle({ client: pool });
+  const db = drizzle(pool);
 
   return {
     db,
