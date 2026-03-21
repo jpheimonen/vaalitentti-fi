@@ -22,7 +22,19 @@
       "dependsOn": ["^build"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "passThroughEnv": [
+        "VAALITENTTI_DB_HOST",
+        "VAALITENTTI_DB_PORT",
+        "VAALITENTTI_DB_NAME",
+        "VAALITENTTI_DB_USER",
+        "VAALITENTTI_DB_PASSWORD",
+        "VAALITENTTI_TEST_DB_HOST",
+        "VAALITENTTI_TEST_DB_PORT",
+        "VAALITENTTI_TEST_DB_NAME",
+        "VAALITENTTI_TEST_DB_USER",
+        "VAALITENTTI_TEST_DB_PASSWORD"
+      ]
     },
     "validate": {
       "dependsOn": ["^build"]
