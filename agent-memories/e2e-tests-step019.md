@@ -20,36 +20,38 @@
 
 - `cross-system.spec.ts` — Full pipeline: portal chat → end session → frontend rebuild → transcript on public site. Tagged via separate Playwright project with `dependencies: ['frontend', 'portal']`
 
-## Files Modified
-
-### Data-testid attributes added to:
-
-- `packages/frontend/src/app/page.tsx` — front-page, hero-section, featured-candidates
-- `packages/frontend/src/components/CandidateCard.tsx` — candidate-card-{slug}
-- `packages/frontend/src/components/TranslateButton.tsx` — translate-button, translate-joke-overlay, translate-joke-message, translate-dismiss-button
-- `packages/frontend/src/components/EmptyStateNoRoast.tsx` — empty-state-no-roast
-- `packages/frontend/src/components/EmptyStateNoTentti.tsx` — empty-state-no-tentti
-- `packages/frontend/src/components/ContentContainer.tsx` — content-container-{variant}
-- `packages/frontend/src/components/Navigation.tsx` — main-navigation
-- `packages/frontend/src/app/search/SearchPageClient.tsx` — search-input, party-filter, constituency-filter, search-results
-- `packages/portal/src/components/StartScreen.tsx` — start-screen, start-tentti-button, language-{code}
-- `packages/portal/src/components/CompletedScreen.tsx` — completed-screen
-
-### Config changes:
-
-- `playwright.config.ts` — Added third "cross-system" project with testDir `./e2e` and dependencies on frontend+portal
-- `packages/portal/vitest.config.ts` — Added `exclude: ['e2e/**', ...]` to prevent vitest from running Playwright tests
-
 ## Key Design Decisions
 
 - Frontend tests use static site on port 3000 (served via `serve` from `packages/frontend/out/`)
+  - **IMPORTANT: Do NOT use `-s` (SPA mode) flag with `serve` — Next.js static export needs real file routing, not SPA fallback**
 - Portal tests use backend on port 3001 (serves both API and portal SPA)
 - Auth in portal tests is set via `localStorage.setItem('vaalitentti-candidate-slug', slug)` before reload
 - **Each test uses a unique candidate slug to avoid session conflicts with `fullyParallel: true`**
 - **Tests that mutate shared state use `test.describe.configure({ mode: 'serial' })`** (Chat interaction, End session + Finalized)
 - Cross-system test runs `npx next build` mid-test with `SKIP_TRANSCRIPT_FETCH=false` and `BUILD_SECRET=e2e-test-secret`
-- Portal ChatScreen already had extensive data-testid attributes from step 017
 - Auth store reads from URL params (`?candidate=slug`) with priority over localStorage
+
+## Critical Selector Patterns
+
+- **Use `main h1` instead of `h1.first()`** — the site header contains an h1 ("VAALITENTTI.FI") that appears on every page before the page content h1
+- **Use `.first()` on ambiguous text selectors** — candidate slugs appear in both desktop and mobile header spans
+- **Use `{ exact: true }` for abbreviations** like `getByText('KOK', { exact: true })` — "KOK" appears in "Kokoomus" text throughout the page
+- **Use `selectOption({ value: 'kok' })` not `{ label: /regex/ }`** — Playwright doesn't support regex in selectOption label
+- **Use `a[href="..."]` selectors** for complex links (like constituency cards) instead of `getByRole('link', { name })` which may not match complex accessible names
+- **Constituency names are Finnish**: "Helsingin vaalipiiri" not "Helsinki"
+
+## Language Configuration
+
+- Only FI (Finnish) and EN (English) are supported (defined in `SUPPORTED_LANGUAGES`)
+- **Default language is EN (English)**, not FI
+- No Swedish (SV) language option exists
+
+## Running E2E Tests
+
+- **IMPORTANT: Truncate `chat_messages` and `tentti_sessions` before each test run** to avoid stale session state from previous runs
+- Tests are NOT idempotent — portal tests create sessions that persist across runs
+- Command: `docker exec <pg-container> psql -U postgres -d vaalitentti_test -c "TRUNCATE chat_messages, tentti_sessions CASCADE;"`
+- Then: `npx playwright test --project frontend --project portal`
 
 ## Test Candidates Used (unique per test group)
 
@@ -63,4 +65,4 @@
 - Paavo Lahti — language selection test
 - Olli Niskanen — cross-system test
 
-## Total: 37 tests in 9 files across 3 Playwright projects
+## Total: 36 tests in 9 files across 3 Playwright projects (excluding cross-system)

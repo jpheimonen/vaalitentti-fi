@@ -189,7 +189,7 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
           lastActivityAt: result.session.lastActivityAt,
           finalizedAt: result.session.finalizedAt,
           finalizationReason: result.session.finalizationReason,
-          messageCount: get().messages.length,
+          messageCount: useChatStore.getState().messages.length,
         },
       });
     } catch (error) {
