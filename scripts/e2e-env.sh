@@ -123,6 +123,22 @@ npx tsx src/db/migrate.ts
 echo ""
 echo "▸ Seeding database with test data..."
 npx tsx src/db/seed.ts
+echo ""
+echo "▸ Cleaning up stale session data from previous runs..."
+PGPASSWORD="$VAALITENTTI_DB_PASSWORD" node -e "
+const { Client } = require('pg');
+const c = new Client({
+  host: process.env.VAALITENTTI_DB_HOST,
+  port: process.env.VAALITENTTI_DB_PORT,
+  user: process.env.VAALITENTTI_DB_USER,
+  password: process.env.VAALITENTTI_DB_PASSWORD,
+  database: process.env.VAALITENTTI_DB_NAME,
+});
+c.connect()
+  .then(() => c.query('TRUNCATE chat_messages, tentti_sessions CASCADE'))
+  .then(() => { console.log('  Session data cleaned.'); return c.end(); })
+  .catch((e) => { console.log('  Warning: Could not clean sessions:', e.message); c.end(); });
+"
 cd "$ROOT_DIR"
 
 # ─── Start backend ──────────────────────────────────────────────────────────
