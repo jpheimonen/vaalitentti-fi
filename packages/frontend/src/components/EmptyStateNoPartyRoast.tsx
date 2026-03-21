@@ -17,7 +17,7 @@ export function EmptyStateNoPartyRoast() {
         className="mb-3 text-xl text-brutal-pure-white md:text-2xl"
         style={{ fontFamily: 'var(--font-heading)' }}
       >
-        NO PARTY ROAST YET
+        {t('emptyState.noPartyRoast.title')}
       </h3>
       <p
         className="text-sm text-brutal-muted md:text-base"
@@ -29,7 +29,7 @@ export function EmptyStateNoPartyRoast() {
         className="mt-2 text-xs uppercase tracking-wider text-accent-yellow"
         style={{ fontFamily: 'var(--font-body)' }}
       >
-        The whole party will face the heat soon.
+        {t('emptyState.noPartyRoast.subtitle')}
       </p>
     </div>
   );

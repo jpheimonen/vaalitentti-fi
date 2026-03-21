@@ -1,6 +1,12 @@
+'use client';
+
 import Link from 'next/link';
 import type { Candidate } from '@vaalitentti/shared/types';
+import { t, initI18n } from '@vaalitentti/shared/i18n';
 import { CandidatePhoto } from './CandidatePhoto';
+
+// Ensure i18n is initialized
+initI18n();
 
 /**
  * Props for the CandidateCard component.
@@ -69,17 +75,27 @@ export function CandidateCard({
           {/* Status badges */}
           <div className="flex flex-wrap gap-2">
             {hasRoast ? (
-              <span className="brutal-badge brutal-badge-red">🔥 Roasted</span>
+              <span className="brutal-badge brutal-badge-red">
+                {t('candidateCard.badges.roasted')}
+              </span>
             ) : (
-              <span className="brutal-badge brutal-badge-muted">Awaiting roast</span>
+              <span className="brutal-badge brutal-badge-muted">
+                {t('candidateCard.badges.awaitingRoast')}
+              </span>
             )}
             {hasTranscript ? (
-              <span className="brutal-badge brutal-badge-blue">💬 Tentti done</span>
+              <span className="brutal-badge brutal-badge-blue">
+                {t('candidateCard.badges.tenttiDone')}
+              </span>
             ) : (
-              <span className="brutal-badge brutal-badge-muted">No tentti</span>
+              <span className="brutal-badge brutal-badge-muted">
+                {t('candidateCard.badges.noTentti')}
+              </span>
             )}
             {candidate.incumbent && (
-              <span className="brutal-badge brutal-badge-yellow">Incumbent</span>
+              <span className="brutal-badge brutal-badge-yellow">
+                {t('common.meta.incumbent')}
+              </span>
             )}
           </div>
         </div>

@@ -1,5 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 import type { Party } from '@vaalitentti/shared/types';
+import { t, initI18n } from '@vaalitentti/shared/i18n';
+
+// Ensure i18n is initialized
+initI18n();
 
 /**
  * Props for the PartyCard component.
@@ -35,7 +41,9 @@ export function PartyCard({ party, candidateCount, hasPartyRoast }: PartyCardPro
             {party.abbreviation}
           </span>
           {hasPartyRoast && (
-            <span className="brutal-badge brutal-badge-red">🔥 Roasted</span>
+            <span className="brutal-badge brutal-badge-red">
+              {t('candidateCard.badges.roasted')}
+            </span>
           )}
         </div>
 
@@ -52,7 +60,7 @@ export function PartyCard({ party, candidateCount, hasPartyRoast }: PartyCardPro
           className="text-xs uppercase tracking-wider text-brutal-muted md:text-sm"
           style={{ fontFamily: 'var(--font-body)' }}
         >
-          {candidateCount} candidates
+          {t('partyPage.candidateCount', undefined, { count: candidateCount })}
         </p>
       </article>
     </Link>

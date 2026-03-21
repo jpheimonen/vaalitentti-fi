@@ -21,7 +21,6 @@ export function CandidatePhoto({ photoUrl, name }: CandidatePhotoProps) {
   if (photoUrl) {
     return (
       <div className="aspect-square w-full overflow-hidden border-[3px] border-brutal-gray bg-brutal-dark">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={photoUrl}
           alt={name}

@@ -1,3 +1,10 @@
+'use client';
+
+import { t, initI18n } from '@vaalitentti/shared/i18n';
+
+// Ensure i18n is initialized
+initI18n();
+
 /**
  * Front page placeholder.
  *
@@ -14,16 +21,13 @@ export default function HomePage() {
           className="mb-6 text-4xl leading-none text-brutal-pure-white md:text-6xl"
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          EVERY CANDIDATE.
-          <br />
-          <span className="text-accent-red">GRILLED BY AI.</span>
+          {t('frontPage.hero.title').toUpperCase()}
         </h1>
         <p
           className="max-w-2xl text-base text-brutal-light md:text-lg"
           style={{ fontFamily: 'var(--font-body)' }}
         >
-          No softball questions. No campaign slogans. Just your vaalikone answers
-          vs. an AI that actually read them.
+          {t('frontPage.hero.subtitle')}
         </p>
       </section>
 
@@ -35,7 +39,7 @@ export default function HomePage() {
           className="text-xs uppercase tracking-widest text-brutal-muted"
           style={{ fontFamily: 'var(--font-body)' }}
         >
-          Content pages coming in steps 013-015.
+          {t('frontPage.placeholder')}
         </p>
       </section>
     </div>

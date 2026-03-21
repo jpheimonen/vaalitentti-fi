@@ -17,7 +17,7 @@ export function EmptyStateNoRoast() {
         className="mb-3 text-xl text-brutal-pure-white md:text-2xl"
         style={{ fontFamily: 'var(--font-heading)' }}
       >
-        NOT YET ROASTED
+        {t('emptyState.noRoast.title')}
       </h3>
       <p
         className="text-sm text-brutal-muted md:text-base"
@@ -29,7 +29,7 @@ export function EmptyStateNoRoast() {
         className="mt-2 text-xs uppercase tracking-wider text-accent-red"
         style={{ fontFamily: 'var(--font-body)' }}
       >
-        Their turn is coming.
+        {t('emptyState.noRoast.subtitle')}
       </p>
     </div>
   );

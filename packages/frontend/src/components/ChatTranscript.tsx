@@ -1,4 +1,10 @@
+'use client';
+
 import type { ChatMessage } from '@vaalitentti/shared/types';
+import { t, initI18n } from '@vaalitentti/shared/i18n';
+
+// Ensure i18n is initialized
+initI18n();
 
 /**
  * Props for the ChatTranscript component.
@@ -56,7 +62,7 @@ function ChatMessageBubble({ message }: { message: ChatMessage }) {
           }`}
           style={{ fontFamily: 'var(--font-body)' }}
         >
-          {isAI ? '🎙️ AI INTERVIEWER' : '🗣️ CANDIDATE'}
+          {isAI ? t('chatTranscript.aiLabel') : t('chatTranscript.candidateLabel')}
         </span>
         <time
           dateTime={message.timestamp}

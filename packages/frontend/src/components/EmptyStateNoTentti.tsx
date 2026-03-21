@@ -17,7 +17,7 @@ export function EmptyStateNoTentti() {
         className="mb-3 text-xl text-brutal-pure-white md:text-2xl"
         style={{ fontFamily: 'var(--font-heading)' }}
       >
-        NO TENTTI YET
+        {t('emptyState.noTentti.title')}
       </h3>
       <p
         className="text-sm text-brutal-muted md:text-base"
@@ -29,7 +29,7 @@ export function EmptyStateNoTentti() {
         className="mt-2 text-xs uppercase tracking-wider text-accent-blue"
         style={{ fontFamily: 'var(--font-body)' }}
       >
-        The AI is waiting.
+        {t('emptyState.noTentti.subtitle')}
       </p>
     </div>
   );

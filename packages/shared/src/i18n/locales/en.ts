@@ -62,6 +62,36 @@ export const en: TranslationStrings = {
       partiesRepresented: '{{count}} Parties Represented',
       constituenciesCovered: '{{count}} Constituencies Covered',
     },
+    placeholder: 'Content pages coming in steps 013-015.',
+  },
+
+  candidateCard: {
+    badges: {
+      roasted: '🔥 Roasted',
+      awaitingRoast: 'Awaiting roast',
+      tenttiDone: '💬 Tentti done',
+      noTentti: 'No tentti',
+    },
+  },
+
+  chatTranscript: {
+    aiLabel: '🎙️ AI INTERVIEWER',
+    candidateLabel: '🗣️ CANDIDATE',
+  },
+
+  emptyState: {
+    noRoast: {
+      title: 'NOT YET ROASTED',
+      subtitle: 'Their turn is coming.',
+    },
+    noTentti: {
+      title: 'NO TENTTI YET',
+      subtitle: 'The AI is waiting.',
+    },
+    noPartyRoast: {
+      title: 'NO PARTY ROAST YET',
+      subtitle: 'The whole party will face the heat soon.',
+    },
   },
 
   candidatePage: {
