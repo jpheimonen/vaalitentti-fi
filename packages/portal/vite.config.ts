@@ -13,4 +13,17 @@ export default defineConfig({
   build: {
     outDir: 'dist',
   },
+  server: {
+    // In development, proxy API requests to the backend server
+    proxy: {
+      '/portal': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+      },
+      '/health': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+      },
+    },
+  },
 });

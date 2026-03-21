@@ -260,6 +260,14 @@ export const en: TranslationStrings = {
       resumeTitle: 'Resume Your Vaalitentti',
       resumeDescription: 'You have an active session. Pick up where you left off.',
       resumeButton: 'Continue Interview',
+      rulesTitle: 'Rules of Engagement',
+      ruleOneSession: 'One session per candidate. No do-overs, no practice rounds.',
+      rulePublished:
+        'Your transcript will be published automatically on vaalitentti.fi for voters to read.',
+      ruleTimeout:
+        'You can leave and come back, but respond within one week or the session auto-closes.',
+      ruleMaxDuration:
+        'Maximum session duration: one month. After that, it ends automatically.',
     },
     chat: {
       inputPlaceholder: 'Type your response...',
@@ -289,13 +297,20 @@ export const en: TranslationStrings = {
       reconnecting: 'Reconnecting...',
       disconnected: 'Disconnected',
       error: 'Connection error',
+      endingSession: 'Ending session...',
     },
     completed: {
       title: 'Vaalitentti Complete',
       description:
         'Your interview is over. The transcript will be published on vaalitentti.fi.',
       viewTranscript: 'View Full Transcript',
+      viewPublicPage: 'View Your Public Page',
       thankYou: 'Thank you for participating in the democratic process.',
+      summaryStarted: 'Started',
+      summaryEnded: 'Ended',
+      summaryHowEnded: 'How it ended',
+      summaryMessages: 'Messages',
+      summaryLanguage: 'Language',
     },
   },
 

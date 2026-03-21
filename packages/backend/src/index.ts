@@ -1,5 +1,5 @@
 import { serve } from '@hono/node-server';
-import { app, mountPortalRoutes, mountExportRoutes } from './app.js';
+import { app, mountPortalRoutes, mountExportRoutes, mountPortalStaticAssets } from './app.js';
 import { createDbConnection } from './db/connection.js';
 import {
   registerAuthProvider,
@@ -70,6 +70,9 @@ async function initializeAndStart(): Promise<void> {
   // Get the configured provider and mount portal routes
   const authProvider = getConfiguredAuthProvider();
   mountPortalRoutes(authProvider, db, tenttiOptions);
+
+  // Serve portal static assets (must be after API routes to avoid conflicts)
+  mountPortalStaticAssets();
 
   // Start the timeout enforcement worker (with post-finalization hook)
   const timeoutConfig = getTimeoutConfig();

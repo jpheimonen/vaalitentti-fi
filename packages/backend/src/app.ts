@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { serveStatic } from '@hono/node-server/serve-static';
 import { createAuthMiddleware } from './auth/middleware.js';
 import type { AuthVariables } from './auth/middleware.js';
 import type { AuthProvider } from './auth/types.js';
@@ -54,4 +55,31 @@ export function mountExportRoutes(
 ): void {
   const exportRoutes = createExportRoutes(db, buildSecret);
   app.route('/build', exportRoutes);
+}
+
+/**
+ * Mount static file serving for the portal SPA.
+ *
+ * Serves the portal's built assets (HTML, JS, CSS) from the portal
+ * package's dist/ directory. Must be called AFTER mounting API routes
+ * so that /portal/tentti/* requests hit the API, not the static server.
+ *
+ * In production, this serves the pre-built portal assets directly.
+ * In development, the portal runs via Vite's dev server with proxy.
+ */
+export function mountPortalStaticAssets(): void {
+  // Serve static assets (JS, CSS, images) from portal dist
+  app.use(
+    '/assets/*',
+    serveStatic({
+      root: '../../packages/portal/dist',
+    }),
+  );
+
+  // Serve the SPA index.html for all unmatched routes (SPA fallback)
+  // This must be after all API routes to avoid catching API requests.
+  app.get('*', serveStatic({
+    root: '../../packages/portal/dist',
+    path: '/index.html',
+  }));
 }
