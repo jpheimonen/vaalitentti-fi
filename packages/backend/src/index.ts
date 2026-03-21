@@ -15,7 +15,11 @@ import {
 import { resolvePersonalityConfig } from '@vaalitentti/shared';
 import type { TenttiRoutesOptions } from './tentti/routes.js';
 import { getTimeoutConfig, createTimeoutWorker } from './tentti/index.js';
-import { getRebuildConfig, getBuildSecretConfig, createPostFinalizationHook } from './rebuild/index.js';
+import {
+  getRebuildConfig,
+  getBuildSecretConfig,
+  createPostFinalizationHook,
+} from './rebuild/index.js';
 
 const port = parseInt(process.env.PORT || '3001', 10);
 
@@ -39,9 +43,7 @@ async function initializeAndStart(): Promise<void> {
     console.log(`AI service initialized: ${aiConfig.provider}/${aiConfig.model}`);
   } catch (error) {
     if (error instanceof AIProviderConfigError) {
-      console.warn(
-        `AI service not configured: ${error.message}. Using placeholder responses.`,
-      );
+      console.warn(`AI service not configured: ${error.message}. Using placeholder responses.`);
     } else {
       console.warn(
         `Failed to initialize AI service: ${error instanceof Error ? error.message : String(error)}. Using placeholder responses.`,

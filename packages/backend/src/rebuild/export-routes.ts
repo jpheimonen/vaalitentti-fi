@@ -26,10 +26,7 @@ import {
  * @param buildSecret - The shared secret for endpoint protection.
  * @returns A Hono app with all export routes registered.
  */
-export function createExportRoutes(
-  db: NodePgDatabase,
-  buildSecret: string,
-): Hono {
+export function createExportRoutes(db: NodePgDatabase, buildSecret: string): Hono {
   const exportApp = new Hono();
 
   // Build secret middleware — protects all routes in this sub-application

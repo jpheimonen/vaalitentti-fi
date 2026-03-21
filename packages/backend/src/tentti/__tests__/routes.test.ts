@@ -498,9 +498,7 @@ describe('full lifecycle integration', () => {
     });
     expect(msg1Res.status).toBe(200);
     const msg1Body = await jsonBody(msg1Res);
-    expect(msg1Body.candidateMessage.content).toBe(
-      'I support higher taxes for the wealthy.',
-    );
+    expect(msg1Body.candidateMessage.content).toBe('I support higher taxes for the wealthy.');
 
     // 3. Send second message
     const msg2Res = await app.request('/tentti/message', {

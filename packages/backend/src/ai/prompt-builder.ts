@@ -47,49 +47,25 @@ export function buildSystemPrompt(context: PromptContext): string {
   let prompt = personality.systemPromptTemplate;
 
   // Replace candidate identity placeholders
-  prompt = prompt.replace(
-    /\{\{candidateName\}\}/g,
-    `${candidate.firstName} ${candidate.lastName}`,
-  );
-  prompt = prompt.replace(
-    /\{\{partyName\}\}/g,
-    candidate.partySlug,
-  );
-  prompt = prompt.replace(
-    /\{\{constituencyName\}\}/g,
-    candidate.constituencySlug,
-  );
+  prompt = prompt.replace(/\{\{candidateName\}\}/g, `${candidate.firstName} ${candidate.lastName}`);
+  prompt = prompt.replace(/\{\{partyName\}\}/g, candidate.partySlug);
+  prompt = prompt.replace(/\{\{constituencyName\}\}/g, candidate.constituencySlug);
 
   // Replace vaalikone answers placeholder
-  prompt = prompt.replace(
-    /\{\{vaalikoneAnswers\}\}/g,
-    formatVaalikoneAnswers(candidate),
-  );
+  prompt = prompt.replace(/\{\{vaalikoneAnswers\}\}/g, formatVaalikoneAnswers(candidate));
 
   // Replace candidate metadata placeholder
-  prompt = prompt.replace(
-    /\{\{candidateMetadata\}\}/g,
-    formatCandidateMetadata(candidate),
-  );
+  prompt = prompt.replace(/\{\{candidateMetadata\}\}/g, formatCandidateMetadata(candidate));
 
   // Replace grilling rules placeholder
-  prompt = prompt.replace(
-    /\{\{grillingRules\}\}/g,
-    formatGrillingRules(personality.grillingRules),
-  );
+  prompt = prompt.replace(/\{\{grillingRules\}\}/g, formatGrillingRules(personality.grillingRules));
 
   // Replace guardrails placeholder
-  prompt = prompt.replace(
-    /\{\{guardrails\}\}/g,
-    formatGuardrails(personality.guardrails),
-  );
+  prompt = prompt.replace(/\{\{guardrails\}\}/g, formatGuardrails(personality.guardrails));
 
   // Replace language placeholder
   const languageDef = SUPPORTED_LANGUAGES[language];
-  prompt = prompt.replace(
-    /\{\{language\}\}/g,
-    languageDef.englishName,
-  );
+  prompt = prompt.replace(/\{\{language\}\}/g, languageDef.englishName);
 
   // Append opening-specific instructions
   if (isOpening) {
@@ -162,9 +138,7 @@ function formatCandidateMetadata(candidate: Candidate): string {
  * Format grilling rules into a numbered list.
  */
 function formatGrillingRules(rules: GrillingRule[]): string {
-  return rules
-    .map((rule, index) => `${index + 1}. [${rule.id}] ${rule.description}`)
-    .join('\n');
+  return rules.map((rule, index) => `${index + 1}. [${rule.id}] ${rule.description}`).join('\n');
 }
 
 /**
@@ -183,7 +157,7 @@ function getOpeningInstruction(): string {
   return (
     'OPENING INSTRUCTION: This is the very beginning of the interview. ' +
     'Introduce yourself briefly and immediately ask a strong opening question ' +
-    'based on the candidate\'s most notable, controversial, or contradictory ' +
+    "based on the candidate's most notable, controversial, or contradictory " +
     'vaalikone position. Do not ask a generic question — pick something specific ' +
     'from their answers that would put them on the defensive right away.'
   );

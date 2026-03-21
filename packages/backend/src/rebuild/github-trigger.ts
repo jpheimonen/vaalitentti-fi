@@ -74,8 +74,7 @@ export async function triggerGitHubRebuild(
       // Ignore body read errors
     }
 
-    const errorMessage =
-      `GitHub API returned ${response.status}: ${errorBody}`.trim();
+    const errorMessage = `GitHub API returned ${response.status}: ${errorBody}`.trim();
     console.error(
       `[rebuild] Failed to trigger rebuild for candidate "${candidateSlug}": ${errorMessage}`,
     );

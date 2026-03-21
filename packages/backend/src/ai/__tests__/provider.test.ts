@@ -7,12 +7,8 @@
  * Pure unit tests — no real API calls.
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import {
-  getAIProviderConfig,
-  createLanguageModel,
-  AIProviderConfigError,
-} from '../provider.js';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { getAIProviderConfig, createLanguageModel, AIProviderConfigError } from '../provider.js';
 
 // Store original env values
 const originalEnv = { ...process.env };
@@ -92,12 +88,12 @@ describe('createLanguageModel', () => {
   });
 
   it('throws AIProviderConfigError when OpenAI API key is missing', () => {
-    expect(() =>
-      createLanguageModel({ provider: 'openai', model: 'gpt-4o' }),
-    ).toThrow(AIProviderConfigError);
-    expect(() =>
-      createLanguageModel({ provider: 'openai', model: 'gpt-4o' }),
-    ).toThrow('OPENAI_API_KEY');
+    expect(() => createLanguageModel({ provider: 'openai', model: 'gpt-4o' })).toThrow(
+      AIProviderConfigError,
+    );
+    expect(() => createLanguageModel({ provider: 'openai', model: 'gpt-4o' })).toThrow(
+      'OPENAI_API_KEY',
+    );
   });
 
   it('throws AIProviderConfigError when Anthropic API key is missing', () => {
@@ -110,12 +106,12 @@ describe('createLanguageModel', () => {
   });
 
   it('throws AIProviderConfigError when Google API key is missing', () => {
-    expect(() =>
-      createLanguageModel({ provider: 'google', model: 'gemini-2.0-flash' }),
-    ).toThrow(AIProviderConfigError);
-    expect(() =>
-      createLanguageModel({ provider: 'google', model: 'gemini-2.0-flash' }),
-    ).toThrow('GOOGLE_GENERATIVE_AI_API_KEY');
+    expect(() => createLanguageModel({ provider: 'google', model: 'gemini-2.0-flash' })).toThrow(
+      AIProviderConfigError,
+    );
+    expect(() => createLanguageModel({ provider: 'google', model: 'gemini-2.0-flash' })).toThrow(
+      'GOOGLE_GENERATIVE_AI_API_KEY',
+    );
   });
 
   it('creates a model when OpenAI API key is present', () => {

@@ -310,9 +310,9 @@ type SafeSSEWriter = (event: string, data: string) => Promise<void>;
  * even after client disconnect — critical because the Vercel AI SDK uses
  * backpressure and generation only completes when the stream is consumed.
  */
-function createSafeSSEWriter(
-  stream: { writeSSE: (input: { event: string; data: string }) => Promise<void> },
-): SafeSSEWriter {
+function createSafeSSEWriter(stream: {
+  writeSSE: (input: { event: string; data: string }) => Promise<void>;
+}): SafeSSEWriter {
   let clientConnected = true;
 
   return async (event: string, data: string) => {

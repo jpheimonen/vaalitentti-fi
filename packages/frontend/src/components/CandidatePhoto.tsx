@@ -21,12 +21,7 @@ export function CandidatePhoto({ photoUrl, name }: CandidatePhotoProps) {
   if (photoUrl) {
     return (
       <div className="aspect-square w-full overflow-hidden border-[3px] border-brutal-gray bg-brutal-dark">
-        <img
-          src={photoUrl}
-          alt={name}
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
+        <img src={photoUrl} alt={name} className="h-full w-full object-cover" loading="lazy" />
       </div>
     );
   }

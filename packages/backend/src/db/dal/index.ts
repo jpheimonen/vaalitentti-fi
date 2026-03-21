@@ -26,8 +26,4 @@ export {
 } from './sessions.js';
 
 // Message operations
-export {
-  createMessage,
-  getMessagesBySessionId,
-  countMessagesBySessionId,
-} from './messages.js';
+export { createMessage, getMessagesBySessionId, countMessagesBySessionId } from './messages.js';

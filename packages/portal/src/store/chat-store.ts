@@ -189,10 +189,7 @@ export const useChatStore = create<ChatStoreState>((set, get) => ({
       // this is a send error — restore the input text
       const state = get();
       const wasSending = state.isSending;
-      const errorMessage =
-        error instanceof ApiError
-          ? error.message
-          : 'Failed to send message';
+      const errorMessage = error instanceof ApiError ? error.message : 'Failed to send message';
 
       if (wasSending) {
         // Message never made it to the server — restore input for retry

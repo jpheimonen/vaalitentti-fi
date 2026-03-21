@@ -59,31 +59,71 @@ describe('screenForStatus', () => {
 
   it('returns chat for active status', () => {
     expect(
-      screenForStatus({ state: 'active', language: 'en', createdAt: '', lastActivityAt: '', finalizedAt: null, finalizationReason: null, messageCount: 0 }),
+      screenForStatus({
+        state: 'active',
+        language: 'en',
+        createdAt: '',
+        lastActivityAt: '',
+        finalizedAt: null,
+        finalizationReason: null,
+        messageCount: 0,
+      }),
     ).toBe('chat');
   });
 
   it('returns completed for finalized-by-candidate', () => {
     expect(
-      screenForStatus({ state: 'finalized-by-candidate', language: 'en', createdAt: '', lastActivityAt: '', finalizedAt: '', finalizationReason: 'candidate', messageCount: 0 }),
+      screenForStatus({
+        state: 'finalized-by-candidate',
+        language: 'en',
+        createdAt: '',
+        lastActivityAt: '',
+        finalizedAt: '',
+        finalizationReason: 'candidate',
+        messageCount: 0,
+      }),
     ).toBe('completed');
   });
 
   it('returns completed for timed-out-response', () => {
     expect(
-      screenForStatus({ state: 'timed-out-response', language: 'en', createdAt: '', lastActivityAt: '', finalizedAt: '', finalizationReason: 'timeout-response', messageCount: 0 }),
+      screenForStatus({
+        state: 'timed-out-response',
+        language: 'en',
+        createdAt: '',
+        lastActivityAt: '',
+        finalizedAt: '',
+        finalizationReason: 'timeout-response',
+        messageCount: 0,
+      }),
     ).toBe('completed');
   });
 
   it('returns completed for timed-out-hard-limit', () => {
     expect(
-      screenForStatus({ state: 'timed-out-hard-limit', language: 'en', createdAt: '', lastActivityAt: '', finalizedAt: '', finalizationReason: 'timeout-hard-limit', messageCount: 0 }),
+      screenForStatus({
+        state: 'timed-out-hard-limit',
+        language: 'en',
+        createdAt: '',
+        lastActivityAt: '',
+        finalizedAt: '',
+        finalizationReason: 'timeout-hard-limit',
+        messageCount: 0,
+      }),
     ).toBe('completed');
   });
 
   it('returns start for unknown state', () => {
     expect(
-      screenForStatus({ state: 'unknown-state' as 'active', language: 'en', createdAt: '', lastActivityAt: '', finalizedAt: null, finalizationReason: null, messageCount: 0 }),
+      screenForStatus({
+        state: 'unknown-state' as 'active',
+        language: 'en',
+        createdAt: '',
+        lastActivityAt: '',
+        finalizedAt: null,
+        finalizationReason: null,
+        messageCount: 0,
+      }),
     ).toBe('start');
   });
 });

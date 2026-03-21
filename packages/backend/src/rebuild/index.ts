@@ -6,7 +6,12 @@
  */
 
 // Configuration
-export { type RebuildConfig, type BuildSecretConfig, getRebuildConfig, getBuildSecretConfig } from './rebuild-config.js';
+export {
+  type RebuildConfig,
+  type BuildSecretConfig,
+  getRebuildConfig,
+  getBuildSecretConfig,
+} from './rebuild-config.js';
 
 // GitHub trigger
 export { triggerGitHubRebuild, type TriggerResult } from './github-trigger.js';

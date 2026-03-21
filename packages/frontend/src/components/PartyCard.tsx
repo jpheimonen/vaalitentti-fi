@@ -27,10 +27,7 @@ export interface PartyCardProps {
  */
 export function PartyCard({ party, candidateCount, hasPartyRoast }: PartyCardProps) {
   return (
-    <Link
-      href={`/parties/${party.slug}`}
-      className="group block border-b-0 hover:border-b-0"
-    >
+    <Link href={`/parties/${party.slug}`} className="group block border-b-0 hover:border-b-0">
       <article className="brutal-card transition-none group-hover:border-accent-yellow">
         {/* Abbreviation — large, aggressive */}
         <div className="mb-3 flex items-baseline gap-3">

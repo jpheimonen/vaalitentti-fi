@@ -22,11 +22,7 @@ const ENTITY_TYPE = 'candidate';
 /**
  * Validate a single VaalikoneAnswer object from parsed YAML.
  */
-function validateVaalikoneAnswer(
-  raw: unknown,
-  index: number,
-  filePath: string,
-): VaalikoneAnswer {
+function validateVaalikoneAnswer(raw: unknown, index: number, filePath: string): VaalikoneAnswer {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
     throw new InvalidFieldTypeError(
       filePath,
@@ -40,19 +36,31 @@ function validateVaalikoneAnswer(
   const data = raw as Record<string, unknown>;
 
   return {
-    questionText: requireString(data, 'questionText', filePath, `${ENTITY_TYPE}.vaalikoneAnswers[${index}]`),
-    answer: requireStringOrNumber(data, 'answer', filePath, `${ENTITY_TYPE}.vaalikoneAnswers[${index}]`),
-    justification: optionalString(data, 'justification', filePath, `${ENTITY_TYPE}.vaalikoneAnswers[${index}]`),
+    questionText: requireString(
+      data,
+      'questionText',
+      filePath,
+      `${ENTITY_TYPE}.vaalikoneAnswers[${index}]`,
+    ),
+    answer: requireStringOrNumber(
+      data,
+      'answer',
+      filePath,
+      `${ENTITY_TYPE}.vaalikoneAnswers[${index}]`,
+    ),
+    justification: optionalString(
+      data,
+      'justification',
+      filePath,
+      `${ENTITY_TYPE}.vaalikoneAnswers[${index}]`,
+    ),
   };
 }
 
 /**
  * Validate and coerce social links from parsed YAML.
  */
-function validateSocialLinks(
-  raw: Record<string, unknown>,
-  filePath: string,
-): SocialLinks {
+function validateSocialLinks(raw: Record<string, unknown>, filePath: string): SocialLinks {
   const result: SocialLinks = {};
   for (const [key, value] of Object.entries(raw)) {
     if (typeof value !== 'string') {
@@ -103,11 +111,14 @@ export async function loadCandidate(filePath: string): Promise<Candidate> {
   const votingRecord = optionalString(data, 'votingRecord', filePath, ENTITY_TYPE);
 
   const socialLinksRaw = optionalRecord(data, 'socialLinks', filePath, ENTITY_TYPE);
-  const socialLinks = socialLinksRaw
-    ? validateSocialLinks(socialLinksRaw, filePath)
-    : undefined;
+  const socialLinks = socialLinksRaw ? validateSocialLinks(socialLinksRaw, filePath) : undefined;
 
-  const committeeMembershipsRaw = optionalArray(data, 'committeeMemberships', filePath, ENTITY_TYPE);
+  const committeeMembershipsRaw = optionalArray(
+    data,
+    'committeeMemberships',
+    filePath,
+    ENTITY_TYPE,
+  );
   let committeeMemberships: string[] | undefined;
   if (committeeMembershipsRaw) {
     committeeMemberships = committeeMembershipsRaw.map((item, index) => {

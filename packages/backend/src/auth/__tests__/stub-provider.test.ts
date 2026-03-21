@@ -106,7 +106,11 @@ describe('createStubAuthProvider', () => {
     });
 
     it('resolves a candidate from a query parameter when no header is present', async () => {
-      await insertTestCandidate(db, { slug: 'petteri-orpo', firstName: 'Petteri', lastName: 'Orpo' });
+      await insertTestCandidate(db, {
+        slug: 'petteri-orpo',
+        firstName: 'Petteri',
+        lastName: 'Orpo',
+      });
       const provider = createStubAuthProvider({ db });
 
       const request = new Request(
@@ -121,8 +125,16 @@ describe('createStubAuthProvider', () => {
     });
 
     it('header takes priority over query parameter', async () => {
-      await insertTestCandidate(db, { slug: 'from-header', firstName: 'Header', lastName: 'Candidate' });
-      await insertTestCandidate(db, { slug: 'from-query', firstName: 'Query', lastName: 'Candidate' });
+      await insertTestCandidate(db, {
+        slug: 'from-header',
+        firstName: 'Header',
+        lastName: 'Candidate',
+      });
+      await insertTestCandidate(db, {
+        slug: 'from-query',
+        firstName: 'Query',
+        lastName: 'Candidate',
+      });
       const provider = createStubAuthProvider({ db });
 
       const request = new Request(

@@ -49,10 +49,7 @@ export function mountPortalRoutes(
  * @param db - The database instance for DAL operations.
  * @param buildSecret - The shared secret for endpoint protection.
  */
-export function mountExportRoutes(
-  db: NodePgDatabase,
-  buildSecret: string,
-): void {
+export function mountExportRoutes(db: NodePgDatabase, buildSecret: string): void {
   const exportRoutes = createExportRoutes(db, buildSecret);
   app.route('/build', exportRoutes);
 }
@@ -78,8 +75,11 @@ export function mountPortalStaticAssets(): void {
 
   // Serve the SPA index.html for all unmatched routes (SPA fallback)
   // This must be after all API routes to avoid catching API requests.
-  app.get('*', serveStatic({
-    root: '../../packages/portal/dist',
-    path: '/index.html',
-  }));
+  app.get(
+    '*',
+    serveStatic({
+      root: '../../packages/portal/dist',
+      path: '/index.html',
+    }),
+  );
 }

@@ -178,13 +178,7 @@ export function requireStringOrNumber(
     throw new MissingFieldError(filePath, field, entityType);
   }
   if (typeof value !== 'string' && typeof value !== 'number') {
-    throw new InvalidFieldTypeError(
-      filePath,
-      field,
-      'string | number',
-      typeof value,
-      entityType,
-    );
+    throw new InvalidFieldTypeError(filePath, field, 'string | number', typeof value, entityType);
   }
   return value;
 }

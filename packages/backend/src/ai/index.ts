@@ -31,7 +31,4 @@ export {
 } from './provider.js';
 
 // Prompt building
-export {
-  type PromptContext,
-  buildSystemPrompt,
-} from './prompt-builder.js';
+export { type PromptContext, buildSystemPrompt } from './prompt-builder.js';

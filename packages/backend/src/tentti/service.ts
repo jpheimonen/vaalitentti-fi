@@ -32,10 +32,7 @@ import { getCandidateBySlug } from '../db/dal/candidates.js';
 import { validateTransition, isFinalized, getFinalizationReason } from './state-machine.js';
 import type { PostFinalizationHook } from './timeout-service.js';
 import type { AIService, AIStreamResult } from '../ai/ai-service.js';
-import {
-  chatMessagesToModelMessages,
-  buildTenttiSystemPrompt,
-} from '../ai/ai-service.js';
+import { chatMessagesToModelMessages, buildTenttiSystemPrompt } from '../ai/ai-service.js';
 
 // ─── Error Types ────────────────────────────────────────────────────────────────
 

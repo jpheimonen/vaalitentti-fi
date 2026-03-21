@@ -6,21 +6,14 @@ import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from 'vites
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  getTestDb,
-  cleanTestData,
-  closeTestDb,
-} from './test-helpers.js';
+import { getTestDb, cleanTestData, closeTestDb } from './test-helpers.js';
 import { seedCandidates } from '../seed.js';
 import { getAllCandidates, getCandidateBySlug } from '../dal/candidates.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** Path to the real content package candidate data. */
-const CONTENT_CANDIDATES_DIR = path.resolve(
-  __dirname,
-  '../../../../content/data/candidates',
-);
+const CONTENT_CANDIDATES_DIR = path.resolve(__dirname, '../../../../content/data/candidates');
 
 let db: NodePgDatabase;
 

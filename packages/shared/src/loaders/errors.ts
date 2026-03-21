@@ -42,10 +42,7 @@ export class MissingFieldError extends ContentError {
     public readonly fieldName: string,
     public readonly entityType: string,
   ) {
-    super(
-      `Missing required field "${fieldName}" in ${entityType} file: ${filePath}`,
-      filePath,
-    );
+    super(`Missing required field "${fieldName}" in ${entityType} file: ${filePath}`, filePath);
     this.name = 'MissingFieldError';
   }
 }
@@ -88,9 +85,7 @@ export interface CrossReferenceIssue {
 /** Thrown when cross-reference validation fails. */
 export class CrossReferenceError extends Error {
   constructor(public readonly issues: CrossReferenceIssue[]) {
-    const summary = issues
-      .map((i) => `  - ${i.message}`)
-      .join('\n');
+    const summary = issues.map((i) => `  - ${i.message}`).join('\n');
     super(`Cross-reference validation failed with ${issues.length} issue(s):\n${summary}`);
     this.name = 'CrossReferenceError';
   }

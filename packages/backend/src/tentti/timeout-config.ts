@@ -43,8 +43,7 @@ export function getTimeoutConfig(): TimeoutConfig {
     process.env.TIMEOUT_HARD_LIMIT_DAYS ?? String(DEFAULT_HARD_LIMIT_DAYS),
   );
   const checkIntervalMs = parseInt(
-    process.env.TIMEOUT_CHECK_INTERVAL_MS ??
-      String(DEFAULT_CHECK_INTERVAL_MINUTES * MS_PER_MINUTE),
+    process.env.TIMEOUT_CHECK_INTERVAL_MS ?? String(DEFAULT_CHECK_INTERVAL_MINUTES * MS_PER_MINUTE),
     10,
   );
 

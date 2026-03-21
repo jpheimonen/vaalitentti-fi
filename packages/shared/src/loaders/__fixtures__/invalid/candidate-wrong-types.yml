@@ -3,7 +3,7 @@ lastName: Candidate
 slug: test-candidate
 partySlug: sdp
 constituencySlug: pirkanmaa
-incumbent: "yes"
+incumbent: 'yes'
 vaalikoneAnswers:
   - questionText: A question?
     answer: 3

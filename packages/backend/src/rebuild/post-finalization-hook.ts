@@ -28,9 +28,7 @@ import { triggerGitHubRebuild } from './github-trigger.js';
  * propagate to the caller. This ensures finalization is never rolled back
  * due to a rebuild failure.
  */
-export function createPostFinalizationHook(
-  rebuildConfig: RebuildConfig,
-): PostFinalizationHook {
+export function createPostFinalizationHook(rebuildConfig: RebuildConfig): PostFinalizationHook {
   return async (session: TenttiSession): Promise<void> => {
     // Step 1: Log transcript availability
     console.log(

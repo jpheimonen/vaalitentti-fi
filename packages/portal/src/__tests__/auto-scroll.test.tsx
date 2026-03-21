@@ -69,13 +69,18 @@ describe('useAutoScroll', () => {
     // Simulate container dimensions
     Object.defineProperty(containerEl, 'scrollHeight', { value: 1000, configurable: true });
     Object.defineProperty(containerEl, 'clientHeight', { value: 500, configurable: true });
-    Object.defineProperty(containerEl, 'scrollTop', { value: 200, writable: true, configurable: true });
+    Object.defineProperty(containerEl, 'scrollTop', {
+      value: 200,
+      writable: true,
+      configurable: true,
+    });
 
     let depValue = 0;
     const { rerender } = renderHook(
       ({ deps }) => {
         const result = useAutoScroll(deps);
-        (result.containerRef as React.MutableRefObject<HTMLDivElement | null>).current = containerEl;
+        (result.containerRef as React.MutableRefObject<HTMLDivElement | null>).current =
+          containerEl;
         (result.bottomRef as React.MutableRefObject<HTMLDivElement | null>).current = bottomEl;
         return result;
       },
@@ -104,13 +109,18 @@ describe('useAutoScroll', () => {
 
     Object.defineProperty(containerEl, 'scrollHeight', { value: 1000, configurable: true });
     Object.defineProperty(containerEl, 'clientHeight', { value: 500, configurable: true });
-    Object.defineProperty(containerEl, 'scrollTop', { value: 200, writable: true, configurable: true });
+    Object.defineProperty(containerEl, 'scrollTop', {
+      value: 200,
+      writable: true,
+      configurable: true,
+    });
 
     let depValue = 0;
     const { rerender } = renderHook(
       ({ deps }) => {
         const result = useAutoScroll(deps);
-        (result.containerRef as React.MutableRefObject<HTMLDivElement | null>).current = containerEl;
+        (result.containerRef as React.MutableRefObject<HTMLDivElement | null>).current =
+          containerEl;
         (result.bottomRef as React.MutableRefObject<HTMLDivElement | null>).current = bottomEl;
         return result;
       },
@@ -126,7 +136,11 @@ describe('useAutoScroll', () => {
 
     // Simulate user scrolling back to bottom
     // distanceFromBottom = 1000 - 460 - 500 = 40, which is < 80 threshold
-    Object.defineProperty(containerEl, 'scrollTop', { value: 460, writable: true, configurable: true });
+    Object.defineProperty(containerEl, 'scrollTop', {
+      value: 460,
+      writable: true,
+      configurable: true,
+    });
     act(() => {
       containerEl.dispatchEvent(new Event('scroll'));
     });

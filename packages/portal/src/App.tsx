@@ -69,9 +69,7 @@ export function App() {
         )}
 
         {/* Screen routing based on session state */}
-        {screen === 'loading' && (
-          <LoadingBlock message={t('portal.status.connecting')} />
-        )}
+        {screen === 'loading' && <LoadingBlock message={t('portal.status.connecting')} />}
         {screen === 'start' && <StartScreen />}
         {screen === 'chat' && <ChatScreen />}
         {screen === 'completed' && <CompletedScreen />}

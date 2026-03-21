@@ -2,7 +2,7 @@
  * Tests for timeout configuration.
  */
 
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { getTimeoutConfig } from '../timeout-config.js';
 
 describe('getTimeoutConfig', () => {
@@ -21,8 +21,8 @@ describe('getTimeoutConfig', () => {
     const config = getTimeoutConfig();
 
     expect(config.responseTimeoutMs).toBe(7 * 24 * 60 * 60 * 1000); // 7 days
-    expect(config.hardLimitMs).toBe(30 * 24 * 60 * 60 * 1000);      // 30 days
-    expect(config.checkIntervalMs).toBe(5 * 60 * 1000);              // 5 minutes
+    expect(config.hardLimitMs).toBe(30 * 24 * 60 * 60 * 1000); // 30 days
+    expect(config.checkIntervalMs).toBe(5 * 60 * 1000); // 5 minutes
   });
 
   it('reads response timeout from environment variable', () => {

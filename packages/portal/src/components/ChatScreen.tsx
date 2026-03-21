@@ -15,10 +15,7 @@ import { t, initI18n } from '@vaalitentti/shared/i18n';
 import type { ChatMessage } from '@vaalitentti/shared/types';
 import { useSessionStore } from '@/store/session-store';
 import { useChatStore } from '@/store/chat-store';
-import {
-  resumeSession as apiResume,
-  type SessionStatusResult,
-} from '@/lib/api-client';
+import { resumeSession as apiResume, type SessionStatusResult } from '@/lib/api-client';
 import { useAutoScroll } from '@/hooks/useAutoScroll';
 import { LoadingBlock } from './LoadingBlock';
 
@@ -54,10 +51,7 @@ export function ChatScreen() {
   const initRef = useRef(false);
 
   // Auto-scroll: re-trigger on messages change and streaming content growth
-  const { containerRef, bottomRef } = useAutoScroll([
-    messages.length,
-    streamingContent,
-  ]);
+  const { containerRef, bottomRef } = useAutoScroll([messages.length, streamingContent]);
 
   // Initialize chat store from session store data (resume flow)
   // For streaming start flow, chat store is initialized by the session store directly
@@ -93,10 +87,9 @@ export function ChatScreen() {
         apiResume()
           .then((result) => {
             if (result.session && result.messages.length > 0) {
-              useChatStore.getState().initialize(
-                result.messages,
-                useChatStore.getState().sessionStatus,
-              );
+              useChatStore
+                .getState()
+                .initialize(result.messages, useChatStore.getState().sessionStatus);
             }
           })
           .catch(() => {
@@ -173,21 +166,13 @@ export function ChatScreen() {
           ))}
 
           {/* Currently streaming AI message */}
-          {isStreaming && streamingContent && (
-            <StreamingMessage content={streamingContent} />
-          )}
+          {isStreaming && streamingContent && <StreamingMessage content={streamingContent} />}
 
           {/* Streaming indicator (no content yet) */}
           {isStreaming && !streamingContent && <StreamingIndicator />}
 
           {/* Error display */}
-          {error && (
-            <ChatError
-              error={error}
-              errorType={errorType}
-              onClear={clearError}
-            />
-          )}
+          {error && <ChatError error={error} errorType={errorType} onClear={clearError} />}
 
           {/* Bottom sentinel for auto-scroll */}
           <div ref={bottomRef} />
@@ -221,9 +206,7 @@ export function ChatScreen() {
               {isSending ? t('portal.chat.sending') : t('portal.chat.sendButton')}
             </button>
           </div>
-          <p className="mt-1 text-xs text-brutal-muted">
-            {t('portal.chat.enterToSend')}
-          </p>
+          <p className="mt-1 text-xs text-brutal-muted">{t('portal.chat.enterToSend')}</p>
         </div>
       </div>
 
@@ -366,9 +349,7 @@ function StreamingMessage({ content }: { content: string }) {
         >
           {t('portal.chat.ai')}
         </span>
-        <span className="text-xs text-brutal-muted brutal-pulse">
-          {t('portal.chat.aiTyping')}
-        </span>
+        <span className="text-xs text-brutal-muted brutal-pulse">{t('portal.chat.aiTyping')}</span>
       </div>
       <div
         className="whitespace-pre-wrap text-base font-bold leading-relaxed text-brutal-light md:text-lg"
@@ -442,9 +423,7 @@ function ChatError({
           </span>
           <p className="mt-1 text-sm font-bold text-accent-red">{error}</p>
           <p className="mt-1 text-xs text-brutal-muted">
-            {errorType === 'send'
-              ? t('portal.chat.sendFailed')
-              : t('portal.chat.streamFailed')}
+            {errorType === 'send' ? t('portal.chat.sendFailed') : t('portal.chat.streamFailed')}
           </p>
         </div>
         <button
@@ -474,12 +453,8 @@ function EndSessionControl({
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-brutal-black/80 p-4">
         <div className="w-full max-w-md border-[4px] border-accent-red bg-brutal-darker p-6">
-          <h4 className="mb-2 text-lg text-accent-red">
-            {t('portal.session.endConfirmTitle')}
-          </h4>
-          <p className="mb-4 text-sm text-brutal-light">
-            {t('portal.session.endConfirmMessage')}
-          </p>
+          <h4 className="mb-2 text-lg text-accent-red">{t('portal.session.endConfirmTitle')}</h4>
+          <p className="mb-4 text-sm text-brutal-light">{t('portal.session.endConfirmMessage')}</p>
           <div className="flex gap-3">
             <button
               onClick={onConfirm}

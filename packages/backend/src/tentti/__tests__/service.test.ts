@@ -212,9 +212,7 @@ describe('sendMessage', () => {
 
   it('throws NoSessionError when no session exists', async () => {
     await insertTestCandidate(db, { slug: 'nosession-candidate' });
-    await expect(sendMessage(db, 'nosession-candidate', 'Hello')).rejects.toThrow(
-      NoSessionError,
-    );
+    await expect(sendMessage(db, 'nosession-candidate', 'Hello')).rejects.toThrow(NoSessionError);
   });
 
   it('throws SessionFinalizedError when session is finalized by candidate', async () => {

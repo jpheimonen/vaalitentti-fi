@@ -4,12 +4,7 @@
 
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import {
-  getTestDb,
-  cleanTestData,
-  closeTestDb,
-  insertTestCandidate,
-} from './test-helpers.js';
+import { getTestDb, cleanTestData, closeTestDb, insertTestCandidate } from './test-helpers.js';
 import {
   createSession,
   getSessionByCandidateSlug,
@@ -172,12 +167,7 @@ describe('updateSessionState', () => {
     await insertTestCandidate(db, { slug: 'verify-state' });
     const session = await createSession(db, 'verify-state');
 
-    await updateSessionState(
-      db,
-      session.id,
-      SESSION_STATES.FINALIZED_BY_CANDIDATE,
-      'candidate',
-    );
+    await updateSessionState(db, session.id, SESSION_STATES.FINALIZED_BY_CANDIDATE, 'candidate');
 
     const retrieved = await getSessionById(db, session.id);
     expect(retrieved!.state).toBe('finalized-by-candidate');

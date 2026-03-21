@@ -32,7 +32,8 @@ export async function runMigrations(isTest = false): Promise<void> {
 }
 
 // Run as standalone script
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/^file:\/\//, ''));
+const isMain =
+  process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/^file:\/\//, ''));
 if (isMain) {
   const isTest = process.argv.includes('--test');
   runMigrations(isTest)

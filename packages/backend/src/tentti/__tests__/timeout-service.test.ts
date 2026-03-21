@@ -24,7 +24,11 @@ import {
   type PostFinalizationHook,
 } from '../timeout-service.js';
 import type { TimeoutConfig } from '../timeout-config.js';
-import { getSessionById, updateSessionState, updateSessionActivity } from '../../db/dal/sessions.js';
+import {
+  getSessionById,
+  updateSessionState,
+  updateSessionActivity,
+} from '../../db/dal/sessions.js';
 import type { tenttiSessions } from '../../db/schema.js';
 
 // ─── Helper: convert a raw DB row to a TenttiSession for test setup ─────────────
@@ -65,9 +69,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 function makeConfig(overrides: Partial<TimeoutConfig> = {}): TimeoutConfig {
   return {
-    responseTimeoutMs: 7 * DAY_MS,   // 7 days
-    hardLimitMs: 30 * DAY_MS,         // 30 days
-    checkIntervalMs: 5 * 60 * 1000,   // 5 minutes
+    responseTimeoutMs: 7 * DAY_MS, // 7 days
+    hardLimitMs: 30 * DAY_MS, // 30 days
+    checkIntervalMs: 5 * 60 * 1000, // 5 minutes
     ...overrides,
   };
 }
@@ -197,7 +201,7 @@ describe('detectTimedOutSessions', () => {
   it('works with custom timeout durations (short for testing)', () => {
     const shortConfig = makeConfig({
       responseTimeoutMs: 1000, // 1 second
-      hardLimitMs: 5000,       // 5 seconds
+      hardLimitMs: 5000, // 5 seconds
     });
     const testNow = new Date('2025-06-15T12:00:05Z');
 
@@ -565,7 +569,7 @@ describe('runTimeoutCheck (full flow)', () => {
   it('works with very short timeout durations (for testing)', async () => {
     const shortConfig = makeConfig({
       responseTimeoutMs: 100, // 100ms
-      hardLimitMs: 200,        // 200ms
+      hardLimitMs: 200, // 200ms
     });
 
     await insertTestCandidate(db, { slug: 'short-timeout-candidate' });

@@ -70,13 +70,7 @@ export function VaalikoneAnswers({ answers }: VaalikoneAnswersProps) {
 /**
  * A single vaalikone answer with question text and optional justification.
  */
-function VaalikoneAnswerItem({
-  answer,
-  index,
-}: {
-  answer: VaalikoneAnswer;
-  index: number;
-}) {
+function VaalikoneAnswerItem({ answer, index }: { answer: VaalikoneAnswer; index: number }) {
   return (
     <div className="border-l-[3px] border-brutal-gray bg-brutal-darker p-4 md:p-6">
       {/* Question number and text */}

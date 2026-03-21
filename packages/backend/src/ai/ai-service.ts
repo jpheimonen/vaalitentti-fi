@@ -10,7 +10,12 @@
  */
 
 import { streamText, type LanguageModel, type ModelMessage } from 'ai';
-import type { ChatMessage, Candidate, SupportedLanguage, AIPersonalityConfig } from '@vaalitentti/shared';
+import type {
+  ChatMessage,
+  Candidate,
+  SupportedLanguage,
+  AIPersonalityConfig,
+} from '@vaalitentti/shared';
 import { buildSystemPrompt, type PromptContext } from './prompt-builder.js';
 
 // ─── Error Types ──────────────────────────────────────────────────────────────
@@ -59,6 +64,22 @@ export class AIMalformedResponseError extends AIError {
   }
 }
 
+/**
+ * Create an async iterable that immediately throws the given error.
+ * Uses the iterator protocol directly to avoid a generator without `yield`.
+ */
+function createErrorStream(error: AIError): AsyncIterable<string> {
+  return {
+    [Symbol.asyncIterator]() {
+      return {
+        next(): Promise<IteratorResult<string>> {
+          return Promise.reject(error);
+        },
+      };
+    },
+  };
+}
+
 // ─── Streaming Result Type ────────────────────────────────────────────────────
 
 /**
@@ -92,10 +113,7 @@ export interface AIService {
    * @param conversationHistory - The conversation history (may be empty for opening).
    * @returns A streaming result with text chunks and full text promise.
    */
-  generateResponse(
-    systemPrompt: string,
-    conversationHistory: ModelMessage[],
-  ): AIStreamResult;
+  generateResponse(systemPrompt: string, conversationHistory: ModelMessage[]): AIStreamResult;
 }
 
 // ─── Helper Functions ─────────────────────────────────────────────────────────
@@ -192,10 +210,7 @@ function classifyAIError(error: unknown): AIError {
  */
 export function createAIService(model: LanguageModel): AIService {
   return {
-    generateResponse(
-      systemPrompt: string,
-      conversationHistory: ModelMessage[],
-    ): AIStreamResult {
+    generateResponse(systemPrompt: string, conversationHistory: ModelMessage[]): AIStreamResult {
       // Track whether we've successfully started streaming
       let streamError: AIError | null = null;
       let fullTextResolve: (value: string) => void;
@@ -234,9 +249,7 @@ export function createAIService(model: LanguageModel): AIService {
         const rejectedFullText = Promise.reject(classifiedError);
         rejectedFullText.catch(() => {}); // Prevent unhandled rejection
         return {
-          textStream: (async function* () {
-            throw classifiedError;
-          })(),
+          textStream: createErrorStream(classifiedError),
           fullText: rejectedFullText,
         };
       }
@@ -290,9 +303,7 @@ export function createMockAIService(
         // (the consumer may only read textStream and not fullText)
         fullText.catch(() => {});
         return {
-          textStream: (async function* () {
-            throw options.error;
-          })(),
+          textStream: createErrorStream(options.error),
           fullText,
         };
       }

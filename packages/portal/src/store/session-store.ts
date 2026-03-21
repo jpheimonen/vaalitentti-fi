@@ -95,10 +95,7 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
       const screen = screenForStatus(status);
       set({ status, screen, loading: false });
     } catch (error) {
-      const message =
-        error instanceof ApiError
-          ? error.message
-          : 'Failed to check session status';
+      const message = error instanceof ApiError ? error.message : 'Failed to check session status';
       set({ error: message, loading: false, screen: 'start' });
     }
   },
@@ -151,10 +148,7 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
         await get().checkStatus();
         return;
       }
-      const message =
-        error instanceof ApiError
-          ? error.message
-          : 'Failed to start tentti';
+      const message = error instanceof ApiError ? error.message : 'Failed to start tentti';
       set({ error: message, loading: false });
     }
   },
@@ -175,10 +169,7 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
         set({ screen: 'start', loading: false });
       }
     } catch (error) {
-      const message =
-        error instanceof ApiError
-          ? error.message
-          : 'Failed to resume session';
+      const message = error instanceof ApiError ? error.message : 'Failed to resume session';
       set({ error: message, loading: false });
     }
   },
@@ -202,10 +193,7 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
         },
       });
     } catch (error) {
-      const message =
-        error instanceof ApiError
-          ? error.message
-          : 'Failed to end session';
+      const message = error instanceof ApiError ? error.message : 'Failed to end session';
       set({ error: message, loading: false });
     }
   },

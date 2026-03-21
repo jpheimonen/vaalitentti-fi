@@ -63,11 +63,7 @@ export async function generateMetadata({
 
 // ─── Page Component ──────────────────────────────────────────────────────────
 
-export default async function ConstituencyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ConstituencyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getConstituencyPageData(slug);
 
@@ -82,10 +78,7 @@ export default async function ConstituencyPage({
         className="mb-6 text-xs uppercase tracking-wider md:text-sm"
         style={{ fontFamily: 'var(--font-body)' }}
       >
-        <Link
-          href="/constituencies"
-          className="text-brutal-muted hover:text-accent-yellow"
-        >
+        <Link href="/constituencies" className="text-brutal-muted hover:text-accent-yellow">
           ← {t('common.nav.constituencies')}
         </Link>
       </nav>
@@ -129,11 +122,7 @@ export default async function ConstituencyPage({
 // ─── Section Components ──────────────────────────────────────────────────────
 
 /** Constituency statistics bar. */
-function ConstituencyStats({
-  stats,
-}: {
-  stats: ConstituencyPageData['stats'];
-}) {
+function ConstituencyStats({ stats }: { stats: ConstituencyPageData['stats'] }) {
   return (
     <section className="mb-2">
       <div className="flex flex-wrap gap-6">
@@ -163,15 +152,7 @@ function ConstituencyStats({
 }
 
 /** Single stat display. */
-function StatItem({
-  value,
-  label,
-  accent,
-}: {
-  value: number;
-  label: string;
-  accent?: string;
-}) {
+function StatItem({ value, label, accent }: { value: number; label: string; accent?: string }) {
   return (
     <div className="flex items-baseline gap-2">
       <span

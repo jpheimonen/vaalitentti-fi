@@ -58,10 +58,7 @@ export function clearLocales(): void {
  *
  * @returns The resolved string, or undefined if the key path doesn't exist.
  */
-function resolveKey(
-  strings: TranslationStrings,
-  key: string,
-): string | undefined {
+function resolveKey(strings: TranslationStrings, key: string): string | undefined {
   const parts = key.split('.');
   let current: string | TranslationStrings = strings;
 
@@ -93,10 +90,7 @@ function resolveKey(
  * @param values - The values to substitute.
  * @returns The interpolated string.
  */
-function interpolate(
-  template: string,
-  values: InterpolationValues,
-): string {
+function interpolate(template: string, values: InterpolationValues): string {
   return template.replace(/\{\{(\w+)\}\}/g, (match, key: string) => {
     const value = values[key];
     if (value === undefined) {
@@ -120,11 +114,7 @@ function interpolate(
  * @param values - Optional interpolation values for {{key}} placeholders.
  * @returns The translated (and optionally interpolated) string.
  */
-export function t(
-  key: string,
-  locale?: string,
-  values?: InterpolationValues,
-): string {
+export function t(key: string, locale?: string, values?: InterpolationValues): string {
   const requestedLocale = locale ?? DEFAULT_LANGUAGE;
 
   // Try the requested locale first

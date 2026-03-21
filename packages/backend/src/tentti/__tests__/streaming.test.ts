@@ -67,7 +67,12 @@ function makeTestPersonality(): AIPersonalityConfig {
 function createTestApp(
   database: NodePgDatabase,
   responseText: string = 'Mock AI: Let me grill you on your positions!',
-  mockOptions: { error?: InstanceType<typeof AIProviderUnavailableError | typeof AIRateLimitError | typeof AIContentFilterError>; chunkCount?: number } = {},
+  mockOptions: {
+    error?: InstanceType<
+      typeof AIProviderUnavailableError | typeof AIRateLimitError | typeof AIContentFilterError
+    >;
+    chunkCount?: number;
+  } = {},
 ) {
   const app = new Hono<{ Variables: AuthVariables }>();
   app.use('*', createAuthMiddleware(createTestAuthProvider()));
@@ -98,7 +103,9 @@ async function jsonBody(res: Response): Promise<any> {
  *
  * Reads the complete response text and parses SSE events.
  */
-async function parseSSEResponse(response: Response): Promise<Array<{ event: string; data: string }>> {
+async function parseSSEResponse(
+  response: Response,
+): Promise<Array<{ event: string; data: string }>> {
   const text = await response.text();
   const events: Array<{ event: string; data: string }> = [];
 
@@ -449,7 +456,7 @@ describe('POST /tentti/message (streaming)', () => {
 
   it('persists candidate message even when AI fails', async () => {
     await insertTestCandidate(db, { slug: 'ai-fail-msg' });
-    const session = await insertTestSession(db, 'ai-fail-msg');
+    const _session = await insertTestSession(db, 'ai-fail-msg');
 
     const app = createTestApp(db, '', { error: new AIProviderUnavailableError() });
 

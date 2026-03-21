@@ -45,8 +45,8 @@ export function DevAuthSelector() {
           Development Mode
         </p>
         <p className="mt-1 text-xs text-brutal-muted">
-          Select a candidate to impersonate. This UI is replaced by real authentication
-          in production.
+          Select a candidate to impersonate. This UI is replaced by real authentication in
+          production.
         </p>
       </div>
 

@@ -47,10 +47,7 @@ export const DEFAULT_PERSONALITY_CONFIG_PATH = resolve(
 /**
  * Validate the tone parameters section.
  */
-function validateTone(
-  data: Record<string, unknown>,
-  filePath: string,
-): ToneParameters {
+function validateTone(data: Record<string, unknown>, filePath: string): ToneParameters {
   const toneRaw = data['tone'];
   if (toneRaw === undefined || toneRaw === null) {
     throw new MissingFieldError(filePath, 'tone', ENTITY_TYPE);
@@ -71,13 +68,7 @@ function validateTone(
   for (const [key, value] of Object.entries(tone)) {
     if (key === 'style' || key === 'formality' || key === 'directness') continue;
     if (typeof value !== 'string') {
-      throw new InvalidFieldTypeError(
-        filePath,
-        `tone.${key}`,
-        'string',
-        typeof value,
-        ENTITY_TYPE,
-      );
+      throw new InvalidFieldTypeError(filePath, `tone.${key}`, 'string', typeof value, ENTITY_TYPE);
     }
     result[key] = value;
   }
@@ -88,11 +79,7 @@ function validateTone(
 /**
  * Validate a single grilling rule object.
  */
-function validateGrillingRule(
-  raw: unknown,
-  index: number,
-  filePath: string,
-): GrillingRule {
+function validateGrillingRule(raw: unknown, index: number, filePath: string): GrillingRule {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
     throw new InvalidFieldTypeError(
       filePath,
@@ -118,11 +105,7 @@ function validateGrillingRule(
 /**
  * Validate a single guardrail object.
  */
-function validateGuardrail(
-  raw: unknown,
-  index: number,
-  filePath: string,
-): Guardrail {
+function validateGuardrail(raw: unknown, index: number, filePath: string): Guardrail {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
     throw new InvalidFieldTypeError(
       filePath,
@@ -150,10 +133,7 @@ function validateGuardrail(
  *
  * @throws {Error} If any required placeholder is missing from the template.
  */
-function validatePromptTemplate(
-  template: string,
-  filePath: string,
-): void {
+function validatePromptTemplate(template: string, filePath: string): void {
   const missingPlaceholders = REQUIRED_PLACEHOLDERS.filter(
     (placeholder) => !template.includes(placeholder),
   );
@@ -181,19 +161,12 @@ function validatePromptTemplate(
  * @throws {InvalidFieldTypeError} If a section has the wrong type.
  * @throws {Error} If the prompt template is missing required placeholders.
  */
-export async function loadPersonalityConfig(
-  filePath: string,
-): Promise<AIPersonalityConfig> {
+export async function loadPersonalityConfig(filePath: string): Promise<AIPersonalityConfig> {
   const data = await readYamlFile(filePath);
 
   const name = requireString(data, 'name', filePath, ENTITY_TYPE);
   const description = requireString(data, 'description', filePath, ENTITY_TYPE);
-  const systemPromptTemplate = requireString(
-    data,
-    'systemPromptTemplate',
-    filePath,
-    ENTITY_TYPE,
-  );
+  const systemPromptTemplate = requireString(data, 'systemPromptTemplate', filePath, ENTITY_TYPE);
 
   // Validate prompt template has required placeholders
   validatePromptTemplate(systemPromptTemplate, filePath);
@@ -209,9 +182,7 @@ export async function loadPersonalityConfig(
 
   // Validate guardrails
   const guardrailsRaw = requireArray(data, 'guardrails', filePath, ENTITY_TYPE);
-  const guardrails = guardrailsRaw.map((item, index) =>
-    validateGuardrail(item, index, filePath),
-  );
+  const guardrails = guardrailsRaw.map((item, index) => validateGuardrail(item, index, filePath));
 
   return {
     name,

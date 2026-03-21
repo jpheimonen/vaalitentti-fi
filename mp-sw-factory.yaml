@@ -63,11 +63,11 @@ coderabbit: auto
 
 steps:
   run_lint:
-    check: "npm run format:fix && npm run lint && npm run format && npm run typecheck"
+    check: 'npm run format:fix && npm run lint && npm run format && npm run typecheck'
     context: "npm run lint 2>&1 | tail -60; echo '---TYPECHECK---'; npm run typecheck 2>&1 | tail -60; echo '---FORMAT---'; npm run format 2>&1 | tail -30"
   run_tests:
-    check: "npm test"
-    context: "npm test 2>&1 | tail -80"
+    check: 'npm test'
+    context: 'npm test 2>&1 | tail -80'
   check_build:
-    check: "SKIP_TRANSCRIPT_FETCH=true npm run build"
-    context: "SKIP_TRANSCRIPT_FETCH=true npm run build 2>&1 | tail -60"
+    check: 'SKIP_TRANSCRIPT_FETCH=true npm run build'
+    context: 'SKIP_TRANSCRIPT_FETCH=true npm run build 2>&1 | tail -60'

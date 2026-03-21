@@ -71,12 +71,8 @@ describe('createPostFinalizationHook', () => {
     const session = makeSession({ candidateSlug: 'candidate-abc' });
     await hook(session);
 
-    expect(console.log).toHaveBeenCalledWith(
-      expect.stringContaining('candidate-abc'),
-    );
-    expect(console.log).toHaveBeenCalledWith(
-      expect.stringContaining('available for export'),
-    );
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('candidate-abc'));
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('available for export'));
   });
 
   it('calls the GitHub rebuild trigger with the candidate slug', async () => {
@@ -123,9 +119,7 @@ describe('createPostFinalizationHook', () => {
     // Should not throw
     await expect(hook(makeSession())).resolves.toBeUndefined();
 
-    expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('Rebuild trigger failed'),
-    );
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('Rebuild trigger failed'));
   });
 
   it('logs an error when rebuild trigger throws but does not propagate', async () => {
@@ -136,12 +130,8 @@ describe('createPostFinalizationHook', () => {
     // Should not throw
     await expect(hook(makeSession())).resolves.toBeUndefined();
 
-    expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('Unexpected error'),
-    );
-    expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('Unexpected crash'),
-    );
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('Unexpected error'));
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('Unexpected crash'));
   });
 
   it('still logs transcript availability even when trigger is disabled', async () => {
@@ -151,11 +141,7 @@ describe('createPostFinalizationHook', () => {
     const hook = createPostFinalizationHook(config);
     await hook(makeSession({ candidateSlug: 'disabled-test' }));
 
-    expect(console.log).toHaveBeenCalledWith(
-      expect.stringContaining('disabled-test'),
-    );
-    expect(console.log).toHaveBeenCalledWith(
-      expect.stringContaining('available for export'),
-    );
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('disabled-test'));
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('available for export'));
   });
 });

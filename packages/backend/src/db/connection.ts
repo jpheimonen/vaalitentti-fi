@@ -62,9 +62,7 @@ export interface DbConnection {
  */
 export function createDbConnection(configOrTest?: DbConfig | boolean): DbConnection {
   const config =
-    typeof configOrTest === 'boolean'
-      ? getDbConfig(configOrTest)
-      : configOrTest || getDbConfig();
+    typeof configOrTest === 'boolean' ? getDbConfig(configOrTest) : configOrTest || getDbConfig();
 
   const pool = new Pool({
     host: config.host,

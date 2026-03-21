@@ -299,8 +299,19 @@ describe('Chat Store', () => {
       useChatStore.getState().setInputText('My question');
 
       mockSendMessageStreaming.mockImplementation(
-        async (_content: string, callbacks: { onCandidateMessage: (m: ChatMessage) => void; onTextDelta: (c: string) => void; onFinish: (m: ChatMessage) => void }) => {
-          const candidateMsg = makeMessage({ id: 'c-1', role: 'candidate', content: 'My question' });
+        async (
+          _content: string,
+          callbacks: {
+            onCandidateMessage: (m: ChatMessage) => void;
+            onTextDelta: (c: string) => void;
+            onFinish: (m: ChatMessage) => void;
+          },
+        ) => {
+          const candidateMsg = makeMessage({
+            id: 'c-1',
+            role: 'candidate',
+            content: 'My question',
+          });
           callbacks.onCandidateMessage(candidateMsg);
           callbacks.onTextDelta('Response');
           const aiMsg = makeMessage({ id: 'ai-1', role: 'ai', content: 'Response' });
@@ -333,7 +344,10 @@ describe('Chat Store', () => {
 
     it('handles stream error via onError callback', async () => {
       mockSendMessageStreaming.mockImplementation(
-        async (_content: string, callbacks: { onCandidateMessage: (m: ChatMessage) => void; onError: (e: string) => void }) => {
+        async (
+          _content: string,
+          callbacks: { onCandidateMessage: (m: ChatMessage) => void; onError: (e: string) => void },
+        ) => {
           const candidateMsg = makeMessage({ id: 'c-1', role: 'candidate', content: 'test' });
           callbacks.onCandidateMessage(candidateMsg);
           callbacks.onError('Provider unavailable');
@@ -404,10 +418,7 @@ describe('Chat Store', () => {
   describe('reset', () => {
     it('resets all state to initial values', () => {
       const store = useChatStore.getState();
-      store.initialize(
-        [makeMessage({ id: 'msg-1' })],
-        makeStatus({ messageCount: 1 }),
-      );
+      store.initialize([makeMessage({ id: 'msg-1' })], makeStatus({ messageCount: 1 }));
       store.setInputText('in progress');
       store.startStreaming();
       store.appendStreamChunk('partial');

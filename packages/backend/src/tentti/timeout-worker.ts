@@ -8,7 +8,11 @@
 
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import type { TimeoutConfig } from './timeout-config.js';
-import { runTimeoutCheck, type PostFinalizationHook, defaultPostFinalizationHook } from './timeout-service.js';
+import {
+  runTimeoutCheck,
+  type PostFinalizationHook,
+  defaultPostFinalizationHook,
+} from './timeout-service.js';
 
 export interface TimeoutWorkerOptions {
   db: NodePgDatabase;

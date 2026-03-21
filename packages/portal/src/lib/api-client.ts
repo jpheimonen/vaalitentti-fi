@@ -118,10 +118,7 @@ function classifyStatus(status: number): ApiErrorType {
  * Returns the raw Response on success. Used by both apiFetch (JSON)
  * and the SSE streaming functions to avoid duplicating fetch + error handling.
  */
-async function fetchWithErrorHandling(
-  url: string,
-  options: RequestInit = {},
-): Promise<Response> {
+async function fetchWithErrorHandling(url: string, options: RequestInit = {}): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(url, {
@@ -156,10 +153,7 @@ async function fetchWithErrorHandling(
  * Execute a fetch request with error handling and JSON parsing.
  * Returns the parsed JSON response or throws ApiError.
  */
-async function apiFetch<T>(
-  path: string,
-  options: RequestInit = {},
-): Promise<T> {
+async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const url = `${getBaseUrl()}${path}`;
   const response = await fetchWithErrorHandling(url, options);
 
@@ -289,7 +283,8 @@ export async function startTenttiStreaming(
     const raw = await response.json();
     const session = raw.session as TenttiSession;
     callbacks.onSession(session);
-    const finishMessage = (raw.messages as ChatMessage[] | undefined)?.[0] ??
+    const finishMessage =
+      (raw.messages as ChatMessage[] | undefined)?.[0] ??
       (raw.initialMessage as ChatMessage | undefined);
     if (finishMessage) {
       callbacks.onFinish(finishMessage);
@@ -309,19 +304,29 @@ function dispatchStartSSEEvent(
 ): void {
   switch (eventName) {
     case 'session':
-      try { callbacks.onSession(JSON.parse(data) as TenttiSession); } catch { /* skip */ }
+      try {
+        callbacks.onSession(JSON.parse(data) as TenttiSession);
+      } catch {
+        /* skip */
+      }
       break;
     case 'text-delta':
       callbacks.onTextDelta(data);
       break;
     case 'finish':
-      try { callbacks.onFinish(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+      try {
+        callbacks.onFinish(JSON.parse(data) as ChatMessage);
+      } catch {
+        /* skip */
+      }
       break;
     case 'error':
       try {
         const err = JSON.parse(data);
         callbacks.onError(err.error || 'AI error during start');
-      } catch { callbacks.onError('AI error during start'); }
+      } catch {
+        callbacks.onError('AI error during start');
+      }
       break;
   }
 }
@@ -352,7 +357,8 @@ export async function startTentti(language: SupportedLanguage): Promise<StartRes
   try {
     const raw = await response.json();
     const session = raw.session as TenttiSession;
-    const messages = (raw.messages as ChatMessage[] | undefined) ??
+    const messages =
+      (raw.messages as ChatMessage[] | undefined) ??
       (raw.initialMessage ? [raw.initialMessage as ChatMessage] : []);
     return { session, messages };
   } catch {
@@ -373,10 +379,18 @@ async function collectStartSSEAsResponse(response: Response): Promise<StartRespo
   await parseSSEStream(response, (eventName, data) => {
     switch (eventName) {
       case 'session':
-        try { session = JSON.parse(data) as TenttiSession; } catch { /* skip */ }
+        try {
+          session = JSON.parse(data) as TenttiSession;
+        } catch {
+          /* skip */
+        }
         break;
       case 'finish':
-        try { messages.push(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+        try {
+          messages.push(JSON.parse(data) as ChatMessage);
+        } catch {
+          /* skip */
+        }
         break;
       case 'error':
         try {
@@ -477,19 +491,29 @@ function dispatchMessageSSEEvent(
 ): void {
   switch (eventName) {
     case 'candidate-message':
-      try { callbacks.onCandidateMessage(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+      try {
+        callbacks.onCandidateMessage(JSON.parse(data) as ChatMessage);
+      } catch {
+        /* skip */
+      }
       break;
     case 'text-delta':
       callbacks.onTextDelta(data);
       break;
     case 'finish':
-      try { callbacks.onFinish(JSON.parse(data) as ChatMessage); } catch { /* skip */ }
+      try {
+        callbacks.onFinish(JSON.parse(data) as ChatMessage);
+      } catch {
+        /* skip */
+      }
       break;
     case 'error':
       try {
         const err = JSON.parse(data);
         callbacks.onError(err.error || 'AI error during response');
-      } catch { callbacks.onError('AI error during response'); }
+      } catch {
+        callbacks.onError('AI error during response');
+      }
       break;
   }
 }

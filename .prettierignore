@@ -7,3 +7,6 @@ coverage
 pnpm-lock.yaml
 package-lock.json
 tasks/
+
+# Intentionally malformed test fixtures
+packages/shared/src/loaders/__fixtures__/invalid/malformed-yaml.yml

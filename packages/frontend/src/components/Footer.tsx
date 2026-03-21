@@ -33,10 +33,7 @@ export function Footer() {
         </p>
 
         {/* Copyright */}
-        <p
-          className="text-xs text-brutal-muted"
-          style={{ fontFamily: 'var(--font-body)' }}
-        >
+        <p className="text-xs text-brutal-muted" style={{ fontFamily: 'var(--font-body)' }}>
           © {t('common.footer.copyright')}
         </p>
       </div>

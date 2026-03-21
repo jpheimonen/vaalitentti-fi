@@ -95,9 +95,7 @@ describe('VaalikoneAnswers', () => {
 
   it('displays justification when present', () => {
     render(<VaalikoneAnswers answers={sampleAnswers.slice(0, 1)} />);
-    expect(
-      screen.getByText('Security environment has fundamentally changed.'),
-    ).toBeDefined();
+    expect(screen.getByText('Security environment has fundamentally changed.')).toBeDefined();
   });
 
   it('omits justification when absent', () => {

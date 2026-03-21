@@ -20,66 +20,63 @@ import {
 
 // ─── Candidates ────────────────────────────────────────────────────────────────
 
-export const candidates = pgTable(
-  'candidates',
-  {
-    /** Internal UUID primary key. */
-    id: uuid('id').defaultRandom().primaryKey(),
+export const candidates = pgTable('candidates', {
+  /** Internal UUID primary key. */
+  id: uuid('id').defaultRandom().primaryKey(),
 
-    /** URL-friendly identifier (e.g. "sanna-marin"). Unique. */
-    slug: text('slug').notNull().unique(),
+  /** URL-friendly identifier (e.g. "sanna-marin"). Unique. */
+  slug: text('slug').notNull().unique(),
 
-    /** Candidate's first name. */
-    firstName: text('first_name').notNull(),
+  /** Candidate's first name. */
+  firstName: text('first_name').notNull(),
 
-    /** Candidate's last name. */
-    lastName: text('last_name').notNull(),
+  /** Candidate's last name. */
+  lastName: text('last_name').notNull(),
 
-    /** Slug of the candidate's party. */
-    partySlug: text('party_slug').notNull(),
+  /** Slug of the candidate's party. */
+  partySlug: text('party_slug').notNull(),
 
-    /** Slug of the candidate's constituency (vaalipiiri). */
-    constituencySlug: text('constituency_slug').notNull(),
+  /** Slug of the candidate's constituency (vaalipiiri). */
+  constituencySlug: text('constituency_slug').notNull(),
 
-    /** Whether the candidate is an incumbent member of parliament. */
-    incumbent: boolean('incumbent').notNull().default(false),
+  /** Whether the candidate is an incumbent member of parliament. */
+  incumbent: boolean('incumbent').notNull().default(false),
 
-    /** URL to the candidate's photo. */
-    photoUrl: text('photo_url'),
+  /** URL to the candidate's photo. */
+  photoUrl: text('photo_url'),
 
-    /** URL to the candidate's campaign website. */
-    campaignWebsite: text('campaign_website'),
+  /** URL to the candidate's campaign website. */
+  campaignWebsite: text('campaign_website'),
 
-    /** Freeform description of the candidate's political history. */
-    politicalHistory: text('political_history'),
+  /** Freeform description of the candidate's political history. */
+  politicalHistory: text('political_history'),
 
-    /** Parliamentary or municipal committee memberships (JSON array). */
-    committeeMemberships: jsonb('committee_memberships').$type<string[]>(),
+  /** Parliamentary or municipal committee memberships (JSON array). */
+  committeeMemberships: jsonb('committee_memberships').$type<string[]>(),
 
-    /** Summary of the candidate's voting record. */
-    votingRecord: text('voting_record'),
+  /** Summary of the candidate's voting record. */
+  votingRecord: text('voting_record'),
 
-    /** Social media and web presence links (JSON object). */
-    socialLinks: jsonb('social_links').$type<Record<string, string>>(),
+  /** Social media and web presence links (JSON object). */
+  socialLinks: jsonb('social_links').$type<Record<string, string>>(),
 
-    /** Vaalikone answers with question context (JSON array). */
-    vaalikoneAnswers: jsonb('vaalikone_answers')
-      .$type<
-        Array<{
-          questionText: string;
-          answer: string | number;
-          justification?: string;
-        }>
-      >()
-      .notNull(),
+  /** Vaalikone answers with question context (JSON array). */
+  vaalikoneAnswers: jsonb('vaalikone_answers')
+    .$type<
+      Array<{
+        questionText: string;
+        answer: string | number;
+        justification?: string;
+      }>
+    >()
+    .notNull(),
 
-    /** Record creation timestamp. */
-    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  /** Record creation timestamp. */
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 
-    /** Record last update timestamp. */
-    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-  },
-);
+  /** Record last update timestamp. */
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
 
 // ─── Tentti Sessions ───────────────────────────────────────────────────────────
 

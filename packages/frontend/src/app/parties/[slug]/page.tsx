@@ -12,11 +12,7 @@ import { initI18n, t } from '@vaalitentti/shared/i18n';
 import { CandidateCard } from '@/components/CandidateCard';
 import { ContentContainer } from '@/components/ContentContainer';
 import { EmptyStateNoPartyRoast } from '@/components/EmptyStateNoPartyRoast';
-import {
-  getAllPartySlugs,
-  getPartyPageData,
-  type PartyPageData,
-} from '@/lib/content-loader';
+import { getAllPartySlugs, getPartyPageData, type PartyPageData } from '@/lib/content-loader';
 
 // Ensure i18n is initialized for server-side rendering
 initI18n();
@@ -65,11 +61,7 @@ export async function generateMetadata({
 
 // ─── Page Component ──────────────────────────────────────────────────────────
 
-export default async function PartyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function PartyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getPartyPageData(slug);
 
@@ -84,10 +76,7 @@ export default async function PartyPage({
         className="mb-6 text-xs uppercase tracking-wider md:text-sm"
         style={{ fontFamily: 'var(--font-body)' }}
       >
-        <Link
-          href="/"
-          className="text-brutal-muted hover:text-accent-yellow"
-        >
+        <Link href="/" className="text-brutal-muted hover:text-accent-yellow">
           {t('common.nav.home')}
         </Link>
       </nav>
@@ -146,11 +135,7 @@ function PartyHeader({ data }: { data: PartyPageData }) {
 }
 
 /** Party statistics bar. */
-function PartyStats({
-  stats,
-}: {
-  stats: PartyPageData['stats'];
-}) {
+function PartyStats({ stats }: { stats: PartyPageData['stats'] }) {
   return (
     <section className="mb-2">
       <div className="flex flex-wrap gap-6">
@@ -180,15 +165,7 @@ function PartyStats({
 }
 
 /** Single stat display. */
-function StatItem({
-  value,
-  label,
-  accent,
-}: {
-  value: number;
-  label: string;
-  accent?: string;
-}) {
+function StatItem({ value, label, accent }: { value: number; label: string; accent?: string }) {
   return (
     <div className="flex items-baseline gap-2">
       <span
@@ -212,10 +189,7 @@ function PartyRoastSection({ data }: { data: PartyPageData }) {
   return (
     <section className="mb-2">
       {data.partyRoast ? (
-        <ContentContainer
-          variant="roast"
-          title={t('partyPage.roastSummary')}
-        >
+        <ContentContainer variant="roast" title={t('partyPage.roastSummary')}>
           {data.partyRoast.content
             .split('\n\n')
             .filter((p) => p.trim())

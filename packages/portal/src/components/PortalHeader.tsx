@@ -37,12 +37,8 @@ export function PortalHeader() {
         {/* Candidate identity + switch button */}
         {candidateSlug && (
           <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-brutal-light md:inline">
-              {displayName}
-            </span>
-            <span className="brutal-badge brutal-badge-blue md:hidden">
-              {candidateSlug}
-            </span>
+            <span className="hidden text-sm text-brutal-light md:inline">{displayName}</span>
+            <span className="brutal-badge brutal-badge-blue md:hidden">{candidateSlug}</span>
             <button
               onClick={clearCandidate}
               className="dev-badge cursor-pointer transition-colors hover:bg-accent-yellow hover:text-brutal-black"

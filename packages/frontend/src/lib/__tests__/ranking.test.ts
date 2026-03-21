@@ -185,12 +185,7 @@ describe('rankCandidatesForFrontPage', () => {
   });
 
   it('handles empty input gracefully', () => {
-    const result = rankCandidatesForFrontPage(
-      [],
-      new Map(),
-      new Map(),
-      { referenceDate: NOW },
-    );
+    const result = rankCandidatesForFrontPage([], new Map(), new Map(), { referenceDate: NOW });
     expect(result).toHaveLength(0);
   });
 
@@ -212,9 +207,7 @@ describe('rankCandidatesForFrontPage', () => {
 
   it('handles transcript with null finalizedAt (no recency boost)', () => {
     const candidates = [makeCandidate('null-finalized')];
-    const roasts = new Map<string, RankingRoast>([
-      ['null-finalized', makeRoast('null-finalized')],
-    ]);
+    const roasts = new Map<string, RankingRoast>([['null-finalized', makeRoast('null-finalized')]]);
     const transcripts = new Map<string, RankingTranscript>([
       ['null-finalized', makeTranscript('null-finalized', null)],
     ]);
@@ -249,11 +242,11 @@ describe('rankCandidatesForFrontPage', () => {
 
   it('produces correct ordering for a mixed input scenario', () => {
     const candidates = [
-      makeCandidate('spicy-no-transcript'),     // Roast with spiciness=8, no transcript
-      makeCandidate('recent-transcript-spicy'),  // Roast with spiciness=5, recent transcript
-      makeCandidate('old-transcript'),            // Roast with no spiciness, old transcript
-      makeCandidate('no-roast'),                  // No roast at all
-      makeCandidate('plain-roast'),               // Roast with no spiciness, no transcript
+      makeCandidate('spicy-no-transcript'), // Roast with spiciness=8, no transcript
+      makeCandidate('recent-transcript-spicy'), // Roast with spiciness=5, recent transcript
+      makeCandidate('old-transcript'), // Roast with no spiciness, old transcript
+      makeCandidate('no-roast'), // No roast at all
+      makeCandidate('plain-roast'), // Roast with no spiciness, no transcript
     ];
 
     const roasts = new Map<string, RankingRoast>([
@@ -265,7 +258,10 @@ describe('rankCandidatesForFrontPage', () => {
 
     const transcripts = new Map<string, RankingTranscript>([
       // Finalized yesterday
-      ['recent-transcript-spicy', makeTranscript('recent-transcript-spicy', '2026-03-14T12:00:00Z')],
+      [
+        'recent-transcript-spicy',
+        makeTranscript('recent-transcript-spicy', '2026-03-14T12:00:00Z'),
+      ],
       // Finalized 100 days ago (beyond recency window)
       ['old-transcript', makeTranscript('old-transcript', '2025-12-05T00:00:00Z')],
     ]);

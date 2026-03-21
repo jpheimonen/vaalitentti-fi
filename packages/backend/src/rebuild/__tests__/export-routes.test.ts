@@ -11,7 +11,7 @@
  * - Full finalization flow: session ends → hook fires → transcript available
  */
 
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { Hono } from 'hono';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { SESSION_STATES } from '@vaalitentti/shared';
@@ -183,7 +183,13 @@ describe('GET /build/transcripts', () => {
     });
 
     await insertTestMessage(db, session.id, 'ai', 'First', new Date('2024-01-01T00:00:00Z'));
-    await insertTestMessage(db, session.id, 'candidate', 'Second', new Date('2024-01-01T00:01:00Z'));
+    await insertTestMessage(
+      db,
+      session.id,
+      'candidate',
+      'Second',
+      new Date('2024-01-01T00:01:00Z'),
+    );
     await insertTestMessage(db, session.id, 'ai', 'Third', new Date('2024-01-01T00:02:00Z'));
 
     const app = createExportTestApp(db);
@@ -344,7 +350,11 @@ describe('Full finalization flow', () => {
     });
     expect(bulkRes.status).toBe(200);
     const bulkBody = await jsonBody(bulkRes);
-    expect(bulkBody.transcripts.some((t: { candidateSlug: string }) => t.candidateSlug === 'flow-candidate')).toBe(true);
+    expect(
+      bulkBody.transcripts.some(
+        (t: { candidateSlug: string }) => t.candidateSlug === 'flow-candidate',
+      ),
+    ).toBe(true);
   });
 
   it('handles multiple rapid finalizations without crashes', async () => {

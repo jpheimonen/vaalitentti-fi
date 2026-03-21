@@ -48,10 +48,7 @@ export async function getCandidateBySlug(
 /**
  * Retrieve a candidate by internal UUID.
  */
-export async function getCandidateById(
-  db: NodePgDatabase,
-  id: string,
-): Promise<Candidate | null> {
+export async function getCandidateById(db: NodePgDatabase, id: string): Promise<Candidate | null> {
   const rows = await db.select().from(candidates).where(eq(candidates.id, id)).limit(1);
   return rows.length > 0 ? toDomainCandidate(rows[0]) : null;
 }

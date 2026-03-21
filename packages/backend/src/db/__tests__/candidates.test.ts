@@ -36,7 +36,11 @@ afterAll(async () => {
 
 describe('getCandidateBySlug', () => {
   it('returns a typed Candidate object when found', async () => {
-    await insertTestCandidate(db, { slug: 'matti-virtanen', firstName: 'Matti', lastName: 'Virtanen' });
+    await insertTestCandidate(db, {
+      slug: 'matti-virtanen',
+      firstName: 'Matti',
+      lastName: 'Virtanen',
+    });
 
     const result = await getCandidateBySlug(db, 'matti-virtanen');
 

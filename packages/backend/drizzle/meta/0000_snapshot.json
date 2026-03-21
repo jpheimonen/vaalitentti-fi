@@ -116,9 +116,7 @@
         "candidates_slug_unique": {
           "name": "candidates_slug_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "slug"
-          ]
+          "columns": ["slug"]
         }
       }
     },
@@ -181,12 +179,8 @@
           "name": "chat_messages_session_id_tentti_sessions_id_fk",
           "tableFrom": "chat_messages",
           "tableTo": "tentti_sessions",
-          "columnsFrom": [
-            "session_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["session_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -289,12 +283,8 @@
           "name": "tentti_sessions_candidate_slug_candidates_slug_fk",
           "tableFrom": "tentti_sessions",
           "tableTo": "candidates",
-          "columnsFrom": [
-            "candidate_slug"
-          ],
-          "columnsTo": [
-            "slug"
-          ],
+          "columnsFrom": ["candidate_slug"],
+          "columnsTo": ["slug"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }

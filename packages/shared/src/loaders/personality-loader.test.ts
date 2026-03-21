@@ -47,9 +47,9 @@ describe('loadPersonalityConfig', () => {
   });
 
   it('throws FileNotFoundError for non-existent config files', async () => {
-    await expect(
-      loadPersonalityConfig(join(VALID, 'does-not-exist.yml')),
-    ).rejects.toThrow(FileNotFoundError);
+    await expect(loadPersonalityConfig(join(VALID, 'does-not-exist.yml'))).rejects.toThrow(
+      FileNotFoundError,
+    );
   });
 
   it('throws MissingFieldError when required fields are missing', async () => {
@@ -105,9 +105,7 @@ describe('loadPersonalityConfig', () => {
   it('default config includes guardrails that prohibit personal attacks', async () => {
     const config = await loadPersonalityConfig(DEFAULT_PERSONALITY_CONFIG_PATH);
 
-    const noPersonalAttacks = config.guardrails.find(
-      (g) => g.id === 'no-personal-attacks',
-    );
+    const noPersonalAttacks = config.guardrails.find((g) => g.id === 'no-personal-attacks');
     expect(noPersonalAttacks).toBeDefined();
     expect(noPersonalAttacks!.description).toContain('personal attack');
 
@@ -117,12 +115,8 @@ describe('loadPersonalityConfig', () => {
   });
 
   it('loading a different config produces different personality', async () => {
-    const defaultConfig = await loadPersonalityConfig(
-      join(VALID, 'personality-default.yml'),
-    );
-    const altConfig = await loadPersonalityConfig(
-      join(VALID, 'personality-alternative.yml'),
-    );
+    const defaultConfig = await loadPersonalityConfig(join(VALID, 'personality-default.yml'));
+    const altConfig = await loadPersonalityConfig(join(VALID, 'personality-alternative.yml'));
 
     expect(defaultConfig.name).not.toBe(altConfig.name);
     expect(defaultConfig.tone.style).not.toBe(altConfig.tone.style);
@@ -161,29 +155,21 @@ describe('resolvePersonalityConfig', () => {
   });
 
   it('throws FileNotFoundError when override path is provided but file does not exist', async () => {
-    await expect(
-      resolvePersonalityConfig('/nonexistent/path/personality.yml'),
-    ).rejects.toThrow(FileNotFoundError);
+    await expect(resolvePersonalityConfig('/nonexistent/path/personality.yml')).rejects.toThrow(
+      FileNotFoundError,
+    );
   });
 
   it('reads override path from VAALITENTTI_PERSONALITY_CONFIG env var', async () => {
-    process.env.VAALITENTTI_PERSONALITY_CONFIG = join(
-      VALID,
-      'personality-alternative.yml',
-    );
+    process.env.VAALITENTTI_PERSONALITY_CONFIG = join(VALID, 'personality-alternative.yml');
     const config = await resolvePersonalityConfig();
 
     expect(config.name).toBe('Friendly Interviewer');
   });
 
   it('explicit override path takes priority over env var', async () => {
-    process.env.VAALITENTTI_PERSONALITY_CONFIG = join(
-      VALID,
-      'personality-alternative.yml',
-    );
-    const config = await resolvePersonalityConfig(
-      join(VALID, 'personality-default.yml'),
-    );
+    process.env.VAALITENTTI_PERSONALITY_CONFIG = join(VALID, 'personality-alternative.yml');
+    const config = await resolvePersonalityConfig(join(VALID, 'personality-default.yml'));
 
     expect(config.name).toBe('Test Griller');
   });

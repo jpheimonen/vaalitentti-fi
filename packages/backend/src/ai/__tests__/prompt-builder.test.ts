@@ -220,9 +220,7 @@ describe('buildSystemPrompt', () => {
 
   it('handles vaalikone answers without justification', () => {
     const candidate = makeTestCandidate({
-      vaalikoneAnswers: [
-        { questionText: 'Test question?', answer: 3 },
-      ],
+      vaalikoneAnswers: [{ questionText: 'Test question?', answer: 3 }],
     });
     const prompt = buildSystemPrompt(makePromptContext({ candidate }));
     expect(prompt).toContain('Test question?');

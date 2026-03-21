@@ -42,9 +42,9 @@ describe('readYamlFile', () => {
   });
 
   it('throws FileNotFoundError for non-existent files', async () => {
-    await expect(
-      readYamlFile(join(VALID, 'does-not-exist.yml')),
-    ).rejects.toThrow(FileNotFoundError);
+    await expect(readYamlFile(join(VALID, 'does-not-exist.yml'))).rejects.toThrow(
+      FileNotFoundError,
+    );
   });
 
   it('throws FileNotFoundError with file path in message', async () => {
@@ -53,9 +53,9 @@ describe('readYamlFile', () => {
   });
 
   it('throws YamlSyntaxError for malformed YAML', async () => {
-    await expect(
-      readYamlFile(join(INVALID, 'malformed-yaml.yml')),
-    ).rejects.toThrow(YamlSyntaxError);
+    await expect(readYamlFile(join(INVALID, 'malformed-yaml.yml'))).rejects.toThrow(
+      YamlSyntaxError,
+    );
   });
 
   it('includes file path in YamlSyntaxError message', async () => {
@@ -121,9 +121,9 @@ describe('loadCandidate', () => {
   });
 
   it('throws MissingFieldError when required field is missing', async () => {
-    await expect(
-      loadCandidate(join(INVALID, 'candidate-missing-fields.yml')),
-    ).rejects.toThrow(MissingFieldError);
+    await expect(loadCandidate(join(INVALID, 'candidate-missing-fields.yml'))).rejects.toThrow(
+      MissingFieldError,
+    );
   });
 
   it('names the missing field and file path in the error', async () => {
@@ -141,9 +141,9 @@ describe('loadCandidate', () => {
   });
 
   it('throws InvalidFieldTypeError when a field has wrong type', async () => {
-    await expect(
-      loadCandidate(join(INVALID, 'candidate-wrong-types.yml')),
-    ).rejects.toThrow(InvalidFieldTypeError);
+    await expect(loadCandidate(join(INVALID, 'candidate-wrong-types.yml'))).rejects.toThrow(
+      InvalidFieldTypeError,
+    );
   });
 
   it('reports expected vs actual type in error message', async () => {
@@ -162,9 +162,9 @@ describe('loadCandidate', () => {
   });
 
   it('throws FileNotFoundError for non-existent file', async () => {
-    await expect(
-      loadCandidate(join(VALID, 'candidate-nonexistent.yml')),
-    ).rejects.toThrow(FileNotFoundError);
+    await expect(loadCandidate(join(VALID, 'candidate-nonexistent.yml'))).rejects.toThrow(
+      FileNotFoundError,
+    );
   });
 });
 
@@ -203,9 +203,9 @@ describe('loadParty', () => {
   });
 
   it('throws MissingFieldError when required field is missing', async () => {
-    await expect(
-      loadParty(join(INVALID, 'party-missing-name.yml')),
-    ).rejects.toThrow(MissingFieldError);
+    await expect(loadParty(join(INVALID, 'party-missing-name.yml'))).rejects.toThrow(
+      MissingFieldError,
+    );
   });
 
   it('reports the missing field name in the error', async () => {
@@ -233,9 +233,7 @@ describe('loadAllParties', () => {
 
 describe('loadConstituency', () => {
   it('loads a valid constituency', async () => {
-    const constituency = await loadConstituency(
-      join(VALID, 'constituency-pirkanmaa.yml'),
-    );
+    const constituency = await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml'));
 
     expect(constituency.name).toBe('Pirkanmaan vaalipiiri');
     expect(constituency.slug).toBe('pirkanmaa');
@@ -243,9 +241,9 @@ describe('loadConstituency', () => {
   });
 
   it('throws InvalidFieldTypeError when name is not a string', async () => {
-    await expect(
-      loadConstituency(join(INVALID, 'constituency-wrong-type.yml')),
-    ).rejects.toThrow(InvalidFieldTypeError);
+    await expect(loadConstituency(join(INVALID, 'constituency-wrong-type.yml'))).rejects.toThrow(
+      InvalidFieldTypeError,
+    );
   });
 
   it('reports type mismatch details in the error', async () => {
@@ -264,9 +262,7 @@ describe('loadConstituency', () => {
 
 describe('loadAllConstituencies', () => {
   it('loads all constituency files from a directory', async () => {
-    const constituencies = await loadAllConstituencies(
-      join(VALID, 'constituencies'),
-    );
+    const constituencies = await loadAllConstituencies(join(VALID, 'constituencies'));
     expect(constituencies).toHaveLength(2);
     const slugs = constituencies.map((c) => c.slug).sort();
     expect(slugs).toEqual(['pirkanmaa', 'varsinais-suomi']);
@@ -297,9 +293,9 @@ describe('loadRoast', () => {
   });
 
   it('throws MissingFieldError when required field is missing', async () => {
-    await expect(
-      loadRoast(join(INVALID, 'roast-missing-content.yml')),
-    ).rejects.toThrow(MissingFieldError);
+    await expect(loadRoast(join(INVALID, 'roast-missing-content.yml'))).rejects.toThrow(
+      MissingFieldError,
+    );
   });
 
   it('reports the missing field name', async () => {
@@ -328,20 +324,44 @@ describe('loadAllRoasts', () => {
 describe('validateCrossReferences', () => {
   it('passes when all references are valid', async () => {
     const candidates = [
-      { data: await loadCandidate(join(VALID, 'candidate-sanna-marin.yml')), filePath: join(VALID, 'candidate-sanna-marin.yml') },
-      { data: await loadCandidate(join(VALID, 'candidate-petteri-orpo.yml')), filePath: join(VALID, 'candidate-petteri-orpo.yml') },
+      {
+        data: await loadCandidate(join(VALID, 'candidate-sanna-marin.yml')),
+        filePath: join(VALID, 'candidate-sanna-marin.yml'),
+      },
+      {
+        data: await loadCandidate(join(VALID, 'candidate-petteri-orpo.yml')),
+        filePath: join(VALID, 'candidate-petteri-orpo.yml'),
+      },
     ];
     const parties = [
-      { data: await loadParty(join(VALID, 'party-sdp.yml')), filePath: join(VALID, 'party-sdp.yml') },
-      { data: await loadParty(join(VALID, 'party-kok.yml')), filePath: join(VALID, 'party-kok.yml') },
+      {
+        data: await loadParty(join(VALID, 'party-sdp.yml')),
+        filePath: join(VALID, 'party-sdp.yml'),
+      },
+      {
+        data: await loadParty(join(VALID, 'party-kok.yml')),
+        filePath: join(VALID, 'party-kok.yml'),
+      },
     ];
     const constituencies = [
-      { data: await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml')), filePath: join(VALID, 'constituency-pirkanmaa.yml') },
-      { data: await loadConstituency(join(VALID, 'constituency-varsinais-suomi.yml')), filePath: join(VALID, 'constituency-varsinais-suomi.yml') },
+      {
+        data: await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml')),
+        filePath: join(VALID, 'constituency-pirkanmaa.yml'),
+      },
+      {
+        data: await loadConstituency(join(VALID, 'constituency-varsinais-suomi.yml')),
+        filePath: join(VALID, 'constituency-varsinais-suomi.yml'),
+      },
     ];
     const roasts = [
-      { data: await loadRoast(join(VALID, 'roast-sanna-marin.yml')), filePath: join(VALID, 'roast-sanna-marin.yml') },
-      { data: await loadRoast(join(VALID, 'roast-petteri-orpo.yml')), filePath: join(VALID, 'roast-petteri-orpo.yml') },
+      {
+        data: await loadRoast(join(VALID, 'roast-sanna-marin.yml')),
+        filePath: join(VALID, 'roast-sanna-marin.yml'),
+      },
+      {
+        data: await loadRoast(join(VALID, 'roast-petteri-orpo.yml')),
+        filePath: join(VALID, 'roast-petteri-orpo.yml'),
+      },
     ];
 
     // Should not throw
@@ -357,10 +377,16 @@ describe('validateCrossReferences', () => {
       { data: brokenCandidate, filePath: join(INVALID, 'candidate-broken-ref.yml') },
     ];
     const parties = [
-      { data: await loadParty(join(VALID, 'party-sdp.yml')), filePath: join(VALID, 'party-sdp.yml') },
+      {
+        data: await loadParty(join(VALID, 'party-sdp.yml')),
+        filePath: join(VALID, 'party-sdp.yml'),
+      },
     ];
     const constituencies = [
-      { data: await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml')), filePath: join(VALID, 'constituency-pirkanmaa.yml') },
+      {
+        data: await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml')),
+        filePath: join(VALID, 'constituency-pirkanmaa.yml'),
+      },
     ];
     const roasts: Array<{ data: Awaited<ReturnType<typeof loadRoast>>; filePath: string }> = [];
 
@@ -385,10 +411,16 @@ describe('validateCrossReferences', () => {
       { data: brokenCandidate, filePath: join(INVALID, 'candidate-broken-ref.yml') },
     ];
     const parties = [
-      { data: { name: 'Ghost Party', abbreviation: 'GP', slug: 'nonexistent-party' }, filePath: 'ghost.yml' },
+      {
+        data: { name: 'Ghost Party', abbreviation: 'GP', slug: 'nonexistent-party' },
+        filePath: 'ghost.yml',
+      },
     ];
     const constituencies = [
-      { data: await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml')), filePath: join(VALID, 'constituency-pirkanmaa.yml') },
+      {
+        data: await loadConstituency(join(VALID, 'constituency-pirkanmaa.yml')),
+        filePath: join(VALID, 'constituency-pirkanmaa.yml'),
+      },
     ];
     const roasts: Array<{ data: Awaited<ReturnType<typeof loadRoast>>; filePath: string }> = [];
 
@@ -409,12 +441,14 @@ describe('validateCrossReferences', () => {
   it('detects when a roast references a non-existent candidate', async () => {
     const brokenRoast = await loadRoast(join(INVALID, 'roast-broken-ref.yml'));
 
-    const candidates: Array<{ data: Awaited<ReturnType<typeof loadCandidate>>; filePath: string }> = [];
+    const candidates: Array<{ data: Awaited<ReturnType<typeof loadCandidate>>; filePath: string }> =
+      [];
     const parties: Array<{ data: Awaited<ReturnType<typeof loadParty>>; filePath: string }> = [];
-    const constituencies: Array<{ data: Awaited<ReturnType<typeof loadConstituency>>; filePath: string }> = [];
-    const roasts = [
-      { data: brokenRoast, filePath: join(INVALID, 'roast-broken-ref.yml') },
-    ];
+    const constituencies: Array<{
+      data: Awaited<ReturnType<typeof loadConstituency>>;
+      filePath: string;
+    }> = [];
+    const roasts = [{ data: brokenRoast, filePath: join(INVALID, 'roast-broken-ref.yml') }];
 
     try {
       validateCrossReferences({ candidates, parties, constituencies, roasts });
@@ -438,10 +472,11 @@ describe('validateCrossReferences', () => {
       { data: brokenCandidate, filePath: join(INVALID, 'candidate-broken-ref.yml') },
     ];
     const parties: Array<{ data: Awaited<ReturnType<typeof loadParty>>; filePath: string }> = [];
-    const constituencies: Array<{ data: Awaited<ReturnType<typeof loadConstituency>>; filePath: string }> = [];
-    const roasts = [
-      { data: brokenRoast, filePath: join(INVALID, 'roast-broken-ref.yml') },
-    ];
+    const constituencies: Array<{
+      data: Awaited<ReturnType<typeof loadConstituency>>;
+      filePath: string;
+    }> = [];
+    const roasts = [{ data: brokenRoast, filePath: join(INVALID, 'roast-broken-ref.yml') }];
 
     try {
       validateCrossReferences({ candidates, parties, constituencies, roasts });

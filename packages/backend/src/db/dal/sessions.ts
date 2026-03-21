@@ -160,10 +160,7 @@ export async function getSessionsByState(
   db: NodePgDatabase,
   state: SessionState,
 ): Promise<TenttiSession[]> {
-  const rows = await db
-    .select()
-    .from(tenttiSessions)
-    .where(eq(tenttiSessions.state, state));
+  const rows = await db.select().from(tenttiSessions).where(eq(tenttiSessions.state, state));
 
   return rows.map(toDomainSession);
 }

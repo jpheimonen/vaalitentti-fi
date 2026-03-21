@@ -15,7 +15,12 @@ import {
   closeTestDb,
   insertTestCandidate,
 } from '../../db/__tests__/test-helpers.js';
-import { createSession, getSessionById, updateSessionActivity, updateSessionState } from '../../db/dal/sessions.js';
+import {
+  createSession,
+  getSessionById,
+  updateSessionActivity,
+  updateSessionState,
+} from '../../db/dal/sessions.js';
 import { createTimeoutWorker, type TimeoutWorker } from '../timeout-worker.js';
 import type { TimeoutConfig } from '../timeout-config.js';
 import type { PostFinalizationHook } from '../timeout-service.js';
@@ -45,9 +50,9 @@ describe('Timeout enforcement integration', () => {
   it('auto-finalizes a session after response timeout passes', async () => {
     // Configure a very short response timeout
     const config: TimeoutConfig = {
-      responseTimeoutMs: 100,          // 100ms
-      hardLimitMs: 60 * 60 * 1000,     // 1 hour (won't trigger)
-      checkIntervalMs: 50,             // Check every 50ms
+      responseTimeoutMs: 100, // 100ms
+      hardLimitMs: 60 * 60 * 1000, // 1 hour (won't trigger)
+      checkIntervalMs: 50, // Check every 50ms
     };
 
     await insertTestCandidate(db, { slug: 'integration-resp' });
@@ -71,7 +76,7 @@ describe('Timeout enforcement integration', () => {
     // Configure a very short hard limit
     const config: TimeoutConfig = {
       responseTimeoutMs: 60 * 60 * 1000, // 1 hour (won't trigger by response alone)
-      hardLimitMs: 100,                   // 100ms hard limit
+      hardLimitMs: 100, // 100ms hard limit
       checkIntervalMs: 50,
     };
 
@@ -96,8 +101,8 @@ describe('Timeout enforcement integration', () => {
 
   it('does not finalize a session that is still within the timeout window', async () => {
     const config: TimeoutConfig = {
-      responseTimeoutMs: 10000,    // 10 seconds
-      hardLimitMs: 60000,          // 60 seconds
+      responseTimeoutMs: 10000, // 10 seconds
+      hardLimitMs: 60000, // 60 seconds
       checkIntervalMs: 50,
     };
 

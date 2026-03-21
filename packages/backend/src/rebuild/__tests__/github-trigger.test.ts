@@ -163,12 +163,8 @@ describe('triggerGitHubRebuild', () => {
     const result = await triggerGitHubRebuild(makeConfig(), 'fail-candidate');
 
     expect(result.success).toBe(false);
-    expect(consoleSpy).toHaveBeenCalledWith(
-      expect.stringContaining('fail-candidate'),
-    );
-    expect(consoleSpy).toHaveBeenCalledWith(
-      expect.stringContaining('Connection refused'),
-    );
+    expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('fail-candidate'));
+    expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Connection refused'));
   });
 
   // ─── Disabled trigger ────────────────────────────────────────────────────────
@@ -192,11 +188,7 @@ describe('triggerGitHubRebuild', () => {
     const config = makeConfig({ enabled: false });
     await triggerGitHubRebuild(config, 'some-candidate');
 
-    expect(consoleSpy).toHaveBeenCalledWith(
-      expect.stringContaining('disabled'),
-    );
-    expect(consoleSpy).toHaveBeenCalledWith(
-      expect.stringContaining('some-candidate'),
-    );
+    expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('disabled'));
+    expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('some-candidate'));
   });
 });

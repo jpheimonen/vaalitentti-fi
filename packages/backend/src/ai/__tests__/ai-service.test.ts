@@ -24,7 +24,13 @@ import {
 describe('chatMessagesToModelMessages', () => {
   it('converts ai role to assistant role', () => {
     const messages: ChatMessage[] = [
-      { id: '1', sessionId: 's1', role: 'ai', content: 'Hello!', timestamp: '2024-01-01T00:00:00Z' },
+      {
+        id: '1',
+        sessionId: 's1',
+        role: 'ai',
+        content: 'Hello!',
+        timestamp: '2024-01-01T00:00:00Z',
+      },
     ];
 
     const result = chatMessagesToModelMessages(messages);
@@ -36,7 +42,13 @@ describe('chatMessagesToModelMessages', () => {
 
   it('converts candidate role to user role', () => {
     const messages: ChatMessage[] = [
-      { id: '1', sessionId: 's1', role: 'candidate', content: 'Hi!', timestamp: '2024-01-01T00:00:00Z' },
+      {
+        id: '1',
+        sessionId: 's1',
+        role: 'candidate',
+        content: 'Hi!',
+        timestamp: '2024-01-01T00:00:00Z',
+      },
     ];
 
     const result = chatMessagesToModelMessages(messages);
@@ -48,10 +60,34 @@ describe('chatMessagesToModelMessages', () => {
 
   it('converts a full conversation correctly', () => {
     const messages: ChatMessage[] = [
-      { id: '1', sessionId: 's1', role: 'ai', content: 'Welcome!', timestamp: '2024-01-01T10:00:00Z' },
-      { id: '2', sessionId: 's1', role: 'candidate', content: 'Thanks!', timestamp: '2024-01-01T10:01:00Z' },
-      { id: '3', sessionId: 's1', role: 'ai', content: 'What about taxes?', timestamp: '2024-01-01T10:02:00Z' },
-      { id: '4', sessionId: 's1', role: 'candidate', content: 'I support higher taxes.', timestamp: '2024-01-01T10:03:00Z' },
+      {
+        id: '1',
+        sessionId: 's1',
+        role: 'ai',
+        content: 'Welcome!',
+        timestamp: '2024-01-01T10:00:00Z',
+      },
+      {
+        id: '2',
+        sessionId: 's1',
+        role: 'candidate',
+        content: 'Thanks!',
+        timestamp: '2024-01-01T10:01:00Z',
+      },
+      {
+        id: '3',
+        sessionId: 's1',
+        role: 'ai',
+        content: 'What about taxes?',
+        timestamp: '2024-01-01T10:02:00Z',
+      },
+      {
+        id: '4',
+        sessionId: 's1',
+        role: 'candidate',
+        content: 'I support higher taxes.',
+        timestamp: '2024-01-01T10:03:00Z',
+      },
     ];
 
     const result = chatMessagesToModelMessages(messages);
@@ -93,9 +129,7 @@ describe('buildTenttiSystemPrompt', () => {
       partySlug: 'vihr',
       constituencySlug: 'tampere',
       incumbent: false,
-      vaalikoneAnswers: [
-        { questionText: 'Question?', answer: 'Yes' },
-      ],
+      vaalikoneAnswers: [{ questionText: 'Question?', answer: 'Yes' }],
     };
 
     const prompt = buildTenttiSystemPrompt(personality, candidate, 'en', false);

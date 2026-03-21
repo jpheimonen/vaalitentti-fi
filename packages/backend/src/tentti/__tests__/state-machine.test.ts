@@ -21,21 +21,19 @@ import {
 
 describe('isValidTransition', () => {
   it('allows active → finalized-by-candidate', () => {
-    expect(
-      isValidTransition(SESSION_STATES.ACTIVE, SESSION_STATES.FINALIZED_BY_CANDIDATE),
-    ).toBe(true);
+    expect(isValidTransition(SESSION_STATES.ACTIVE, SESSION_STATES.FINALIZED_BY_CANDIDATE)).toBe(
+      true,
+    );
   });
 
   it('allows active → timed-out-response', () => {
-    expect(
-      isValidTransition(SESSION_STATES.ACTIVE, SESSION_STATES.TIMED_OUT_RESPONSE),
-    ).toBe(true);
+    expect(isValidTransition(SESSION_STATES.ACTIVE, SESSION_STATES.TIMED_OUT_RESPONSE)).toBe(true);
   });
 
   it('allows active → timed-out-hard-limit', () => {
-    expect(
-      isValidTransition(SESSION_STATES.ACTIVE, SESSION_STATES.TIMED_OUT_HARD_LIMIT),
-    ).toBe(true);
+    expect(isValidTransition(SESSION_STATES.ACTIVE, SESSION_STATES.TIMED_OUT_HARD_LIMIT)).toBe(
+      true,
+    );
   });
 
   it('rejects active → active (no self-transition)', () => {
@@ -43,9 +41,9 @@ describe('isValidTransition', () => {
   });
 
   it('rejects finalized-by-candidate → active', () => {
-    expect(
-      isValidTransition(SESSION_STATES.FINALIZED_BY_CANDIDATE, SESSION_STATES.ACTIVE),
-    ).toBe(false);
+    expect(isValidTransition(SESSION_STATES.FINALIZED_BY_CANDIDATE, SESSION_STATES.ACTIVE)).toBe(
+      false,
+    );
   });
 
   it('rejects finalized-by-candidate → finalized-by-candidate', () => {
@@ -59,40 +57,29 @@ describe('isValidTransition', () => {
 
   it('rejects finalized-by-candidate → timed-out-response', () => {
     expect(
-      isValidTransition(
-        SESSION_STATES.FINALIZED_BY_CANDIDATE,
-        SESSION_STATES.TIMED_OUT_RESPONSE,
-      ),
+      isValidTransition(SESSION_STATES.FINALIZED_BY_CANDIDATE, SESSION_STATES.TIMED_OUT_RESPONSE),
     ).toBe(false);
   });
 
   it('rejects timed-out-response → active', () => {
-    expect(
-      isValidTransition(SESSION_STATES.TIMED_OUT_RESPONSE, SESSION_STATES.ACTIVE),
-    ).toBe(false);
+    expect(isValidTransition(SESSION_STATES.TIMED_OUT_RESPONSE, SESSION_STATES.ACTIVE)).toBe(false);
   });
 
   it('rejects timed-out-response → finalized-by-candidate', () => {
     expect(
-      isValidTransition(
-        SESSION_STATES.TIMED_OUT_RESPONSE,
-        SESSION_STATES.FINALIZED_BY_CANDIDATE,
-      ),
+      isValidTransition(SESSION_STATES.TIMED_OUT_RESPONSE, SESSION_STATES.FINALIZED_BY_CANDIDATE),
     ).toBe(false);
   });
 
   it('rejects timed-out-hard-limit → active', () => {
-    expect(
-      isValidTransition(SESSION_STATES.TIMED_OUT_HARD_LIMIT, SESSION_STATES.ACTIVE),
-    ).toBe(false);
+    expect(isValidTransition(SESSION_STATES.TIMED_OUT_HARD_LIMIT, SESSION_STATES.ACTIVE)).toBe(
+      false,
+    );
   });
 
   it('rejects timed-out-hard-limit → timed-out-response', () => {
     expect(
-      isValidTransition(
-        SESSION_STATES.TIMED_OUT_HARD_LIMIT,
-        SESSION_STATES.TIMED_OUT_RESPONSE,
-      ),
+      isValidTransition(SESSION_STATES.TIMED_OUT_HARD_LIMIT, SESSION_STATES.TIMED_OUT_RESPONSE),
     ).toBe(false);
   });
 });
@@ -153,9 +140,7 @@ describe('getFinalizationReason', () => {
   });
 
   it('returns "timeout-hard-limit" for timed-out-hard-limit', () => {
-    expect(getFinalizationReason(SESSION_STATES.TIMED_OUT_HARD_LIMIT)).toBe(
-      'timeout-hard-limit',
-    );
+    expect(getFinalizationReason(SESSION_STATES.TIMED_OUT_HARD_LIMIT)).toBe('timeout-hard-limit');
   });
 
   it('returns null for active state', () => {

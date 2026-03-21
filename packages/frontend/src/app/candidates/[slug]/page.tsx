@@ -76,11 +76,7 @@ export async function generateMetadata({
 
 // ─── Page Component ──────────────────────────────────────────────────────────
 
-export default async function CandidatePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CandidatePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getCandidatePageData(slug);
 
@@ -137,10 +133,7 @@ export default async function CandidatePage({
       <hr className="brutal-divider" />
 
       {/* Prev/Next navigation */}
-      <PrevNextNavigation
-        prevCandidate={data.prevCandidate}
-        nextCandidate={data.nextCandidate}
-      />
+      <PrevNextNavigation prevCandidate={data.prevCandidate} nextCandidate={data.nextCandidate} />
     </div>
   );
 }
@@ -173,10 +166,7 @@ function CandidateNavigation({
         })}
       </Link>
       <span className="text-brutal-gray">|</span>
-      <Link
-        href={`/parties/${partySlug}`}
-        className="text-brutal-muted hover:text-accent-yellow"
-      >
+      <Link href={`/parties/${partySlug}`} className="text-brutal-muted hover:text-accent-yellow">
         {t('candidatePage.navigation.partyPage', 'en', { name: partyName })}
       </Link>
     </nav>
@@ -223,9 +213,7 @@ function CandidateHeader({
         </div>
 
         {incumbent && (
-          <span className="brutal-badge brutal-badge-yellow">
-            {t('common.meta.incumbent')}
-          </span>
+          <span className="brutal-badge brutal-badge-yellow">{t('common.meta.incumbent')}</span>
         )}
       </div>
     </header>
@@ -248,11 +236,7 @@ function CandidateMetadata({
 }) {
   // Only render if at least one metadata field is present
   const hasAnyMetadata =
-    socialLinks ||
-    campaignWebsite ||
-    politicalHistory ||
-    committeeMemberships ||
-    votingRecord;
+    socialLinks || campaignWebsite || politicalHistory || committeeMemberships || votingRecord;
 
   if (!hasAnyMetadata) {
     return null;
@@ -347,13 +331,7 @@ function CandidateMetadata({
 }
 
 /** A single metadata field with a label. */
-function MetadataField({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function MetadataField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="border-l-[3px] border-brutal-gray pl-4">
       <h3
@@ -395,11 +373,7 @@ function RoastSection({ roast }: { roast: Roast | null }) {
 }
 
 /** Transcript section: displays the tentti transcript or empty state. */
-function TranscriptSection({
-  transcript,
-}: {
-  transcript: ExportedTranscript | null;
-}) {
+function TranscriptSection({ transcript }: { transcript: ExportedTranscript | null }) {
   if (!transcript) {
     return (
       <section className="mb-8">
@@ -465,7 +439,11 @@ function buildTranscriptMetadata(transcript: ExportedTranscript): string {
   appendFormattedDate(parts, transcript.metadata.createdAt, 'candidatePage.transcript.startedAt');
 
   // Finalized date
-  appendFormattedDate(parts, transcript.metadata.finalizedAt, 'candidatePage.transcript.finalizedAt');
+  appendFormattedDate(
+    parts,
+    transcript.metadata.finalizedAt,
+    'candidatePage.transcript.finalizedAt',
+  );
 
   return parts.join(' · ');
 }
@@ -483,10 +461,7 @@ function PrevNextNavigation({
   }
 
   return (
-    <nav
-      className="flex items-center justify-between py-4"
-      aria-label="Candidate navigation"
-    >
+    <nav className="flex items-center justify-between py-4" aria-label="Candidate navigation">
       {prevCandidate ? (
         <Link
           href={`/candidates/${prevCandidate.slug}`}

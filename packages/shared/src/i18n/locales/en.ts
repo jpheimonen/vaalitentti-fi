@@ -65,7 +65,7 @@ export const en: TranslationStrings = {
     about: {
       title: 'What is Vaalitentti.fi?',
       description:
-        'An AI reads every candidate\'s vaalikone answers and writes a brutally honest roast. Then candidates can face the AI in a live vaalitentti — a real-time political grilling streamed for all to see.',
+        "An AI reads every candidate's vaalikone answers and writes a brutally honest roast. Then candidates can face the AI in a live vaalitentti — a real-time political grilling streamed for all to see.",
     },
     stats: {
       candidatesGrilled: '{{count}} Candidates Grilled',
@@ -266,8 +266,7 @@ export const en: TranslationStrings = {
         'Your transcript will be published automatically on vaalitentti.fi for voters to read.',
       ruleTimeout:
         'You can leave and come back, but respond within one week or the session auto-closes.',
-      ruleMaxDuration:
-        'Maximum session duration: one month. After that, it ends automatically.',
+      ruleMaxDuration: 'Maximum session duration: one month. After that, it ends automatically.',
     },
     chat: {
       inputPlaceholder: 'Type your response...',
@@ -309,8 +308,7 @@ export const en: TranslationStrings = {
     },
     completed: {
       title: 'Vaalitentti Complete',
-      description:
-        'Your interview is over. The transcript will be published on vaalitentti.fi.',
+      description: 'Your interview is over. The transcript will be published on vaalitentti.fi.',
       viewTranscript: 'View Full Transcript',
       viewPublicPage: 'View Your Public Page',
       thankYou: 'Thank you for participating in the democratic process.',
@@ -332,8 +330,7 @@ export const en: TranslationStrings = {
       'You already have an active vaalitentti session. You can resume it from the portal.',
     unauthorized: 'You are not authorized to access this resource.',
     rateLimited: 'Too many requests. Please slow down.',
-    aiUnavailable:
-      'The AI interviewer is temporarily unavailable. Please try again in a moment.',
+    aiUnavailable: 'The AI interviewer is temporarily unavailable. Please try again in a moment.',
     streamingError: 'The response stream was interrupted. Your message was saved.',
     invalidInput: 'Invalid input. Please check your entry and try again.',
   },

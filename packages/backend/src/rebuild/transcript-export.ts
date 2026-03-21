@@ -49,9 +49,7 @@ export interface TranscriptExportResponse {
 /** Error when trying to export a non-finalized session. */
 export class SessionNotFinalizedError extends Error {
   constructor(identifier: string) {
-    super(
-      `Cannot export transcript: session "${identifier}" is not finalized.`,
-    );
+    super(`Cannot export transcript: session "${identifier}" is not finalized.`);
     this.name = 'SessionNotFinalizedError';
   }
 }
@@ -93,9 +91,7 @@ function buildExportedTranscript(
  * Each transcript includes the candidate's slug, session metadata,
  * and the full message history in chronological order.
  */
-export async function exportAllTranscripts(
-  db: NodePgDatabase,
-): Promise<TranscriptExportResponse> {
+export async function exportAllTranscripts(db: NodePgDatabase): Promise<TranscriptExportResponse> {
   const finalizedSessions = await getFinalizedSessions(db);
 
   const transcripts: ExportedTranscript[] = [];

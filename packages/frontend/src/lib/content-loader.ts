@@ -166,17 +166,12 @@ function candidateNavLink(
 }
 
 /** Convert raw candidates to display-ready list items using content lookup maps. */
-function toCandidateListItems(
-  candidates: Candidate[],
-  content: AllContent,
-): CandidateListItem[] {
+function toCandidateListItems(candidates: Candidate[], content: AllContent): CandidateListItem[] {
   return candidates.map((candidate) => ({
     candidate,
-    partyName:
-      content.partyMap.get(candidate.partySlug)?.name ?? candidate.partySlug,
+    partyName: content.partyMap.get(candidate.partySlug)?.name ?? candidate.partySlug,
     constituencyName:
-      content.constituencyMap.get(candidate.constituencySlug)?.name ??
-      candidate.constituencySlug,
+      content.constituencyMap.get(candidate.constituencySlug)?.name ?? candidate.constituencySlug,
     hasRoast: content.roastMap.has(candidate.slug),
     hasTranscript: content.transcriptMap.has(candidate.slug),
   }));
@@ -232,8 +227,7 @@ async function fetchTranscripts(): Promise<ExportedTranscript[]> {
     return [];
   }
 
-  const baseUrl =
-    process.env.TRANSCRIPT_EXPORT_URL || 'http://localhost:3001/build/transcripts';
+  const baseUrl = process.env.TRANSCRIPT_EXPORT_URL || 'http://localhost:3001/build/transcripts';
   const buildSecret = process.env.BUILD_SECRET || '';
 
   console.log(`[content-loader] Fetching transcripts from ${baseUrl}`);
@@ -308,15 +302,16 @@ async function loadAllContentInternal(): Promise<AllContent> {
   console.log(`[content-loader] Loading content from ${dataDir}`);
 
   // Load YAML data and transcripts in parallel
-  const [candidates, roasts, parties, constituencies, partyRoasts, transcripts] =
-    await Promise.all([
+  const [candidates, roasts, parties, constituencies, partyRoasts, transcripts] = await Promise.all(
+    [
       loadAllCandidates(path.join(dataDir, 'candidates')),
       loadAllRoasts(path.join(dataDir, 'roasts')),
       loadAllParties(path.join(dataDir, 'parties')),
       loadAllConstituencies(path.join(dataDir, 'constituencies')),
       loadAllPartyRoasts(path.join(dataDir, 'party-roasts')),
       fetchTranscripts(),
-    ]);
+    ],
+  );
 
   console.log(
     `[content-loader] Loaded ${candidates.length} candidates, ${roasts.length} roasts, ` +
@@ -371,9 +366,7 @@ export async function getAllCandidateSlugs(): Promise<string[]> {
  * @param slug - The candidate's URL slug.
  * @returns Combined data for the candidate page, or null if candidate not found.
  */
-export async function getCandidatePageData(
-  slug: string,
-): Promise<CandidatePageData | null> {
+export async function getCandidatePageData(slug: string): Promise<CandidatePageData | null> {
   const content = await getAllContent();
 
   const candidate = content.candidates.find((c) => c.slug === slug);
@@ -494,9 +487,7 @@ export async function getAllConstituencySlugs(): Promise<string[]> {
 /**
  * Get combined page data for a single constituency.
  */
-export async function getConstituencyPageData(
-  slug: string,
-): Promise<ConstituencyPageData | null> {
+export async function getConstituencyPageData(slug: string): Promise<ConstituencyPageData | null> {
   const content = await getAllContent();
 
   const constituency = content.constituencyMap.get(slug);
@@ -511,10 +502,7 @@ export async function getConstituencyPageData(
   // Build party breakdown: count candidates per party
   const partyCountMap = new Map<string, number>();
   for (const candidate of constituencyCandidates) {
-    partyCountMap.set(
-      candidate.partySlug,
-      (partyCountMap.get(candidate.partySlug) || 0) + 1,
-    );
+    partyCountMap.set(candidate.partySlug, (partyCountMap.get(candidate.partySlug) || 0) + 1);
   }
   const partyBreakdown = Array.from(partyCountMap.entries())
     .map(([partySlug, count]) => ({

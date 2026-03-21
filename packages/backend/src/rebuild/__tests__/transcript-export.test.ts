@@ -225,9 +225,9 @@ describe('exportTranscriptByCandidateSlug', () => {
     await insertTestCandidate(db, { slug: 'active-candidate' });
     await insertTestSession(db, 'active-candidate', { state: SESSION_STATES.ACTIVE });
 
-    await expect(
-      exportTranscriptByCandidateSlug(db, 'active-candidate'),
-    ).rejects.toThrow(SessionNotFinalizedError);
+    await expect(exportTranscriptByCandidateSlug(db, 'active-candidate')).rejects.toThrow(
+      SessionNotFinalizedError,
+    );
   });
 
   it('returns transcript for timed-out sessions', async () => {

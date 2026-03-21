@@ -109,11 +109,22 @@ async function main(): Promise<void> {
   const errors: string[] = [];
 
   // Phase 1: Load and validate individual files
-  const constituencyResults = await loadPhase('constituencies', CONSTITUENCIES_DIR, loadConstituency, errors);
+  const constituencyResults = await loadPhase(
+    'constituencies',
+    CONSTITUENCIES_DIR,
+    loadConstituency,
+    errors,
+  );
   const partyResults = await loadPhase('parties', PARTIES_DIR, loadParty, errors);
   const candidateResults = await loadPhase('candidates', CANDIDATES_DIR, loadCandidate, errors);
   const roastResults = await loadPhase('roasts', ROASTS_DIR, loadRoast, errors);
-  const partyRoastResults = await loadPhase('party roasts', PARTY_ROASTS_DIR, loadPartyRoast, errors, true);
+  const partyRoastResults = await loadPhase(
+    'party roasts',
+    PARTY_ROASTS_DIR,
+    loadPartyRoast,
+    errors,
+    true,
+  );
 
   // Phase 2: Cross-reference validation
   if (errors.length === 0) {

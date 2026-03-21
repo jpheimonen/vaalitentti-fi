@@ -20,10 +20,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /**
  * Default path to the content package's candidate data directory.
  */
-export const DEFAULT_CANDIDATES_DIR = path.resolve(
-  __dirname,
-  '../../../content/data/candidates',
-);
+export const DEFAULT_CANDIDATES_DIR = path.resolve(__dirname, '../../../content/data/candidates');
 
 /** Result of a seeding operation. */
 export interface SeedResult {
