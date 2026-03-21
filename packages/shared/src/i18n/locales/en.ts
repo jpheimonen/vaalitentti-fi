@@ -44,6 +44,8 @@ export const en: TranslationStrings = {
   frontPage: {
     hero: {
       title: 'Every Candidate. Grilled by AI.',
+      titleLine1: 'Every Candidate.',
+      titleLine2: 'Grilled by AI.',
       subtitle:
         'No softball questions. No campaign slogans. Just your vaalikone answers vs. an AI that actually read them.',
       cta: 'Browse Candidates',

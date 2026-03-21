@@ -1,34 +1,28 @@
 # Frontend Design System (Step 012)
 
-## Key Architecture Decision: Subpath Imports
-The `@vaalitentti/shared` barrel export includes Node.js-only content loaders (fs, path, url). 
-Frontend components MUST import from subpath exports to avoid webpack errors:
-- `@vaalitentti/shared/i18n` - for `t`, `initI18n`
-- `@vaalitentti/shared/types` - for `Candidate`, `Party`, `ChatMessage`, etc.
-- `@vaalitentti/shared/constants` - for `SESSION_STATES`, `SUPPORTED_LANGUAGES`, etc.
+## Brutalist Theme
+- Tailwind CSS v4: theme defined in `@theme` block in `globals.css`, no separate tailwind.config.js
+- Colors: `brutal-black` (#0a0a0a), `accent-red` (#ff2020), `accent-yellow` (#ffe000), `accent-blue` (#00bfff)
+- Fonts: `--font-heading` (Arial Black/Impact), `--font-body` (Courier New/monospace)
+- Base font: 18px, h1 = 4rem (text-5xl)
 
-These subpath exports were added to `packages/shared/package.json` in step 012.
+## Component Architecture
+- All components that use `t()` from i18n must be `'use client'` with `initI18n()` at module scope
+- Static components like CandidatePhoto and ContentContainer can be server components (no i18n calls)
+- Components in `src/components/`, tests in `src/components/__tests__/`
+- Barrel export via `src/components/index.ts`
 
-## i18n Usage Pattern
-Components that use i18n need `'use client'` directive and:
-```tsx
-import { t, initI18n } from '@vaalitentti/shared/i18n';
-initI18n(); // Safe to call multiple times
-```
+## i18n Integration
+- Import from `@vaalitentti/shared/i18n` (subpath export)
+- Types from `@vaalitentti/shared/types` (subpath export)
+- `t(key, locale?, values?)` - pass `undefined` for locale to use default when you need interpolation values
 
-## Component Structure
-All components are in `packages/frontend/src/components/`:
-- Layout: Header, Navigation, Footer, TranslateButton
-- Cards: CandidateCard, PartyCard
-- Content: ContentContainer (roast/transcript variants), ChatTranscript
-- Photos: CandidatePhoto (with initials fallback)
-- Empty states: EmptyStateNoRoast, EmptyStateNoTentti, EmptyStateNoPartyRoast
-- Barrel export: `index.ts`
+## ESLint Gotcha
+- The `@next/next` ESLint plugin is NOT installed/configured
+- DO NOT add `@next/next/no-img-element` eslint-disable comments — they cause build failure because the rule definition is missing
+- Raw `<img>` is fine for static export (no image optimization API)
 
-## Tailwind v4 Theme
-Configured via CSS `@theme` directive in `globals.css` (not tailwind.config.js).
-Custom color tokens: `brutal-black`, `brutal-darker`, `brutal-dark`, `brutal-gray`, `brutal-muted`, `brutal-light`, `brutal-white`, `brutal-pure-white`, and accent colors.
-Custom font families: `--font-heading` (Arial Black), `--font-body` (Courier New monospace).
-
-## Vitest Config
-`packages/frontend/vitest.config.ts` excludes `e2e/**` to prevent Playwright tests from running in vitest.
+## Testing
+- Uses `@testing-library/react` with vitest + jsdom
+- Mock `next/link` with plain `<a>` for unit tests
+- `vitest.config.ts` has `passWithNoTests: true` and excludes `e2e/**`

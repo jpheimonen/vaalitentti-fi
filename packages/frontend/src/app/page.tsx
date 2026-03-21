@@ -21,7 +21,11 @@ export default function HomePage() {
           className="mb-6 text-4xl leading-none text-brutal-pure-white md:text-6xl"
           style={{ fontFamily: 'var(--font-heading)' }}
         >
-          {t('frontPage.hero.title').toUpperCase()}
+          {t('frontPage.hero.titleLine1').toUpperCase()}
+          <br />
+          <span className="text-accent-red">
+            {t('frontPage.hero.titleLine2').toUpperCase()}
+          </span>
         </h1>
         <p
           className="max-w-2xl text-base text-brutal-light md:text-lg"
