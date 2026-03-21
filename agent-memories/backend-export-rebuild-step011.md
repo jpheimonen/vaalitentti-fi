@@ -1,49 +1,54 @@
-# Step 011 — Backend Transcript Export and Rebuild Trigger
+# Step 011 — Backend Transcript Export & Rebuild Trigger
 
 ## Architecture
-The rebuild module lives at `packages/backend/src/rebuild/` with six files:
-1. `rebuild-config.ts` — reads env vars for GitHub trigger + build secret
-2. `github-trigger.ts` — sends `repository_dispatch` to GitHub API
-3. `transcript-export.ts` — builds structured transcript data from finalized sessions
-4. `post-finalization-hook.ts` — ties transcript logging + rebuild trigger together
-5. `export-routes.ts` — Hono routes protected by build secret middleware
-6. `index.ts` — module re-exports
+The rebuild module (`src/rebuild/`) is the canonical implementation. It contains:
+
+1. `rebuild-config.ts` — Config reading from env vars (`RebuildConfig`, `BuildSecretConfig`)
+2. `transcript-export.ts` — Transcript formatting/export (`exportAllTranscripts`, `exportTranscriptByCandidateSlug`)
+3. `github-trigger.ts` — GitHub Actions rebuild trigger via `repository_dispatch`
+4. `post-finalization-hook.ts` — Hook factory combining transcript logging + rebuild trigger
+5. `export-routes.ts` — Build-secret-protected HTTP endpoints
+6. `index.ts` — Re-exports public API
 
 ## Key Files
-- `src/rebuild/rebuild-config.ts` — `RebuildConfig`, `BuildSecretConfig`, `getRebuildConfig()`, `getBuildSecretConfig()`
-- `src/rebuild/github-trigger.ts` — `triggerGitHubRebuild(config, candidateSlug)` → `TriggerResult`
+- `src/rebuild/rebuild-config.ts` — `getRebuildConfig()`, `getBuildSecretConfig()`
 - `src/rebuild/transcript-export.ts` — `exportAllTranscripts(db)`, `exportTranscriptByCandidateSlug(db, slug)`
-- `src/rebuild/post-finalization-hook.ts` — `createPostFinalizationHook(rebuildConfig)` → `PostFinalizationHook`
-- `src/rebuild/export-routes.ts` — `createExportRoutes(db, buildSecret)` → Hono app
-- `src/rebuild/index.ts` — Re-exports everything
+- `src/rebuild/github-trigger.ts` — `triggerGitHubRebuild(config, candidateSlug)`
+- `src/rebuild/post-finalization-hook.ts` — `createPostFinalizationHook(rebuildConfig)` (no db param)
+- `src/rebuild/export-routes.ts` — `createExportRoutes(db, buildSecret)`
 
 ## Endpoints
-- `GET /build/transcripts` — All finalized transcripts (protected by X-Build-Secret or Bearer token)
-- `GET /build/transcripts/:candidateSlug` — Single transcript (404 if no session, 409 if not finalized)
+- `GET /build/transcripts` — All finalized transcripts
+- `GET /build/transcripts/:candidateSlug` — Single transcript
+
+## Auth
+- Export endpoints use `X-Build-Secret` header or `Authorization: Bearer <secret>`
 
 ## Environment Variables
-- `REBUILD_ENABLED` — "true" to enable GitHub trigger (default: disabled)
-- `GITHUB_REPO_OWNER` — Repository owner (required when enabled)
-- `GITHUB_REPO_NAME` — Repository name (required when enabled)
-- `GITHUB_TOKEN` — GitHub token for API auth (required when enabled)
-- `GITHUB_EVENT_TYPE` — Event type for repository_dispatch (default: "transcript-published")
-- `BUILD_SECRET` — Shared secret for export endpoint protection
+- `BUILD_SECRET` — Shared secret for export endpoints
+- `REBUILD_ENABLED` — 'true' or 'false' (default: 'false')
+- `GITHUB_REPO_OWNER` — Repository owner
+- `GITHUB_REPO_NAME` — Repository name
+- `GITHUB_TOKEN` — PAT for GitHub API
+- `GITHUB_EVENT_TYPE` — Event type (default: 'transcript-published')
 
 ## Integration Points
-- `endTentti()` in `service.ts` now accepts an optional `PostFinalizationHook` parameter
-- `TenttiRoutesOptions` has a new `postFinalizationHook` field
-- `createTimeoutWorker` passes the hook to `runTimeoutCheck` → `enforceTimeout`
-- `app.ts` has `mountExportRoutes(db, buildSecret)` for export routes at `/build/*`
-- `index.ts` imports from `./rebuild/index.js` — getRebuildConfig, getBuildSecretConfig, createPostFinalizationHook
+- `service.ts` `endTentti()` accepts optional `PostFinalizationHook`, calls it after finalization
+- `routes.ts` `TenttiRoutesOptions` includes `postFinalizationHook`, passed to `endTentti`
+- `timeout-worker.ts` accepts `postFinalizationHook`, passed to `runTimeoutCheck`
+- `index.ts` creates hook from rebuild config, passes to routes + timeout worker
+- `app.ts` mounts export routes at `/build`
 
-## Tests (41 total across 4 files in src/rebuild/__tests__/)
-- `github-trigger.test.ts` — 11 tests (mocked fetch, covers success/failure/disabled)
-- `transcript-export.test.ts` — 12 tests (real DB, covers bulk/single/errors)
-- `post-finalization-hook.test.ts` — 6 tests (mocked trigger, covers sequencing/errors)
-- `export-routes.test.ts` — 12 tests (real DB + Hono client, covers auth/routes/full flow)
+## API Shape Differences
+- `ExportedTranscript` uses `metadata` (not `session`) for session metadata
+- `exportTranscriptByCandidateSlug` returns `null` for non-existent sessions (not throw)
+- `createPostFinalizationHook(config)` takes only config (no db), just logs transcript availability
 
-## Important: Linter Auto-Import Issue
-A previous agent run created duplicate files at `src/utils/github.ts`, `src/tentti/transcript-service.ts`, `src/tentti/post-finalization.ts`, `src/tentti/export-routes.ts`. These were removed during review. The linter auto-import tool tends to rewrite imports to point at these stale files — if `index.ts` shows imports from `./utils/` or `./tentti/post-finalization.js`, they're wrong and should point to `./rebuild/index.js`.
+## Tests (41 across 4 files in rebuild/__tests__/)
+- `transcript-export.test.ts` — 12 tests (real DB)
+- `github-trigger.test.ts` — 11 tests (mocked fetch via globalThis.fetch)
+- `post-finalization-hook.test.ts` — 6 tests (mocked trigger via vi.mock)
+- `export-routes.test.ts` — 12 tests (full HTTP flow with DB)
 
-## Full Suite
+## Total Test Suite
 297 tests across 22 files — all passing
