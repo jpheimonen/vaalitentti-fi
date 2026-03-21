@@ -54,6 +54,14 @@ export const en: TranslationStrings = {
       title: 'Latest Grillings',
       noContent: 'No grillings yet. The AI is warming up.',
     },
+    featuredParties: {
+      title: 'Parties Under Fire',
+    },
+    navigation: {
+      browseConstituencies: 'Browse by Constituency',
+      searchCandidates: 'Search Candidates',
+      allParties: 'All Parties',
+    },
     about: {
       title: 'What is Vaalitentti.fi?',
       description:
@@ -159,10 +167,21 @@ export const en: TranslationStrings = {
       grilled: 'Grilled',
       notGrilled: 'Awaiting grilling',
     },
+    stats: {
+      title: 'Party Stats',
+      totalCandidates: '{{count}} candidates',
+      roastedCount: '{{count}} roasted',
+      tenttiCount: '{{count}} tentti completed',
+    },
     metadata: {
       founded: 'Founded',
       ideology: 'Ideology',
       seats: 'Current seats',
+    },
+    meta: {
+      description:
+        'AI-generated roast and candidate analysis for {{partyName}} ({{abbreviation}}). Read the brutal analysis at Vaalitentti.fi.',
+      titleSuffix: '— Vaalitentti.fi',
     },
   },
 
@@ -174,6 +193,30 @@ export const en: TranslationStrings = {
       noResults: 'No candidates registered in this constituency.',
       filterByParty: 'Filter by party',
       allParties: 'All parties',
+    },
+    partyBreakdown: {
+      title: 'Party Breakdown',
+    },
+    stats: {
+      title: 'Constituency Stats',
+      totalCandidates: '{{count}} candidates',
+      roastedCount: '{{count}} roasted',
+      tenttiCount: '{{count}} tentti completed',
+    },
+    meta: {
+      description:
+        'All candidates running in {{constituencyName}} constituency — AI-generated roasts and vaalitentti transcripts at Vaalitentti.fi.',
+      titleSuffix: '— Vaalitentti.fi',
+    },
+  },
+
+  constituenciesPage: {
+    title: 'Constituencies',
+    subtitle: 'Browse candidates by electoral district',
+    candidateCount: '{{count}} candidates',
+    meta: {
+      description:
+        'Browse all Finnish parliamentary election constituencies. Find your local candidates and their AI-generated roasts at Vaalitentti.fi.',
     },
   },
 
