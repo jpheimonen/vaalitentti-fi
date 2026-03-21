@@ -59,6 +59,20 @@ logs: |
   Frontend dev: `npm run dev --workspace=@vaalitentti/frontend` (Next.js dev server).
   Portal dev: `npm run dev --workspace=@vaalitentti/portal` (Vite dev server).
 
+start_services: |
+  Prerequisites: PostgreSQL must be running locally (default: localhost:5432, db: vaalitentti, user: postgres, password: postgres).
+  Env vars: VAALITENTTI_DB_HOST, VAALITENTTI_DB_PORT, VAALITENTTI_DB_NAME, VAALITENTTI_DB_USER, VAALITENTTI_DB_PASSWORD.
+
+  1. Run `npm run db:migrate --workspace=@vaalitentti/backend` to apply database migrations.
+  2. Run `npm run db:seed --workspace=@vaalitentti/backend` to seed candidate data from YAML content files.
+  3. Run `npm run dev` to start all services in development mode via Turborepo:
+     - Frontend (Next.js): http://localhost:3000
+     - Backend (Hono): http://localhost:3001
+     - Portal (Vite): http://localhost:5173 (proxies API calls to backend)
+
+  For stub auth in the portal, use the dev candidate selector in the UI or set the
+  `x-candidate-slug` header on API requests. AUTH_PROVIDER defaults to `stub` in development.
+
 coderabbit: auto
 
 steps:
