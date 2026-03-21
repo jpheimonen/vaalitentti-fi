@@ -17,6 +17,9 @@
     },
     "test": {
       "dependsOn": ["^build"]
+    },
+    "validate": {
+      "dependsOn": ["^build"]
     }
   }
 }

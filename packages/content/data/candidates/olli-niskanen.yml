@@ -1,0 +1,35 @@
+firstName: Olli
+lastName: Niskanen
+slug: olli-niskanen
+partySlug: kok
+constituencySlug: uusimaa
+incumbent: false
+socialLinks:
+  linkedin: https://linkedin.com/in/olliniskanen
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 5
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 1
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 5
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 3
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 2
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 1
+    justification: Nykyinen järjestelmä on jo riittävä. Resurssit tulee kohdistaa perusopetuksen laatuun.
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 4
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 5
+    justification: Suomen velkasuhde on kriittisellä tasolla. Rakenteelliset uudistukset ovat välttämättömiä.
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 3
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 5
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 4

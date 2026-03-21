@@ -1,0 +1,32 @@
+firstName: Aki
+lastName: Nurmi
+slug: aki-nurmi
+partySlug: vas
+constituencySlug: oulu
+incumbent: false
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 1
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 5
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 2
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 1
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 5
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 5
+    justification: Pohjois-Suomessa koulutusmahdollisuuksien tasavertaisuus on erityisen tärkeää.
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 2
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 1
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 1
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 3
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 1
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 1

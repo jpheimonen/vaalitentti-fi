@@ -1,5 +1,6 @@
 // @vaalitentti/content
 // Content package entry point.
-// Validation scripts and content access utilities will be added in subsequent steps.
+// Content access utilities will be added in subsequent steps.
+// Run `npm run validate` to check all YAML data files.
 
 export {};

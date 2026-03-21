@@ -1,0 +1,44 @@
+firstName: Satu
+lastName: Lehtonen
+slug: satu-lehtonen
+photoUrl: https://example.com/photos/satu-lehtonen.jpg
+partySlug: kok
+constituencySlug: pirkanmaa
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/satulehtonen
+  linkedin: https://linkedin.com/in/satulehtonen
+campaignWebsite: https://satulehtonen.fi
+politicalHistory: Member of Parliament since 2015. Entrepreneur and business leader. Regional chamber of commerce chair 2010-2015.
+committeeMemberships:
+  - Commerce Committee
+  - Finance Committee
+votingRecord: Voted for corporate tax reduction, supported labor market deregulation, voted for startup tax incentives, opposed inheritance tax increase.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 1
+    justification: Veronkorotukset tukahduttavat yrittäjyyttä ja innovaatiota.
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 5
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 2
+    justification: Osaajapula on todellinen. Työperäinen maahanmuutto on yritysten elinehto.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 3
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 2
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 3
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 5
+    justification: Kilpailu parantaa laatua ja laskee hintoja. Potilaalla tulee olla vapaus valita.
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 5
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 4
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 5
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 4

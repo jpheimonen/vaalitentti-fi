@@ -1,0 +1,36 @@
+firstName: Paavo
+lastName: Lahti
+slug: paavo-lahti
+partySlug: kd
+constituencySlug: oulu
+incumbent: false
+socialLinks:
+  facebook: https://facebook.com/paavolahti
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 3
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 4
+    justification: Maahanmuuton tulee olla hallittua ja kristillisten arvojen mukaista lähimmäisenrakkautta.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 3
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 3
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 2
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 4
+    justification: Vastuu tulevista sukupolvista tarkoittaa myös vastuullista taloudenhoitoa.
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 4
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 2
+    justification: Kehitysapu on kristillinen velvollisuus ja inhimillisen solidaarisuuden ilmentymä.

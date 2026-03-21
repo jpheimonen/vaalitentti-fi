@@ -17,9 +17,14 @@
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "validate": "tsx src/validate.ts"
+  },
+  "dependencies": {
+    "@vaalitentti/shared": "*"
   },
   "devDependencies": {
+    "tsx": "^4.19.0",
     "vitest": "^2.0.0"
   }
 }

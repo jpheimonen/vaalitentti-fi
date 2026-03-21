@@ -1,0 +1,48 @@
+firstName: Anna
+lastName: Korhonen
+slug: anna-korhonen
+photoUrl: https://example.com/photos/anna-korhonen.jpg
+partySlug: sdp
+constituencySlug: helsinki
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/annakorhonen
+  facebook: https://facebook.com/annakorhonen
+campaignWebsite: https://annakorhonen.fi
+politicalHistory: Member of Parliament since 2019. City councillor in Helsinki 2013-2019. Trade union background.
+committeeMemberships:
+  - Social Affairs and Health Committee
+  - Employment and Equality Committee
+votingRecord: Supported universal basic income pilot, voted for increased parental leave, opposed cuts to social security, supported minimum wage legislation.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 3
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 5
+    justification: Eriarvoistuminen on Suomen suurimpia ongelmia. Hyvätuloisilla on varaa osallistua enemmän yhteiskunnan rakentamiseen.
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 2
+    justification: Uusiutuvat energialähteet ovat tulevaisuus. Ydinvoiman riskit ja kustannukset ovat liian suuria.
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 2
+    justification: Suomi tarvitsee maahanmuuttajia väestön ikääntyessä. Kotouttamiseen tulee panostaa.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 4
+    justification: Ilmastonmuutos on aikamme suurin haaste, mutta siirtymä tulee tehdä sosiaalisesti oikeudenmukaisesti.
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 4
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 3
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 1
+    justification: Terveydenhuolto on perusoikeus, ei kauppatavaraa. Julkinen järjestelmä takaa tasa-arvoisen hoidon.
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 2
+    justification: Leikkaukset kohdistuvat aina heikoimpiin. Taloutta pitää elvyttää investoinneilla.
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 2
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 1
+    justification: Kehitysyhteistyö on moraalinen velvollisuus ja pitkän aikavälin turvallisuusinvestointi.

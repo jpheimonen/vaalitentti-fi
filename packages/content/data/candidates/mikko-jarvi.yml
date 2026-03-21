@@ -1,0 +1,43 @@
+firstName: Mikko
+lastName: Järvi
+slug: mikko-jarvi
+photoUrl: https://example.com/photos/mikko-jarvi.jpg
+partySlug: sdp
+constituencySlug: pirkanmaa
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/mikkojarvi
+  facebook: https://facebook.com/mikkojarvi
+campaignWebsite: https://mikkojarvi.fi
+politicalHistory: Member of Parliament since 2011. Tampere City Council member 2005-2011. Former labor organizer.
+committeeMemberships:
+  - Education and Culture Committee
+  - Grand Committee
+votingRecord: Supported free school meals extension, voted for arts funding increase, opposed university funding cuts, supported comprehensive school reform.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 3
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 4
+    justification: Progressiivinen verotus on pohjoismaisen hyvinvointivaltion perusta.
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 3
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 2
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 4
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 5
+    justification: Koulutus on Suomen menestyksen perusta. Jokainen nuori ansaitsee mahdollisuuden kouluttautua.
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 3
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 2
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 2
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 3
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 2

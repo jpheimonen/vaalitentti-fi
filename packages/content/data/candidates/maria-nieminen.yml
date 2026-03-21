@@ -1,0 +1,48 @@
+firstName: Maria
+lastName: Nieminen
+slug: maria-nieminen
+photoUrl: https://example.com/photos/maria-nieminen.jpg
+partySlug: vihr
+constituencySlug: helsinki
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/marianieminen
+  instagram: https://instagram.com/marianieminen
+  tiktok: https://tiktok.com/@marianieminen
+campaignWebsite: https://marianieminen.fi
+politicalHistory: Member of Parliament since 2019. Environmental scientist. Active in climate movement since university.
+committeeMemberships:
+  - Environment Committee
+  - Future Committee
+votingRecord: Authored climate emergency motion, voted against new motorway projects, supported carbon tax, voted for animal welfare reforms.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 2
+    justification: Puolustus on tärkeää, mutta ei turvallisuusmenojen varjolla leikata ilmastorahoituksesta.
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 4
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 3
+    justification: Ydinvoima on hiilivapaata, mutta uusiutuvat ovat parempi pitkän aikavälin ratkaisu.
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 1
+    justification: Suomi tarvitsee avointa ja inhimillistä maahanmuuttopolitiikkaa.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 5
+    justification: 2035 on jo liian myöhäistä. Tarvitsemme kunnianhimoisempia tavoitteita.
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 4
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 4
+    justification: Ilmastonmuutos ja ympäristöongelmat eivät tunne valtioiden rajoja.
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 2
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 2
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 1
+    justification: Fossiilisten polttoaineiden tulee kallistua, jotta siirtymä puhtaaseen liikenteeseen nopeutuu.
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 3
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 1

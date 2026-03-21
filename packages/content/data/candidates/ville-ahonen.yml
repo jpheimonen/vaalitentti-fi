@@ -1,0 +1,43 @@
+firstName: Ville
+lastName: Ahonen
+slug: ville-ahonen
+photoUrl: https://example.com/photos/ville-ahonen.jpg
+partySlug: kok
+constituencySlug: varsinais-suomi
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/villeahonen
+  facebook: https://facebook.com/villeahonen
+campaignWebsite: https://villeahonen.fi
+politicalHistory: Member of Parliament since 2019. Turku City Council 2013-2019. Lawyer specializing in business law.
+committeeMemberships:
+  - Legal Affairs Committee
+  - Constitutional Law Committee
+votingRecord: Supported judicial reform, voted for strengthening property rights, opposed expanded government surveillance, supported EU rule of law mechanism.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 3
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 3
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 2
+    justification: Peruskoulun laadun parantaminen on tärkeämpää kuin velvoitteen pidentäminen.
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 4
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 4
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 3
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 5
+    justification: NATO-jäsenyys on historiallinen saavutus Suomen turvallisuuspolitiikassa.
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 3
