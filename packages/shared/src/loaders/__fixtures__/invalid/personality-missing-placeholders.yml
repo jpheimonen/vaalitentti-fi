@@ -1,0 +1,19 @@
+name: "Bad Template"
+description: "A config with a prompt template missing required placeholders."
+
+systemPromptTemplate: |
+  You are an interviewer. Ask the candidate hard questions.
+  This template is missing all the required {{candidateName}} placeholder variants.
+
+tone:
+  style: "aggressive"
+  formality: "informal"
+  directness: "direct"
+
+grillingRules:
+  - id: "test"
+    description: "Test rule."
+
+guardrails:
+  - id: "test"
+    description: "Test guardrail."

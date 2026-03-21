@@ -16,6 +16,10 @@ export type {
   MessageRole,
   AuthContext,
   AuthProviderType,
+  AIPersonalityConfig,
+  ToneParameters,
+  GrillingRule,
+  Guardrail,
 } from './types/index.js';
 
 // --- Constants ---
@@ -45,6 +49,10 @@ export {
   loadAllRoasts,
   loadPartyRoast,
   loadAllPartyRoasts,
+  // Personality config loader
+  loadPersonalityConfig,
+  resolvePersonalityConfig,
+  DEFAULT_PERSONALITY_CONFIG_PATH,
   // Cross-reference validation
   validateCrossReferences,
   type CrossReferenceInput,
@@ -57,3 +65,17 @@ export {
   CrossReferenceError,
   type CrossReferenceIssue,
 } from './loaders/index.js';
+
+// --- i18n ---
+export {
+  t,
+  registerLocale,
+  getRegisteredLocales,
+  getLocale,
+  clearLocales,
+  initI18n,
+  en,
+  type TranslationStrings,
+  type InterpolationValues,
+  type LocaleRegistration,
+} from './i18n/index.js';

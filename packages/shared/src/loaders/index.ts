@@ -13,6 +13,13 @@ export { loadParty, loadAllParties } from './party-loader.js';
 export { loadConstituency, loadAllConstituencies } from './constituency-loader.js';
 export { loadRoast, loadAllRoasts, loadPartyRoast, loadAllPartyRoasts } from './roast-loader.js';
 
+// --- Personality config loader ---
+export {
+  loadPersonalityConfig,
+  resolvePersonalityConfig,
+  DEFAULT_PERSONALITY_CONFIG_PATH,
+} from './personality-loader.js';
+
 // --- Cross-reference validation ---
 export { validateCrossReferences, type CrossReferenceInput } from './cross-reference.js';
 

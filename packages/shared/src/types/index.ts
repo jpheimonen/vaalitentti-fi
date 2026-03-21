@@ -11,3 +11,9 @@ export type { PartyRoast } from './party-roast.js';
 export type { TenttiSession, FinalizationReason } from './session.js';
 export type { ChatMessage, MessageRole } from './chat-message.js';
 export type { AuthContext, AuthProviderType } from './auth.js';
+export type {
+  AIPersonalityConfig,
+  ToneParameters,
+  GrillingRule,
+  Guardrail,
+} from './personality.js';

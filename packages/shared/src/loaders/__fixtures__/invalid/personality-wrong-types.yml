@@ -1,0 +1,11 @@
+name: 123
+description: "Valid description"
+systemPromptTemplate: "Has {{candidateName}} and {{vaalikoneAnswers}} and {{candidateMetadata}}"
+tone:
+  style: "test"
+  formality: "test"
+  directness: "test"
+grillingRules: "should be an array"
+guardrails:
+  - id: "test"
+    description: "Test."
