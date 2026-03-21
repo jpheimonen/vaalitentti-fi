@@ -23,8 +23,6 @@ import {
   CrossReferenceError,
   type CrossReferenceInput,
 } from '@vaalitentti/shared';
-import type { Candidate, Party, Constituency, Roast, PartyRoast } from '@vaalitentti/shared';
-
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, '..', 'data');
 
