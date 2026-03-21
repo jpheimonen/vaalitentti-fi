@@ -27,8 +27,8 @@ export class AuthError extends Error {
  * The interface every authentication provider must implement.
  *
  * To add a new provider:
- * 1. Create a class implementing AuthProvider
- * 2. Register it with the auth registry via `registerAuthProvider()`
+ * 1. Implement the AuthProvider interface (factory function or class)
+ * 2. Register the instance with `registerAuthProvider()`
  * 3. Set the AUTH_PROVIDER env var to the provider's name
  *
  * No changes to middleware, route handlers, or business logic are required.
