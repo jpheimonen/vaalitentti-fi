@@ -28,7 +28,6 @@ import {
   countMessagesBySessionId,
 } from '../db/dal/messages.js';
 import { validateTransition, isFinalized, getFinalizationReason } from './state-machine.js';
-import { InvalidStateTransitionError } from './state-machine.js';
 
 // ─── Error Types ────────────────────────────────────────────────────────────────
 

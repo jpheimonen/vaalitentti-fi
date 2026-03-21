@@ -1,4 +1,9 @@
 import { Hono } from 'hono';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { createAuthMiddleware } from './auth/middleware.js';
+import type { AuthVariables } from './auth/middleware.js';
+import type { AuthProvider } from './auth/types.js';
+import { createTenttiRoutes } from './tentti/routes.js';
 
 export const app = new Hono();
 
@@ -7,16 +12,23 @@ app.get('/health', (c) => {
 });
 
 /**
- * Portal routes requiring authentication will be mounted here in future steps.
- * Only the portal sub-app carries the AuthVariables type — the root app stays
- * untyped so unauthenticated routes (like /health) don't get a false auth type.
+ * Mount the authenticated portal routes.
  *
- * Example wiring (step 008+):
+ * Creates a sub-application with auth middleware protecting all routes,
+ * then mounts the tentti session routes under `/portal/tentti`.
  *
- *   import { createAuthMiddleware, getConfiguredAuthProvider } from './auth/index.js';
- *   import type { AuthVariables } from './auth/middleware.js';
- *   const authProvider = getConfiguredAuthProvider();
- *   const portalApp = new Hono<{ Variables: AuthVariables }>();
- *   portalApp.use('*', createAuthMiddleware(authProvider));
- *   app.route('/portal', portalApp);
+ * @param authProvider - The authentication provider to use.
+ * @param db - The database instance for DAL operations.
  */
+export function mountPortalRoutes(authProvider: AuthProvider, db: NodePgDatabase): void {
+  const portalApp = new Hono<{ Variables: AuthVariables }>();
+
+  // All portal routes require authentication
+  portalApp.use('*', createAuthMiddleware(authProvider));
+
+  // Mount tentti session routes under /portal/tentti
+  const tenttiRoutes = createTenttiRoutes(db);
+  portalApp.route('/tentti', tenttiRoutes);
+
+  app.route('/portal', portalApp);
+}
