@@ -1,0 +1,59 @@
+# Static Rebuild — Triggered by the backend after a tentti session is finalized.
+#
+# A repository_dispatch event (type: "transcript-published") fires this
+# workflow. It builds the frontend static site with fresh transcript data
+# from the backend export endpoint and deploys it.
+#
+# Concurrency settings ensure that rapid successive triggers cancel any
+# in-progress rebuild — only the latest rebuild runs to completion.
+
+name: Static Rebuild
+
+on:
+  repository_dispatch:
+    types: [transcript-published]
+
+concurrency:
+  group: static-rebuild
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    name: Rebuild and deploy static site
+    runs-on: ubuntu-latest
+    env:
+      TRANSCRIPT_EXPORT_URL: ${{ secrets.TRANSCRIPT_EXPORT_URL }}
+      BUILD_SECRET: ${{ secrets.BUILD_SECRET }}
+      BACKEND_URL: ${{ secrets.BACKEND_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Log rebuild trigger
+        run: |
+          echo "::notice::Static rebuild triggered by repository_dispatch"
+          echo "Event type: ${{ github.event.action }}"
+          echo "Candidate: ${{ github.event.client_payload.candidate_slug || 'N/A' }}"
+          echo "Triggered at: ${{ github.event.client_payload.triggered_at || 'N/A' }}"
+
+      - name: Build frontend static site with transcript data
+        run: npx turbo run build --filter=@vaalitentti/frontend...
+
+      - name: Deploy (placeholder)
+        run: |
+          echo "::notice::Deploy step placeholder — static site built successfully."
+          echo "The built static site is in packages/frontend/out/"
+          echo "Plug in your hosting provider's deploy action here."
+          ls -la packages/frontend/out/ 2>/dev/null || echo "No output directory found (expected if SKIP_TRANSCRIPT_FETCH is set)."
+
+      - name: Notify rebuild complete
+        run: |
+          echo "::notice::Static rebuild completed successfully."
+          echo "Candidate slug: ${{ github.event.client_payload.candidate_slug || 'full rebuild' }}"

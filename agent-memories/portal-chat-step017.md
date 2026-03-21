@@ -1,24 +1,33 @@
-# Portal Chat Step 017 — Live Chat with SSE Streaming
+# Portal Chat — Step 017
 
-## What was implemented
-- **Chat Zustand store** (`packages/portal/src/store/chat-store.ts`): Separate store for live chat state, including messages, streaming state, input text, errors, and session status. Has integrated `sendMessage` action that calls `sendMessageStreaming` internally, and `refreshSessionStatus` for periodic status refresh.
-- **SSE streaming in API client** (`packages/portal/src/lib/api-client.ts`): Added `sendMessageStreaming()` and `startTenttiStreaming()` with callback-based SSE consumption. Events: `session`, `candidate-message`, `text-delta`, `finish`, `error`.
-- **Auto-scroll hook** (`packages/portal/src/hooks/useAutoScroll.ts`): 80px threshold, pauses on user scroll up, resumes when back at bottom. Uses `typeof scrollIntoView === 'function'` guard for jsdom compatibility.
-- **ChatScreen component** (`packages/portal/src/components/ChatScreen.tsx`): Full chat UI with message bubbles (red=AI, blue=candidate), streaming display, session info bar with live duration, end session with confirmation, error handling, connection resilience via `visibilitychange`.
-- **Session store updated** to use `startTenttiStreaming` instead of `startTentti`.
+## What was built
+Live chat with SSE streaming in the portal frontend:
+- **chat-store.ts**: Zustand store with `sendMessage` (SSE flow orchestration) and `refreshSessionStatus`
+- **ChatScreen.tsx**: Full chat UI with message display, streaming indicators, auto-scroll, session info bar with timeout info, end session modal, error handling, connection resilience
+- **session-store.ts**: Updated `startSession` to use `startTenttiStreaming` with callbacks to chat store
+- **api-client.ts**: `sendMessageStreaming` and `startTenttiStreaming` SSE streaming functions (already scaffolded)
+- **useAutoScroll.ts**: Hook with 80px threshold for smart pause/resume
 
-## Test files
-- `packages/portal/src/__tests__/chat-store.test.ts` — 23 tests
-- `packages/portal/src/__tests__/auto-scroll.test.tsx` — 5 tests  
-- `packages/portal/src/__tests__/app-routing.test.tsx` — 15 tests (updated mocks)
+## Key architecture decisions
+- SSE orchestration lives in chat store's `sendMessage` for message sending, session store's `startSession` for opening message
+- `sendMessage` saves input text for error recovery, clears optimistically, restores on send failure
+- `onError` callback checks `isSending` state to distinguish pre-confirmation errors (restore input, errorType='send') from post-confirmation errors (errorType='stream')
+- Connection resilience: `visibilitychange` → `apiResume()` directly (not through session store to avoid screen redirect)
+- Session info bar calculates timeout remaining from constants (7d response, 30d hard limit)
 
-## Key patterns
-- Chat store owns the send flow: component calls `store.sendMessage(content)`, store manages all transitions
-- SSE parsed via `ReadableStream` reader with `TextDecoder`, not Vercel AI SDK hooks
-- `vi.mock('../lib/api-client', async (importOriginal) => ...)` pattern for partial mocking in tests
-- Mock `localStorage` with `vi.stubGlobal` before any store imports
+## Bug found and fixed during self-review
+- `onError` in `sendMessage` originally didn't reset `isSending` — if backend sent error before `candidate-message` event, UI locked. Fixed to check `isSending` state and restore input when true.
 
-## Gotchas
-- `scrollIntoView` doesn't exist in jsdom — always guard with `typeof` check
-- Portal must import from `@vaalitentti/shared/types` (subpath), never from `@vaalitentti/shared` main entry
-- Run tests from `packages/portal/` directory, not root (vitest project filter doesn't find them from root)
+## Test structure
+- 66 portal tests pass (4 test files)
+- chat-store.test.ts: 24 tests including sendMessage integration and refreshSessionStatus
+- auto-scroll.test.tsx: 5 tests
+- app-routing.test.tsx: 15 tests (needed `resumeSession` mock for ChatScreen mount)
+- api-client.test.ts: 22 tests
+
+## Important patterns
+- NEVER import from `@vaalitentti/shared` directly — use subpath exports (`@vaalitentti/shared/i18n`, `@vaalitentti/shared/types`)
+- `t()` signature: `t(key, locale?, values?)` — pass `undefined` for locale when using default
+- ChatScreen calls `resumeSession()` on mount when messages are empty — tests must mock this
+- `initI18n()` called at module level in ChatScreen (registers English locale)
+- Run portal tests with `cd packages/portal && npx vitest run` (not from monorepo root)

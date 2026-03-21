@@ -160,12 +160,28 @@ export const useChatStore = create<ChatStoreState>((set, get) => ({
           }));
         },
         onError: (errorMsg) => {
-          set({
-            isStreaming: false,
-            streamingContent: '',
-            error: errorMsg,
-            errorType: 'stream',
-          });
+          const currentState = get();
+          if (currentState.isSending) {
+            // Error arrived before candidate message was confirmed —
+            // restore the input text so the user can retry
+            set({
+              isSending: false,
+              isStreaming: false,
+              streamingContent: '',
+              inputText: savedInput,
+              error: errorMsg,
+              errorType: 'send',
+            });
+          } else {
+            // Candidate message was sent, but AI response stream failed
+            set({
+              isSending: false,
+              isStreaming: false,
+              streamingContent: '',
+              error: errorMsg,
+              errorType: 'stream',
+            });
+          }
         },
       });
     } catch (error) {

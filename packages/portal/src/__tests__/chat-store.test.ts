@@ -347,6 +347,25 @@ describe('Chat Store', () => {
       expect(state.errorType).toBe('stream');
       expect(state.messages).toHaveLength(1);
     });
+
+    it('restores input and marks send error when onError fires before candidate message', async () => {
+      mockSendMessageStreaming.mockImplementation(
+        async (_content: string, callbacks: { onError: (e: string) => void }) => {
+          // Backend sends error before confirming candidate message
+          callbacks.onError('AI processing failed');
+        },
+      );
+
+      await useChatStore.getState().sendMessage('My question');
+
+      const state = useChatStore.getState();
+      expect(state.error).toBe('AI processing failed');
+      expect(state.errorType).toBe('send');
+      expect(state.inputText).toBe('My question');
+      expect(state.isSending).toBe(false);
+      expect(state.isStreaming).toBe(false);
+      expect(state.messages).toHaveLength(0);
+    });
   });
 
   // ─── refreshSessionStatus ─────────────────────────────────────
