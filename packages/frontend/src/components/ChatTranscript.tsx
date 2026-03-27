@@ -2,6 +2,7 @@
 
 import type { ChatMessage } from '@vaalitentti/shared/types';
 import { t, initI18n } from '@vaalitentti/shared/i18n';
+import { MarkdownText } from './MarkdownText';
 
 // Ensure i18n is initialized
 initI18n();
@@ -74,14 +75,19 @@ function ChatMessageBubble({ message }: { message: ChatMessage }) {
       </div>
 
       {/* Message content — full text, no truncation */}
-      <div
-        className={`whitespace-pre-wrap text-base leading-relaxed md:text-lg ${
-          isAI ? 'font-bold text-brutal-light' : 'text-brutal-light'
-        }`}
-        style={{ fontFamily: 'var(--font-body)' }}
-      >
-        {message.content}
-      </div>
+      {isAI ? (
+        <MarkdownText
+          content={message.content}
+          className="text-base font-bold leading-relaxed text-brutal-light md:text-lg"
+        />
+      ) : (
+        <div
+          className="whitespace-pre-wrap text-base leading-relaxed text-brutal-light md:text-lg"
+          style={{ fontFamily: 'var(--font-body)' }}
+        >
+          {message.content}
+        </div>
+      )}
     </div>
   );
 }

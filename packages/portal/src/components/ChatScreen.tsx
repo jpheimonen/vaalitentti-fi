@@ -18,6 +18,7 @@ import { useChatStore } from '@/store/chat-store';
 import { resumeSession as apiResume, type SessionStatusResult } from '@/lib/api-client';
 import { useAutoScroll } from '@/hooks/useAutoScroll';
 import { LoadingBlock } from './LoadingBlock';
+import { MarkdownText } from './MarkdownText';
 
 // Timeout constants (matching backend configuration)
 const RESPONSE_TIMEOUT_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -323,14 +324,19 @@ function ChatMessageBubble({ message }: { message: ChatMessage }) {
       </div>
 
       {/* Message content */}
-      <div
-        className={`whitespace-pre-wrap text-base leading-relaxed md:text-lg ${
-          isAI ? 'font-bold text-brutal-light' : 'text-brutal-light'
-        }`}
-        style={{ fontFamily: 'var(--font-body)' }}
-      >
-        {message.content}
-      </div>
+      {isAI ? (
+        <MarkdownText
+          content={message.content}
+          className="text-base font-bold leading-relaxed text-brutal-light md:text-lg"
+        />
+      ) : (
+        <div
+          className="whitespace-pre-wrap text-base leading-relaxed text-brutal-light md:text-lg"
+          style={{ fontFamily: 'var(--font-body)' }}
+        >
+          {message.content}
+        </div>
+      )}
     </div>
   );
 }
@@ -351,11 +357,8 @@ function StreamingMessage({ content }: { content: string }) {
         </span>
         <span className="text-xs text-brutal-muted brutal-pulse">{t('portal.chat.aiTyping')}</span>
       </div>
-      <div
-        className="whitespace-pre-wrap text-base font-bold leading-relaxed text-brutal-light md:text-lg"
-        style={{ fontFamily: 'var(--font-body)' }}
-      >
-        {content}
+      <div className="text-base font-bold leading-relaxed text-brutal-light md:text-lg">
+        <MarkdownText content={content} />
         <span
           className="inline-block h-5 w-2 translate-y-1 bg-accent-red brutal-pulse"
           data-testid="streaming-cursor"
