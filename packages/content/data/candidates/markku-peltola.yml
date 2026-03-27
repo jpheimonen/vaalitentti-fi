@@ -1,0 +1,44 @@
+firstName: Markku
+lastName: Peltola
+slug: markku-peltola
+photoUrl: https://example.com/photos/markku-peltola.jpg
+partySlug: kesk
+constituencySlug: oulu
+incumbent: true
+socialLinks:
+  facebook: https://facebook.com/markkupeltola
+campaignWebsite: https://markkupeltola.fi
+politicalHistory: Member of Parliament since 2011. Farmer and agricultural entrepreneur. Oulu City Council 2005-2011. Former chair of local farmers' union.
+committeeMemberships:
+  - Agriculture and Forestry Committee
+  - Transport and Communications Committee
+votingRecord: Defended agricultural subsidies, voted for forestry deregulation, supported rural broadband funding, opposed windmill regulations in agricultural areas.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 3
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 3
+    justification: Maaseudulla maahanmuutto on vähäistä, mutta kotouttaminen toimii siellä paremmin kuin kaupungeissa.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 2
+    justification: Maatalous ei voi siirtyä hiilineutraaliksi näin nopealla aikataululla ilman kustannusten räjähtämistä.
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 3
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 1
+    justification: EU:n maatalouspolitiikka ei ymmärrä pohjoismaisten tilojen erityisolosuhteita.
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 3
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 5
+    justification: Pohjois-Suomessa etäisyydet ovat valtavia. Polttoainevero on käytännössä syrjäseutuvero.
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 4

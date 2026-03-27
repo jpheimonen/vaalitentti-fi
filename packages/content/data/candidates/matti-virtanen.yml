@@ -1,0 +1,50 @@
+firstName: Matti
+lastName: Virtanen
+slug: matti-virtanen
+photoUrl: https://example.com/photos/matti-virtanen.jpg
+partySlug: kok
+constituencySlug: helsinki
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/mattivirtanen
+  instagram: https://instagram.com/mattivirtanen
+  linkedin: https://linkedin.com/in/mattivirtanen
+campaignWebsite: https://mattivirtanen.fi
+politicalHistory: Member of Parliament since 2015. Previously served on Helsinki City Council 2009-2015. Background in economics and finance.
+committeeMemberships:
+  - Finance Committee
+  - Commerce Committee
+votingRecord: Voted for healthcare reform 2022, opposed wealth tax proposals, supported NATO membership application, voted for balanced budget amendment.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 5
+    justification: Suomen turvallisuusympäristö on muuttunut perustavanlaatuisesti. NATO-jäsenyys edellyttää riittäviä puolustuspanostuksia.
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 1
+    justification: Korkea verotus heikentää Suomen kilpailukykyä ja ajaa osaajia ulkomaille.
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 5
+    justification: Ydinvoima on välttämätön osa Suomen energiapalettia hiilineutraalisuustavoitteiden saavuttamiseksi.
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 3
+    justification: Työperäistä maahanmuuttoa tulee helpottaa, mutta järjestelmän väärinkäyttöä torjua tehokkaammin.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 3
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 2
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 4
+    justification: EU on Suomen tärkein viiteryhmä ja taloudellinen yhteisö. Yhteistyön syventäminen on Suomen etu.
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 4
+    justification: Yksityinen sektori tuo tehokkuutta ja valinnanvapautta terveydenhuoltoon.
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 5
+    justification: Kestävä talous vaatii menokuria. Emme voi jättää velkataakkaa tuleville sukupolville.
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 4
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 5
+    justification: NATO-jäsenyys vahvistaa Suomen turvallisuutta merkittävästi.
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 3

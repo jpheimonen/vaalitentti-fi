@@ -1,0 +1,9 @@
+firstName: Ghost
+lastName: Candidate
+slug: ghost-candidate
+partySlug: nonexistent-party
+constituencySlug: nonexistent-constituency
+incumbent: false
+vaalikoneAnswers:
+  - questionText: Does this party exist?
+    answer: 1

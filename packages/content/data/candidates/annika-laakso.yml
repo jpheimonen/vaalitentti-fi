@@ -1,0 +1,37 @@
+firstName: Annika
+lastName: Laakso
+slug: annika-laakso
+partySlug: rkp
+constituencySlug: uusimaa
+incumbent: false
+socialLinks:
+  twitter: https://twitter.com/annikalaakso
+  linkedin: https://linkedin.com/in/annikalaakso
+campaignWebsite: https://annikalaakso.fi
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 1
+    justification: Kaksikielisyys ja kansainvälisyys ovat Suomen vahvuuksia. Maahanmuutto rikastuttaa yhteiskuntaa.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 4
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 3
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 5
+    justification: Pohjoismainen ja eurooppalainen yhteistyö on Suomen elinehto pienelle avoimelle taloudelle.
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 3
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 3
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 5
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 2

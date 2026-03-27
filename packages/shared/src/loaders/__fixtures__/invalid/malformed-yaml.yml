@@ -1,0 +1,5 @@
+firstName: Test
+  lastName: Bad Indent
+slug: broken
+  this is: not valid yaml at all: : :
+    - [unclosed bracket

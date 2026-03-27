@@ -1,0 +1,316 @@
+@import 'tailwindcss';
+
+/*
+ * VAALITENTTI.FI Portal — Brutalist / Punk Design System
+ *
+ * Extends the same visual language as the public site.
+ * Near-black backgrounds, screaming typography, thick borders, aggressive accents.
+ */
+
+@theme {
+  /* === Color Palette — Confrontational, not corporate === */
+  --color-brutal-black: #0a0a0a;
+  --color-brutal-darker: #111111;
+  --color-brutal-dark: #1a1a1a;
+  --color-brutal-gray: #2a2a2a;
+  --color-brutal-muted: #666666;
+  --color-brutal-light: #e0e0e0;
+  --color-brutal-white: #f0f0f0;
+  --color-brutal-pure-white: #ffffff;
+
+  /* Accent colors — electric, aggressive */
+  --color-accent-red: #ff2020;
+  --color-accent-red-dark: #cc0000;
+  --color-accent-yellow: #ffe000;
+  --color-accent-yellow-dark: #ccb300;
+  --color-accent-blue: #00bfff;
+  --color-accent-blue-dark: #0099cc;
+  --color-accent-green: #39ff14;
+
+  /* Semantic colors */
+  --color-roast-accent: #ff2020;
+  --color-tentti-accent: #00bfff;
+  --color-party-accent: #ffe000;
+
+  /* === Typography — Industrial, oversized, shouting === */
+  --font-heading: 'Arial Black', 'Impact', system-ui, sans-serif;
+  --font-body: 'Courier New', 'Courier', 'Liberation Mono', ui-monospace, monospace;
+  --font-mono: 'Courier New', 'Courier', 'Liberation Mono', ui-monospace, monospace;
+
+  /* Font sizes — bigger than corporate convention */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+  --text-6xl: 5rem;
+
+  /* === Spacing — generous but raw === */
+  --spacing-brutal-xs: 0.25rem;
+  --spacing-brutal-sm: 0.5rem;
+  --spacing-brutal-md: 1rem;
+  --spacing-brutal-lg: 2rem;
+  --spacing-brutal-xl: 3rem;
+  --spacing-brutal-2xl: 5rem;
+
+  /* === Borders — heavy, visible, no hairlines === */
+  --border-brutal-thin: 2px;
+  --border-brutal: 3px;
+  --border-brutal-thick: 4px;
+  --border-brutal-heavy: 6px;
+}
+
+/* === Base layer — global resets and defaults === */
+@layer base {
+  html {
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-brutal-black);
+    color: var(--color-brutal-white);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  /* Headings — oversized, aggressive, shouting */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--color-brutal-pure-white);
+  }
+
+  h1 {
+    font-size: var(--text-5xl);
+  }
+  h2 {
+    font-size: var(--text-4xl);
+  }
+  h3 {
+    font-size: var(--text-3xl);
+  }
+  h4 {
+    font-size: var(--text-2xl);
+  }
+  h5 {
+    font-size: var(--text-xl);
+  }
+  h6 {
+    font-size: var(--text-lg);
+  }
+
+  a {
+    color: var(--color-accent-yellow);
+    text-decoration: none;
+    border-bottom: var(--border-brutal-thin) solid transparent;
+  }
+
+  a:hover {
+    color: var(--color-brutal-pure-white);
+    border-bottom-color: var(--color-accent-red);
+  }
+
+  /* Selection color — on brand */
+  ::selection {
+    background-color: var(--color-accent-red);
+    color: var(--color-brutal-pure-white);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-brutal-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brutal-gray);
+    border: 1px solid var(--color-brutal-black);
+  }
+}
+
+/* === Utility classes for the brutalist design system === */
+@layer components {
+  .brutal-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-brutal-lg);
+    padding-right: var(--spacing-brutal-lg);
+  }
+
+  .brutal-divider {
+    border: none;
+    height: var(--border-brutal-thick);
+    background-color: var(--color-brutal-gray);
+    margin: var(--spacing-brutal-lg) 0;
+  }
+
+  .brutal-card {
+    background-color: var(--color-brutal-darker);
+    border: var(--border-brutal) solid var(--color-brutal-gray);
+    padding: var(--spacing-brutal-lg);
+  }
+
+  .brutal-card:hover {
+    border-color: var(--color-accent-yellow);
+  }
+
+  .brutal-badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border: var(--border-brutal-thin) solid currentColor;
+  }
+
+  .brutal-badge-red {
+    color: var(--color-accent-red);
+    border-color: var(--color-accent-red);
+  }
+
+  .brutal-badge-blue {
+    color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+  }
+
+  .brutal-badge-yellow {
+    color: var(--color-accent-yellow);
+    border-color: var(--color-accent-yellow);
+  }
+
+  .brutal-badge-muted {
+    color: var(--color-brutal-muted);
+    border-color: var(--color-brutal-muted);
+  }
+
+  /* Buttons — aggressive, industrial */
+  .brutal-btn {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.5rem;
+    border: var(--border-brutal-thick) solid currentColor;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.1s;
+    font-size: var(--text-base);
+    color: var(--color-brutal-white);
+  }
+
+  .brutal-btn:hover:not(:disabled) {
+    background-color: var(--color-brutal-pure-white);
+    color: var(--color-brutal-black);
+    border-color: var(--color-brutal-pure-white);
+  }
+
+  .brutal-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .brutal-btn-primary {
+    color: var(--color-accent-red);
+    border-color: var(--color-accent-red);
+  }
+
+  .brutal-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-accent-red);
+    color: var(--color-brutal-pure-white);
+    border-color: var(--color-accent-red);
+  }
+
+  .brutal-btn-secondary {
+    color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+  }
+
+  .brutal-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-accent-blue);
+    color: var(--color-brutal-black);
+    border-color: var(--color-accent-blue);
+  }
+
+  /* Dev-only indicator badge */
+  .dev-badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--color-accent-yellow);
+    color: var(--color-accent-yellow);
+    background: transparent;
+  }
+
+  /* Pulsing block animation for loading states */
+  @keyframes brutal-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  .brutal-pulse {
+    animation: brutal-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+/* === Responsive typography === */
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--text-4xl);
+  }
+  h2 {
+    font-size: var(--text-3xl);
+  }
+  h3 {
+    font-size: var(--text-2xl);
+  }
+  h4 {
+    font-size: var(--text-xl);
+  }
+
+  .brutal-container {
+    padding-left: var(--spacing-brutal-md);
+    padding-right: var(--spacing-brutal-md);
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+  }
+  h2 {
+    font-size: var(--text-2xl);
+  }
+}

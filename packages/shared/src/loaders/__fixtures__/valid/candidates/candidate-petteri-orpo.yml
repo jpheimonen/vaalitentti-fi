@@ -1,0 +1,12 @@
+firstName: Petteri
+lastName: Orpo
+slug: petteri-orpo
+partySlug: kok
+constituencySlug: varsinais-suomi
+incumbent: true
+vaalikoneAnswers:
+  - questionText: Should Finland increase defense spending?
+    answer: 5
+    justification: Defense is our top priority.
+  - questionText: Should income tax be raised for high earners?
+    answer: Täysin eri mieltä

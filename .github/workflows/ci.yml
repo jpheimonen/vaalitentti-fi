@@ -1,0 +1,188 @@
+# CI — Build, lint, type-check, and test the entire monorepo.
+#
+# Runs on every push and pull request. Fails fast: type-check and lint run
+# first; if they fail, tests and builds are skipped.
+
+name: CI
+
+on:
+  push:
+    branches: ['*']
+  pull_request:
+    branches: ['*']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─── Stage 1: Quality gates (fail fast) ──────────────────────────────────────
+  quality:
+    name: Type-check, lint & format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check all packages
+        run: npm run typecheck
+
+      - name: Lint all packages
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format
+
+  # ─── Stage 2: Content validation ─────────────────────────────────────────────
+  validate-content:
+    name: Validate content files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build shared and content packages
+        run: npx turbo run build --filter=@vaalitentti/content...
+
+      - name: Validate YAML content
+        run: npm run validate --workspace=@vaalitentti/content
+
+  # ─── Stage 3: Unit & integration tests ───────────────────────────────────────
+  test:
+    name: Unit & integration tests
+    needs: quality
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: vaalitentti_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      VAALITENTTI_DB_HOST: localhost
+      VAALITENTTI_DB_PORT: 5432
+      VAALITENTTI_DB_NAME: vaalitentti_test
+      VAALITENTTI_DB_USER: postgres
+      VAALITENTTI_DB_PASSWORD: postgres
+      VAALITENTTI_TEST_DB_HOST: localhost
+      VAALITENTTI_TEST_DB_PORT: 5432
+      VAALITENTTI_TEST_DB_NAME: vaalitentti_test
+      VAALITENTTI_TEST_DB_USER: postgres
+      VAALITENTTI_TEST_DB_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run database migrations
+        run: npm run db:migrate --workspace=@vaalitentti/backend
+
+      - name: Run all tests
+        run: npm test
+
+  # ─── Stage 4: Build all packages ────────────────────────────────────────────
+  build:
+    name: Build all packages
+    needs: quality
+    runs-on: ubuntu-latest
+    env:
+      SKIP_TRANSCRIPT_FETCH: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build all packages
+        run: npm run build
+
+  # ─── Stage 5: E2E tests ─────────────────────────────────────────────────────
+  e2e:
+    name: E2E tests (Playwright)
+    needs: [quality, test, build]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: vaalitentti_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      CI: 'true'
+      VAALITENTTI_DB_HOST: localhost
+      VAALITENTTI_DB_PORT: 5432
+      VAALITENTTI_DB_NAME: vaalitentti_test
+      VAALITENTTI_DB_USER: postgres
+      VAALITENTTI_DB_PASSWORD: postgres
+      VAALITENTTI_TEST_DB_HOST: localhost
+      VAALITENTTI_TEST_DB_PORT: 5432
+      VAALITENTTI_TEST_DB_NAME: vaalitentti_test
+      VAALITENTTI_TEST_DB_USER: postgres
+      VAALITENTTI_TEST_DB_PASSWORD: postgres
+      SKIP_TRANSCRIPT_FETCH: 'true'
+      PORT: '3001'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E test environment and Playwright tests
+        run: bash scripts/e2e-env.sh
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

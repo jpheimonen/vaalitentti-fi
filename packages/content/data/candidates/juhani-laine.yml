@@ -1,0 +1,35 @@
+firstName: Juhani
+lastName: Laine
+slug: juhani-laine
+partySlug: ps
+constituencySlug: helsinki
+incumbent: false
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 5
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 5
+    justification: Maahanmuuton kustannukset ovat karanneet käsistä. Suomen tulee priorisoida omia kansalaisiaan.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 1
+    justification: Ilmastopolitiikka ei saa tuhota Suomen teollisuutta ja tavallisten ihmisten arkea.
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 2
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 1
+    justification: EU:n liittovaltiokehitys uhkaa Suomen itsemääräämisoikeutta.
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 4
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 5
+    justification: Polttoaineen hinta kurittaa erityisesti maaseudun asukkaita ja pienyrittäjiä.
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 3
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 5

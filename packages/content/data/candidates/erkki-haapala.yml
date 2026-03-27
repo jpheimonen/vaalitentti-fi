@@ -1,0 +1,32 @@
+firstName: Erkki
+lastName: Haapala
+slug: erkki-haapala
+partySlug: ps
+constituencySlug: uusimaa
+incumbent: false
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 5
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 5
+    justification: Hallitsematon maahanmuutto on turvallisuusriski ja rasittaa julkista taloutta.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 1
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 2
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 1
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 4
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 5
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 5

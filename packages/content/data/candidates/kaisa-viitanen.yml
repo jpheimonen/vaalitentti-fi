@@ -1,0 +1,40 @@
+firstName: Kaisa
+lastName: Viitanen
+slug: kaisa-viitanen
+photoUrl: https://example.com/photos/kaisa-viitanen.jpg
+partySlug: vihr
+constituencySlug: pirkanmaa
+incumbent: false
+socialLinks:
+  instagram: https://instagram.com/kaisaviitanen
+  twitter: https://twitter.com/kaisaviitanen
+campaignWebsite: https://kaisaviitanen.fi
+politicalHistory: Tampere City Council member since 2021. Environmental researcher at University of Tampere.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 2
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 4
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 2
+    justification: Suomen tulee siirtyä kokonaan uusiutuviin energialähteisiin.
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 1
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 5
+    justification: Tiede on selvä. Tarvitsemme välittömiä ja rajuja toimia ilmastokriisin pysäyttämiseksi.
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 4
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 5
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 1
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 1
+    justification: Ilmastoinvestoinnit ovat välttämättömiä, vaikka ne vaatisivat velkaa lyhyellä aikavälillä.
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 1
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 2
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 1

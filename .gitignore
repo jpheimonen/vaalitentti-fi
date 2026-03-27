@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PostgreSQL data
+pgdata/
+postgres-data/
+
+# Playwright results
+test-results/
+playwright-report/
+blob-report/
+
+# Coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*

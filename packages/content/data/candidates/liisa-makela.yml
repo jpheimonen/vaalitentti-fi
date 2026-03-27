@@ -1,0 +1,34 @@
+firstName: Liisa
+lastName: Mäkelä
+slug: liisa-makela
+partySlug: kesk
+constituencySlug: helsinki
+incumbent: false
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 3
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 3
+    justification: Ilmastotavoitteet ovat tärkeitä mutta maaseudun elinvoimaisuutta ei saa unohtaa.
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 3
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 2
+    justification: Päätöksenteon tulee pysyä lähellä kansalaisia. EU:n byrokratia on jo nyt liian raskasta.
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 4
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 4
+    justification: Maaseudulla auto on välttämättömyys, ei ylellisyys.
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 3

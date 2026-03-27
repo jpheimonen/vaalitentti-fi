@@ -1,0 +1,45 @@
+firstName: Sofia
+lastName: Lindqvist
+slug: sofia-lindqvist
+photoUrl: https://example.com/photos/sofia-lindqvist.jpg
+partySlug: rkp
+constituencySlug: vaasa
+incumbent: true
+socialLinks:
+  twitter: https://twitter.com/sofialindqvist
+  instagram: https://instagram.com/sofialindqvist
+  linkedin: https://linkedin.com/in/sofialindqvist
+campaignWebsite: https://sofialindqvist.fi
+politicalHistory: Member of Parliament since 2019. Vaasa City Council 2013-2019. Bilingual educator and language rights advocate.
+committeeMemberships:
+  - Education and Culture Committee
+  - Nordic Affairs Committee
+votingRecord: Championed bilingual education funding, voted for Swedish language services, supported Nordic cooperation treaty, opposed centralization of university campuses.
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 3
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 4
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 1
+    justification: Suomi on aina ollut monikulttuurinen maa. Kielellinen monimuotoisuus on rikkaus.
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 4
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 4
+    justification: Koulutuksen saavutettavuus on tasa-arvokysymys, erityisesti kielivähemmistöille.
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 5
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 3
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 3
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 5
+    justification: Pohjoismainen puolustusyhteistyö NATO:n sisällä vahvistaa koko alueen turvallisuutta.
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 2

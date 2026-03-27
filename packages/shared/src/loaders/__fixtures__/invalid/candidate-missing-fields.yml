@@ -1,0 +1,4 @@
+firstName: Test
+lastName: Candidate
+slug: test-candidate
+# Missing: partySlug, constituencySlug, incumbent, vaalikoneAnswers

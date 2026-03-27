@@ -1,0 +1,33 @@
+firstName: Juha
+lastName: Salonen
+slug: juha-salonen
+partySlug: kesk
+constituencySlug: pirkanmaa
+incumbent: false
+vaalikoneAnswers:
+  - questionText: Pitäisikö Suomen puolustusmenoja kasvattaa?
+    answer: 4
+  - questionText: Pitäisikö suurituloisten verotusta kiristää?
+    answer: 2
+  - questionText: Pitäisikö ydinvoimaa lisätä?
+    answer: 3
+  - questionText: Pitäisikö maahanmuuttoa rajoittaa nykyistä enemmän?
+    answer: 3
+  - questionText: Pitäisikö Suomen tavoitella hiilineutraaliutta ennen vuotta 2035?
+    answer: 3
+  - questionText: Pitäisikö oppivelvollisuusikää nostaa edelleen?
+    answer: 3
+  - questionText: Pitäisikö EU:n toimivaltaa lisätä?
+    answer: 2
+  - questionText: Pitäisikö terveydenhuollon yksityistämistä lisätä?
+    answer: 3
+  - questionText: Pitäisikö Suomen velkaantumista vähentää leikkaamalla julkisia menoja?
+    answer: 4
+    justification: Maakuntien palvelut tulee turvata, mutta keskushallintoa voi karsia.
+  - questionText: Pitäisikö polttoaineveroa alentaa?
+    answer: 5
+    justification: Polttoaineen hinta on kohtuuton syrjäseutujen asukkaille.
+  - questionText: Onko Suomen NATO-jäsenyys mielestäsi hyvä asia?
+    answer: 4
+  - questionText: Pitäisikö kehitysyhteistyömäärärahoja leikata?
+    answer: 3
