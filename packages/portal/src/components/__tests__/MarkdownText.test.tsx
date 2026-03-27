@@ -24,9 +24,7 @@ describe('MarkdownText', () => {
   });
 
   it('renders both bold and italic in the same line', () => {
-    const { container } = render(
-      <MarkdownText content="**bold** and *italic* together" />,
-    );
+    const { container } = render(<MarkdownText content="**bold** and *italic* together" />);
     expect(container.querySelector('strong')?.textContent).toBe('bold');
     expect(container.querySelector('em')?.textContent).toBe('italic');
   });
@@ -44,9 +42,7 @@ describe('MarkdownText', () => {
   });
 
   it('renders unordered lists with dashes', () => {
-    const { container } = render(
-      <MarkdownText content={'- Item A\n- Item B'} />,
-    );
+    const { container } = render(<MarkdownText content={'- Item A\n- Item B'} />);
     const ul = container.querySelector('ul');
     expect(ul).not.toBeNull();
     expect(ul!.querySelectorAll('li')).toHaveLength(2);
@@ -63,18 +59,14 @@ describe('MarkdownText', () => {
   });
 
   it('applies className to the wrapper div', () => {
-    const { container } = render(
-      <MarkdownText content="text" className="text-lg font-bold" />,
-    );
+    const { container } = render(<MarkdownText content="text" className="text-lg font-bold" />);
     const wrapper = container.firstElementChild as HTMLElement;
     expect(wrapper.className).toContain('text-lg');
     expect(wrapper.className).toContain('font-bold');
   });
 
   it('handles inline formatting inside list items', () => {
-    const { container } = render(
-      <MarkdownText content={'1. **Bold** item\n2. *Italic* item'} />,
-    );
+    const { container } = render(<MarkdownText content={'1. **Bold** item\n2. *Italic* item'} />);
     const items = container.querySelectorAll('li');
     expect(items[0].querySelector('strong')?.textContent).toBe('Bold');
     expect(items[1].querySelector('em')?.textContent).toBe('Italic');
